@@ -1,0 +1,1442 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<title>WRP ZModeler Mobile</title>
+<style>
+:root{--bg:#0f141b;--p:#1a2029;--b:#2f3a48;--t:#e8eef6;--a:#3b7dd8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:13px system-ui,sans-serif;overscroll-behavior:none;overflow:hidden}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.bar{display:flex;gap:5px;overflow-x:auto;padding:5px 6px;background:var(--p);border-bottom:1px solid var(--b);flex:none;scrollbar-width:none}
+button{flex:none;background:#252e3a;color:var(--t);border:1px solid var(--b);border-radius:9px;padding:8px 10px;font:inherit;touch-action:manipulation;white-space:nowrap}
+button.on{background:var(--a);border-color:#6fa4f0}button.hot{background:#e8741e;border-color:#ff9a4d}
+.sep{flex:none;width:1px;background:var(--b)}
+main{flex:1;display:flex;min-height:0}
+#tree{width:46%;max-width:280px;overflow:auto;background:var(--p);border-right:1px solid var(--b);flex:none}
+.row{display:flex;align-items:center;gap:4px;padding:8px 6px;border-bottom:1px solid #222b36}
+.row.sl{background:#2a4a7a}.row{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.row .nm{flex:1;min-width:0;white-space:normal;word-break:break-word;line-height:1.25}.row .nm b{font-weight:600;font-size:14px}.row .nm small{display:block;color:#8a98aa;font-size:11px;margin-top:1px}.row .ar{width:18px;text-align:center;color:#8a98aa}.row .ey{padding:0 2px;flex:none;display:flex}.row .ey img{width:26px;height:26px;display:block}.row .ey.off img{opacity:.3;filter:grayscale(1)}
+.row .ic{width:22px;height:22px;flex:none}.row .nm small.th{color:#7fd1a0}.row .nm small.ps{color:#8a98aa}
+#nmenu{position:fixed;inset:0;background:#0009;z-index:60;display:flex;align-items:flex-end;justify-content:center}#nmenu .bx{background:#1c2430;border:1px solid #3a4658;border-radius:14px 14px 0 0;width:100%;max-width:420px;padding:8px 8px calc(12px + env(safe-area-inset-bottom,0px))}
+#nmenu .hd{padding:10px 12px;font-weight:600;word-break:break-all}#nmenu button{display:block;width:100%;text-align:left;background:#26303f;color:#e8eef7;border:0;border-radius:10px;padding:13px 14px;margin:5px 0;font-size:15px}
+#v{flex:1;position:relative;min-width:0}canvas{width:100%;height:100%;display:block;touch-action:none}
+#st{position:absolute;left:8px;top:8px;right:58px;font-size:12px;color:#c3d0e0;pointer-events:none;text-shadow:0 1px 3px #000}
+#hint{position:absolute;left:8px;bottom:6px;right:8px;font-size:11px;color:#8fa0b5;pointer-events:none;text-shadow:0 1px 3px #000}
+#cam{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:6px}
+#cam button{width:44px;height:44px;padding:0;font-size:19px;border-radius:22px;background:#1a2029dd}#cam button.on{background:var(--a)}
+.rl{flex:none;display:flex;align-items:center;gap:4px;white-space:nowrap;padding:0 4px}.rl b{min-width:46px;font-weight:600;font-size:12px}input[type=range]{touch-action:pan-y}
+/* ===== ธีม: ดำเทา + เขียวมิ้นต์ ===== */
+:root{--bg:#12161c;--p:#171d25;--b:#2a3440;--t:#f2f6fa;--a:#2ee6a6;--mint:#2ee6a6;--f:Prompt,"Noto Sans Thai","Sarabun",system-ui,sans-serif}
+html,body{background:var(--bg);font-family:var(--f);font-size:13.5px}
+.bar{background:var(--p);border-bottom:1px solid var(--b)}#sub{border-bottom:1px solid var(--b)}
+button{background:#232c37;color:var(--t);border:1px solid #3a4756;border-radius:10px;font-family:var(--f);font-weight:500;letter-spacing:.1px}
+button:active{transform:translateY(1px);background:#2c3744}
+button.on{background:var(--mint);color:#04251a;border-color:var(--mint);font-weight:600}
+button.hot{background:#ff6b57;border-color:#ff6b57;color:#fff;font-weight:600}
+.sep{background:var(--b)}
+#tree{background:#141a21;border-right:1px solid var(--b)}
+.row{border-bottom:1px solid #222b36}.row.sl{background:#1f4d44;box-shadow:inset 3px 0 0 var(--mint)}
+.row .nm b{font-family:var(--f);font-weight:600}.row .nm small{color:#8a98aa}.row .nm small.th{color:var(--mint)}
+select,input[type=number],input[type=text],input:not([type]){background:#232c37!important;color:var(--t)!important;border:1px solid #3a4756!important;border-radius:10px!important;font-family:var(--f)}
+input[type=range]{accent-color:var(--mint)}
+#nmenu .bx{background:#171d25;border:1px solid #3a4756}#nmenu .hd{color:var(--mint);font-family:var(--f);font-weight:600}
+#nmenu button{background:#232c37;border:0;font-family:var(--f);font-weight:500}
+#cam button{background:#171d25ee;border-color:#3a4756}#cam button.on{background:var(--mint);color:#04251a}
+#st{color:#dfe8f1;text-shadow:0 1px 3px #000}#hint{color:#8fa0b5}
+#toast{background:#171d25f5!important;border:1px solid var(--mint)!important;color:var(--t);font-family:var(--f)}
+</style></head><body>
+<div class="bar"><button id="open" class="hot">📂 เปิด</button><button data-g="file" class="on">ไฟล์</button><button data-g="add">เพิ่ม</button><button data-g="edit">แก้ไข</button><button data-g="rot">หมุน</button><button data-g="parts">ชิ้นส่วน</button><button data-g="mat">วัสดุ</button><button data-g="tx">เท็กซ์เจอร์</button><button data-g="uv">UV</button><button data-g="partsLib">คลังอะไหล่</button><button data-g="susp">โหลด/โช๊ค</button><button data-g="view">มุมมอง</button><button id="und">↶ ย้อนกลับ</button><button id="rdo">↷ ทำซ้ำ</button><button id="rld">🔃 รีโหลดหน้า</button></div>
+<div class="bar" id="sub">
+<span data-grp="file" style="display:contents"><button id="sdff" class="on">ส่งออก DFF</button><button id="sboth" class="on">DFF+TXD</button><button id="oname">ชื่อไฟล์: model</button><button id="save">ส่งออก OBJ</button><button id="sproj">บันทึกโปรเจกต์</button><button id="rst">กู้คืนล่าสุด</button><button id="chk">ตรวจโมเดล</button><button id="fix" class="hot">🔧 ซ่อมโมเดล</button></span>
+<span data-grp="add" hidden style="display:contents"><button data-p="box">+ กล่อง</button><button data-p="sph">+ ทรงกลม</button><button data-p="cyl">+ กระบอก</button><button data-p="pln">+ ระนาบ</button><button data-p="cone">+ กรวย</button><button data-p="tube">+ ท่อกลวง</button><button data-p="tor">+ โดนัท</button></span>
+<span data-grp="edit" hidden style="display:contents"><button data-m="o">ดู</button><button data-m="p" class="on">ชิ้นส่วน</button><button data-m="f">หน้า</button><button data-m="v">จุด</button><i class="sep"></i><button id="mv" class="on">✋ ย้าย</button><button id="mfree" class="on">อิสระ</button><button data-a="0">X</button><button data-a="1">Y</button><button data-a="2">Z</button><i class="sep"></i><button id="nl">◀</button><button id="nr">▶</button><button id="nu">▲</button><button id="nd">▼</button><button id="nst">ระยะ 2 ซม.</button><i class="sep"></i><button id="multi">เลือกหลายอัน</button><button id="inc">รวมลูก</button><button id="all">ทั้งหมด</button><i class="sep"></i><button id="ext">ดันหน้า</button><button id="flp">⇄ พลิกหน้า</button><button id="fnd">🔎 หาหน้ากลับด้าน</button><button id="del">ลบ</button><button id="ren">เปลี่ยนชื่อ</button><i class="sep"></i><button id="sup">ขยาย</button><button id="sdn">ย่อ</button><button id="sax">ยืดแกน</button><button id="sah">หดแกน</button><button id="rl">หมุน ↺</button><button id="rr">หมุน ↻</button></span>
+<span data-grp="rot" hidden style="display:contents"><button data-ra="x">X</button><button data-ra="y">Y</button><button data-ra="z" class="on">Z</button><button data-ra="v">ตามจอ</button><button data-ra="f">อิสระ</button><i class="sep"></i><button id="rminus">↺ −</button><label style="flex:none;display:flex;align-items:center;gap:4px"><input type="number" id="rnum" value="15" min="0.1" max="360" step="any" style="flex:none;background:#252e3a;color:#e8eef6;border:1px solid #2f3a48;border-radius:9px;padding:8px;width:62px">°</label><button id="rplus">↻ +</button><i class="sep"></i><label style="flex:none;display:flex;align-items:center;gap:6px">องศา<input type="range" id="rang" min="-180" max="180" step="1" value="0" style="width:170px"><b id="rangv" style="min-width:44px">0°</b></label><i class="sep"></i><button data-pv="c" class="on">หมุนรอบกลางชิ้น</button><button data-pv="o">รอบศูนย์โลก</button><button data-pv="b">รอบฐานชิ้น</button><i class="sep"></i><button id="rdrag">☝ ลากนิ้วหมุน</button></span>
+<span data-grp="parts" hidden style="display:contents"><button id="spl">แยกเป็นชิ้นใหม่</button><button id="mrg">รวมเข้าพ่อ</button><button id="par">ตั้งพ่อ</button><button id="tobody" class="on">ติดตัวรถ</button><button id="hd">ซ่อน/แสดง</button><i class="sep"></i><button id="am" class="on">รวมอัตโนมัติ</button><button id="mk">รวมลูกเข้าพ่อ</button><button id="cf">ล้างเฟรมว่าง</button><button id="tr" class="on">ลดเหลือ N หน้า</button><button id="dc">ลดความละเอียด</button><button id="fc2" class="on">นับหน้าต่อชิ้น</button><i class="sep"></i><button id="lnk">เลือกติดกัน</button><button id="bym">เลือกตามวัสดุ</button><button id="hsel">ซ่อนที่เลือก</button><button id="honly">ดูเฉพาะที่เลือก</button><button id="shall">แสดงทั้งหมด</button></span>
+<span data-grp="tx" hidden style="display:contents"><select id="txs" style="flex:none;background:#252e3a;color:#e8eef6;border:1px solid #2f3a48;border-radius:9px;padding:8px;max-width:190px"></select><canvas id="txc" width="40" height="40" style="flex:none;width:40px;height:40px;border-radius:6px;background:#333"></canvas><label style="flex:none;display:flex;align-items:center;gap:4px">สี<input type="range" id="txh" min="-180" max="180" value="0" style="width:130px;touch-action:pan-y"></label><label style="flex:none;display:flex;align-items:center;gap:4px">เข้ม<input type="range" id="txsat" min="0" max="200" value="100" style="width:80px"></label><label style="flex:none;display:flex;align-items:center;gap:4px">สว่าง<input type="range" id="txl" min="-100" max="100" value="0" style="width:80px"></label><input type="color" id="txcol" value="#e02020" style="flex:none;width:42px;height:38px;border:0;background:none"><button id="txhl">ดูตำแหน่งที่ใช้</button><button id="txcz">ย้อมสีนี้</button><button id="txip" class="on">ทับชื่อเดิม: เปิด</button><button id="txr">รีเซ็ต</button><button id="txall">ใช้กับทุกรูป</button><button id="txrep">เปลี่ยนรูป</button><button id="txmk">สร้างรูปที่ขาด</button><button id="txuv">ส่งออกผัง UV (ทำสติกเกอร์)</button><button id="txadd">ใส่รูปให้ส่วนที่เลือก</button><input type="file" id="imgpick" accept="image/*" hidden><button id="txe" class="on">ส่งออก TXD</button></span>
+<span data-grp="mat" hidden style="display:contents"><select id="msel" style="flex:none;background:#252e3a;color:#e8eef6;border:1px solid #2f3a48;border-radius:9px;padding:8px;max-width:150px"></select><input type="color" id="mcol" style="flex:none;width:42px;height:38px;border:0;background:none"><label style="flex:none;display:flex;align-items:center;gap:4px">โปร่งใส<input type="range" id="mal" min="0" max="1" step=".05" style="width:80px"></label><label style="flex:none;display:flex;align-items:center;gap:4px">เงา<input type="range" id="msp" min="0" max="1.5" step=".05" style="width:80px"></label><label style="flex:none;display:flex;align-items:center;gap:4px">สะท้อน<input type="range" id="mrf" min="0" max="1" step=".05" style="width:80px"></label><button id="mtx">ชื่อ Texture</button><button id="mnew">+ วัสดุ</button><button id="map" class="on">ใส่ให้ที่เลือก</button></span>
+<span data-grp="uv" hidden style="display:contents"><button id="ufu">↔ พลิก U</button><button id="ufv">↕ พลิก V</button><button id="uro">⟳ หมุน 90°</button><i class="sep"></i><button id="ul">◀</button><button id="ur">▶</button><button id="uu">▲</button><button id="ud">▼</button><select id="uvs" style="flex:none;background:#252e3a;color:#e8eef6;border:1px solid #2f3a48;border-radius:9px;padding:8px"><option value=".01">ก้าว 0.01</option><option value=".05" selected>ก้าว 0.05</option><option value=".1">ก้าว 0.1</option><option value=".25">ก้าว 0.25</option></select><button id="uen">ขยายลาย</button><button id="usm">ย่อลาย</button><i class="sep"></i><button id="upy">ฉายด้านหน้า</button><button id="upx">ฉายด้านข้าง</button><button id="upz">ฉายด้านบน</button></span>
+<span data-grp="partsLib" hidden style="display:contents"><input id="partName" placeholder="ชื่ออะไหล่" style="width:125px;flex:none"><button id="partSave" class="on">บันทึกที่เลือก</button><select id="partList" style="flex:none;max-width:180px;background:#252e3a;color:#e8eef6;border:1px solid #2f3a48;border-radius:9px;padding:8px"><option value="">— เลือกอะไหล่ที่บันทึก —</option></select><button id="partAdd">เพิ่มเข้าโมเดล</button><button id="partDelete">ลบ</button><button id="partExport">ส่งออกคลัง</button><button id="partImport">นำเข้าคลัง</button><input id="partFile" type="file" accept=".json,application/json" hidden></span><span data-grp="view" hidden style="display:contents"><button id="fa">โฟกัสทั้งหมด</button><button id="fs">โฟกัสที่เลือก</button><i class="sep"></i><button data-v="0,.15">หน้า</button><button data-v="3.1416,.15">หลัง</button><button data-v="-1.5708,.15">ซ้าย</button><button data-v="1.5708,.15">ขวา</button><button data-v="0,1.5">บน</button><button data-v="0,-1.5">ล่าง</button><i class="sep"></i><button data-r="w">เส้น</button><button data-r="s">ทึบ</button><button data-r="t" class="on">เท็กซ์เจอร์</button><button data-r="r">สมจริง</button><button id="cullB">ดูแบบเกม</button><i class="sep"></i><select id="scSel" style="flex:none;background:#252e3a;color:#e8eef6;border:1px solid #2f3a48;border-radius:9px;padding:8px"><option value="0">ฉาก: ปกติ</option><option value="1">เมืองกลางคืน</option><option value="2">สตูดิโอ</option><option value="3">นีออนไซเบอร์</option><option value="4">ถนนพระอาทิตย์ตก</option><option value="5">ลานแข่ง</option><option value="6">ป่าเขา</option><option value="7">ทะเลทราย</option><option value="8">ชายหาด</option><option value="9">หิมะ</option><option value="10">อวกาศ</option><option value="11">ใต้สะพานทางด่วน</option><option value="12">ตลาดนัดกลางคืน</option><option value="13">ปั๊มน้ำมัน</option><option value="14">อู่ซ่อมรถ</option></select><select id="cinSel" style="flex:none;background:#252e3a;color:#e8eef6;border:1px solid #2f3a48;border-radius:9px;padding:8px"><option value="0">กล้อง: หมุนรอบคัน</option><option value="1">แพนสโลว์</option><option value="2">ไดนามิก</option><option value="3">สแกนใกล้ชิด</option><option value="4">โดรนบินลง</option><option value="5">สไลด์เฉียง</option><option value="6">มุมต่ำระดับพื้น</option><option value="7">ตัดต่อหลายช็อต</option></select><button id="cinGo">🎬 เล่น</button><button id="cinRec">⏺ บันทึกวิดีโอ</button><i class="sep"></i><button id="gmode">พื้น: ตามล้อ</button><button id="glow">หาชิ้นต่ำสุด</button></span>
+<span data-grp="susp" hidden style="display:contents"><button data-la="f" class="on">หน้า</button><button data-la="r">หลัง</button><button data-la="a">ทั้งคัน</button><i class="sep"></i><button id="lowDn" class="hot">▼ โหลดต่ำลง</button><button id="lowUp">▲ ยกสูงขึ้น</button><select id="lowStep" style="flex:none;background:#252e3a;color:#e8eef6;border:1px solid #2f3a48;border-radius:9px;padding:8px"><option value=".5">ก้าว 0.5 ซม.</option><option value="1" selected>ก้าว 1 ซม.</option><option value="2">ก้าว 2 ซม.</option><option value="5">ก้าว 5 ซม.</option></select><i class="sep"></i><label class="rl">ลาก ◀ยก · โหลด▶<input type="range" id="lowSl" min="-10" max="10" step=".1" value="0" style="width:140px;touch-action:pan-y"><b id="lowSv">0</b></label><i class="sep"></i><button id="lowShk" class="on">โช๊คยืดหดตาม</button><button id="lowRst">รีเซ็ตโหลด</button><span class="rl"><b id="lowVal" style="min-width:150px">หน้า 0 · หลัง 0 ซม.</b></span></span>
+</div>
+<div class="bar" id="sub2" hidden><span class="rl"><button id="sAuto" class="hot">🔍 ตรวจชิ้นที่ติดล้ออัตโนมัติ</button><span class="rl"><b style="min-width:0;color:#2ee6a6">หรือตั้งเอง ▶</b></span><button id="sLnk">เลือกติดกัน</button><button id="sMul">เลือกหลายอัน</button><button id="lowTw">ติดล้อ</button><button id="lowTs">โช๊ค</button><button id="lowTa">สวิงอาร์ม</button><button id="lowTc">ล้างที่ตั้ง</button><span class="rl"><b id="lowBadge" style="min-width:0;color:#ffd166"></b></span></div>
+<div id="toast" hidden style="position:fixed;left:8px;right:8px;bottom:78px;background:#1f2a38f2;border:1px solid #3b7dd8;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;z-index:50"></div>
+<main><aside id="tree"></aside><div id="v"><canvas id="c"></canvas><div id="st"></div>
+<div id="cam"><button data-c="r" class="on" title="หมุน">↻</button><button data-c="p" title="เลื่อน">✥</button><button data-c="z" title="ซูม">🔍</button><button id="tg" title="รายการชิ้นส่วน">☰</button></div>
+<div id="hint">1 นิ้ว: ตามปุ่มขวา (หมุน/เลื่อน/ซูม) · 2 นิ้ว: ซูมและเลื่อน</div></div></main>
+<input type="file" id="fi" hidden multiple>
+<script>
+(function(){
+const $=id=>document.getElementById(id),cv=$('c'),st=$('st');
+const gl=cv.getContext('webgl',{antialias:true,powerPreference:'high-performance'});
+if(!gl){st.textContent='เบราว์เซอร์นี้ไม่รองรับ WebGL';return}
+const AF=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic'),AFMAX=AF?gl.getParameter(AF.MAX_TEXTURE_MAX_ANISOTROPY_EXT):1;
+const MOBI=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform)),TXBUD=(MOBI?200:600)*1048576;let TXCAP=MOBI?1024:2048;
+let RECHI=false,QA=1,QEMA=16.7,QLAST=0,QCOOL=0,QGOOD=0,QWAIT=4000;// ความละเอียดอัตโนมัติ: QA=สเกลปรับตามความลื่น
+function sizeCv(){const base=devicePixelRatio||1;let dpr=RECHI?Math.min(3,Math.max(2,base,2160/Math.max(cv.clientWidth,cv.clientHeight,1))):Math.min(base,2)*QA;W=cv.clientWidth;H=cv.clientHeight;const w=Math.max(1,Math.round(W*dpr)),h=Math.max(1,Math.round(H*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return dpr}
+// ---------- shaders ----------
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p,n;attribute vec4 c;attribute vec2 t;uniform mat4 m;uniform float s;varying vec4 k;varying vec3 q;varying vec2 w;varying vec3 wp;void main(){gl_Position=m*vec4(p,1.);gl_PointSize=s;k=c;q=n;w=t;wp=p;}'));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec4 k;varying vec3 q;varying vec2 w;varying vec3 wp;uniform sampler2D smp;uniform float ut,um;uniform vec3 ce,mp;void main(){vec4 o=k;if(ut>.5)o*=texture2D(smp,w);if(o.a<.04)discard;float l=1.;vec3 ad=vec3(0.);if(dot(q,q)>.1){vec3 N=normalize(q);if(um>.5){vec3 V=normalize(ce-wp);if(dot(N,V)<0.)N=-N;vec3 L=normalize(vec3(.4,.8,.5));float d=max(dot(N,L),0.),f=max(dot(N,normalize(vec3(-.6,-.4,.3))),0.);vec3 am=mix(vec3(.20,.21,.26),vec3(.52,.52,.50),N.z*.5+.5);float sp=pow(max(dot(N,normalize(L+V)),0.),40.)*.38,rm=pow(1.-max(dot(N,V),0.),3.)*.14;gl_FragColor=vec4(o.rgb*(am+d*.72+f*.22)+vec3(sp+rm),o.a);return;}vec3 V2=normalize(ce-wp);if(dot(N,V2)<0.)N=-N;vec3 L1=normalize(vec3(.4,.8,.5));l=min(1.1,.36*mp.x+mp.y*(.62*max(dot(N,L1),0.)+.2*max(dot(N,normalize(vec3(-.6,-.4,.3))),0.)));ad=vec3(pow(max(dot(reflect(-L1,N),V2),0.),12.)*mp.z*.3);}gl_FragColor=vec4(o.rgb*l+ad,o.a);}'));
+gl.linkProgram(pr);gl.useProgram(pr);
+const A={p:gl.getAttribLocation(pr,'p'),n:gl.getAttribLocation(pr,'n'),c:gl.getAttribLocation(pr,'c'),t:gl.getAttribLocation(pr,'t')},LM=gl.getUniformLocation(pr,'m'),LMP=gl.getUniformLocation(pr,'mp'),LS=gl.getUniformLocation(pr,'s'),LU=gl.getUniformLocation(pr,'ut'),LR=gl.getUniformLocation(pr,'um'),LE=gl.getUniformLocation(pr,'ce');
+[A.p,A.n,A.c].forEach(a=>gl.enableVertexAttribArray(a));
+const mkB=()=>({p:gl.createBuffer(),n:gl.createBuffer(),c:gl.createBuffer(),u:gl.createBuffer(),k:0,hu:false});
+const BL=mkB(),BP=mkB();let BG=[];
+function up(B,p,n,c,u){const put=(b,d)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW)};put(B.p,p);if(n)put(B.n,n);put(B.c,c);if(u)put(B.u,u);B.k=p.length/3;B.hu=!!u;B.hn=!!n}
+function draw(B,type,size,tx){if(!B.k)return;
+ if(B.hu){gl.bindBuffer(gl.ARRAY_BUFFER,B.u);gl.vertexAttribPointer(A.t,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(A.t)}else gl.disableVertexAttribArray(A.t);
+ if(B.hn){gl.bindBuffer(gl.ARRAY_BUFFER,B.n);gl.vertexAttribPointer(A.n,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(A.n)}else{gl.disableVertexAttribArray(A.n);gl.vertexAttrib3f(A.n,0,0,0)}
+ {const st=B.mt&&B.mt.st;gl.uniform3f(LMP,st&&isFinite(st[2])?Math.min(st[2],2):1,st&&isFinite(st[4])?Math.min(st[4],2):1,st&&isFinite(st[3])?Math.min(st[3],2):0)}
+ if(tx){gl.bindTexture(gl.TEXTURE_2D,tx);gl.uniform1f(LU,1)}else gl.uniform1f(LU,0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,B.p);gl.vertexAttribPointer(A.p,3,gl.FLOAT,false,0,0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,B.c);gl.vertexAttribPointer(A.c,4,gl.UNSIGNED_BYTE,true,0,0);
+ gl.uniform1f(LS,size);gl.drawArrays(type,0,B.k)}
+// ---------- math ----------
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const nz=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o};
+const persp=(fv,as,n,f)=>{const t=1/Math.tan(fv/2);return new Float32Array([t/as,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0])};
+const look=(e,t)=>{const z=nz(sub(e,t)),x=nz(cr([0,0,1],z)),y=cr(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,e),-dt(y,e),-dt(z,e),1])};
+let GMODE='wheel',FLZ=NaN,RAX='z',RPV='c',RDRAG=false;
+// ---------- state ----------
+const RT=()=>({n:'dff_root',p:-1,r:[1,0,0,0,1,0,0,0,1],t:[0,0,0],fl:0,h:0});const NM=()=>({v:[],f:[],m:[],uv:[],pt:[],fr:[RT()],mats:[{c:[.62,.7,.82,1],tex:''}]});let rm='t',cm=0,lastSn=0,curG='file',selNode=-1,inc=false,camMode='r',HD=[],tdirty=true;let M=NM(),TX={},sel={v:new Set(),f:new Set()},mode='o',axis=2,mvOn=true,mvFree=true,multi=false,dirty=true,undo=[],MVP=null,W=1,H=1;
+const cam={y:.7,p:.5,d:7,t:[0,0,0]};
+let saveAt=0,touched=false,NOSNAP=false,guardOpen=false;const LITE_TRIS=150000,guardSet=v=>{try{localStorage.setItem('wrpz_g',v)}catch(_){}},guardClr=()=>{try{localStorage.removeItem('wrpz_g')}catch(_){}};const TXRAW=[],POOL=[];
+let redo=[],warnedUndo=false;const usz=x=>typeof x==='string'?x.length:x.o.length*4,trimUndo=()=>{while(undo.length>1&&(undo.length>60||undo.reduce((a,x)=>a+usz(x),0)>(M.v.length>60000?6e6:1.5e7)))undo.shift()};
+const snap=()=>{touched=true;redo.length=0;if(NOSNAP)return;if(M.v.length>150000){undo.length=0;if(!warnedUndo){warnedUndo=true;alert('โมเดลนี้ใหญ่ การลบ/รวมชิ้น/แก้โครง จะย้อนกลับไม่ได้\nแต่การย้าย หมุน ขยาย ย้อนกลับได้ตามปกติ')}return}undo.push(JSON.stringify(M));trimUndo()};
+const snapV=idx=>{touched=true;redo.length=0;if(NOSNAP)return;const a=new Float32Array(idx.length*3);idx.forEach((v,k)=>{const q=M.v[v];a[k*3]=q[0];a[k*3+1]=q[1];a[k*3+2]=q[2]});undo.push({v:idx,o:a});trimUndo()};
+function stepHist(from,to){if(!from.length)return;const e=from.pop();
+ if(typeof e==='string'){if(M.v.length<=150000)to.push(JSON.stringify(M));else to.length=0;M=JSON.parse(e);sel.v.clear();sel.f.clear();selNode=-1}
+ else{const cur=new Float32Array(e.o.length);e.v.forEach((v,k)=>{const q=M.v[v];if(!q)return;cur[k*3]=q[0];cur[k*3+1]=q[1];cur[k*3+2]=q[2];q[0]=e.o[k*3];q[1]=e.o[k*3+1];q[2]=e.o[k*3+2]});const cn=e.n?e.v.map(v=>M.nm&&M.nm[v]?M.nm[v].slice():null):null;if(e.n)e.v.forEach((v,k)=>{if(M.nm&&e.n[k])M.nm[v]=e.n[k].slice()});to.push({v:e.v,o:cur,n:cn})}
+ dirty=tdirty=true}
+function normal(f){const a=M.v[f[0]],b=M.v[f[1]],c=M.v[f[2]];return nz(cr(sub(b,a),sub(c,b)))}
+function selVerts(){if(mode==='v')return[...sel.v];const s=new Set();sel.f.forEach(i=>M.f[i].forEach(v=>s.add(v)));return[...s]}
+function selCount(){return mode==='v'?sel.v.size:mode==='o'?0:sel.f.size}
+function info(){const nd=selNode>=0&&M.fr[selNode]?'['+nmTh(M.fr[selNode].n)+'] ':'';st.textContent=nd+M.v.length+' จุด · '+M.f.length+' หน้า'+(Object.keys(TX).length?' · TXD '+Object.keys(TX).length:'')+(mode==='o'?'':' · เลือก '+selCount())+(mvOn&&mode!=='o'?(mvFree?' · ลากนิ้วเพื่อย้าย (อิสระ)':' · ลากเพื่อย้ายตามแกน '+'XYZ'[axis]):'')}
+// ---------- build buffers ----------
+const hid=i=>{for(let g=0;i>=0&&i<M.fr.length&&g<64;g++){if(M.fr[i].h)return true;i=M.fr[i].p}return false};
+function build(){dirty=false;saveAt=Date.now()+1500;HD=M.fr.map((_,i)=>hid(i));calcFloor();
+ const vis=fi=>!(HD[M.pt[fi]||0]||(M.hf&&M.hf[fi])),cnt={};let tot=0;
+ M.f.forEach((f,fi)=>{if(!vis(fi))return;const mi=M.m[fi]||0;cnt[mi]=(cnt[mi]||0)+f.length-2;tot+=f.length-2});
+ const edgesAll=(rm==='w'&&tot<400000)||((mode==='f'||mode==='v')&&tot<=LITE_TRIS),G={};let ne=0;
+ for(const mi in cnt){const n=cnt[mi]*3,mt=M.mats[mi]||M.mats[0],tx=(rm==='t'||rm==='r')?TX[(mt.tex||'').toLowerCase()]:null;G[mi]={p:new Float32Array(n*3),n:new Float32Array(n*3),c:new Uint8Array(n*4),u:new Float32Array(n*2),o:0,tx:tx?tx.t:null,mt,hasTx:!!tx}}
+ M.f.forEach((f,fi)=>{if(vis(fi)&&(edgesAll||sel.f.has(fi)))ne+=f.length});
+ const LP=new Float32Array(ne*6),LC=new Uint8Array(ne*8);let lo=0;const Z2=[0,0];
+ const V=M.v,UV=M.uv,NMv=(M.nm&&M.nm.length&&V.length>=M.nm.length)?M.nm:null,useN=!!NMv&&rm!=='w',sm=rm==='r'&&!useN;let SN=null;
+ if(sm){SN=new Float32Array(V.length*3);for(let fi=0;fi<M.f.length;fi++){if(!vis(fi))continue;const f=M.f[fi],a=V[f[0]],b=V[f[1]],c=V[f[2]];
+  const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-b[0],vy=c[1]-b[1],vz=c[2]-b[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz_=ux*vy-uy*vx;
+  for(let k=0;k<f.length;k++){const i=f[k]*3;SN[i]+=nx;SN[i+1]+=ny;SN[i+2]+=nz_}}
+  for(let i=0;i<SN.length;i+=3){const l=Math.hypot(SN[i],SN[i+1],SN[i+2])||1;SN[i]/=l;SN[i+1]/=l;SN[i+2]/=l}}
+ for(const mi in G){const g=G[mi];g.col=g.mt.c.map(x=>Math.round(x*255))}
+ const EC1=[35,205,255,255],EC0=[20,26,36,255],CA=.64;
+ for(let fi=0;fi<M.f.length;fi++){if(!vis(fi))continue;const f=M.f[fi],mi=M.m[fi]||0,g=G[mi],s=sel.f.has(fi),a=V[f[0]],b=V[f[1]],c=V[f[2]];
+  let ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-b[0],vy=c[1]-b[1],vz=c[2]-b[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nzz=ux*vy-uy*vx;
+  const ln=Math.hypot(nx,ny,nzz)||1;nx/=ln;ny/=ln;nzz/=ln;const col=g.col,gp=g.p,gn=g.n,gc=g.c,gu=g.u;
+  for(let k=1;k<f.length-1;k++){const ids=[f[0],f[k],f[k+1]];for(let j=0;j<3;j++){const i=ids[j],v=V[i],u=UV[i]||Z2,o=g.o++;
+   gp[o*3]=v[0];gp[o*3+1]=v[1];gp[o*3+2]=v[2];
+   if(useN){const q=NMv[i],l=q?Math.hypot(q[0],q[1],q[2]):0;if(l>.5){gn[o*3]=q[0]/l;gn[o*3+1]=q[1]/l;gn[o*3+2]=q[2]/l}else{gn[o*3]=nx;gn[o*3+1]=ny;gn[o*3+2]=nzz}}
+    else if(sm){const sx=SN[i*3],sy=SN[i*3+1],sz=SN[i*3+2];if(sx*nx+sy*ny+sz*nzz>CA){gn[o*3]=sx;gn[o*3+1]=sy;gn[o*3+2]=sz}else{gn[o*3]=nx;gn[o*3+1]=ny;gn[o*3+2]=nzz}}
+   else{gn[o*3]=nx;gn[o*3+1]=ny;gn[o*3+2]=nzz}
+   gc[o*4]=col[0];gc[o*4+1]=col[1];gc[o*4+2]=col[2];gc[o*4+3]=col[3];gu[o*2]=u[0];gu[o*2+1]=u[1]}}
+  if(edgesAll||s){const ec=s?EC1:EC0;for(let k=0;k<f.length;k++){const p=V[f[k]],q=V[f[(k+1)%f.length]];LP.set(p,lo*3);LP.set(q,lo*3+3);LC.set(ec,lo*4);LC.set(ec,lo*4+4);lo+=2}}}
+ BG=Object.values(G).map((g,i)=>{const B=POOL[i]||(POOL[i]=mkB());up(B,g.p,g.n,g.c,g.u);B.tx=g.tx;B.mt=g.mt;return B});
+ up(BL,LP.subarray(0,lo*3),null,LC.subarray(0,lo*4));
+ if(mode==='v'){const nv=M.v.length,PP=new Float32Array(nv*3),PC=new Uint8Array(nv*4);M.v.forEach((p,i)=>{PP.set(p,i*3);PC.set(sel.v.has(i)?[255,140,26,255]:[77,217,255,255],i*4)});up(BP,PP,null,PC)}else up(BP,new Float32Array(0),null,new Uint8Array(0));
+ info()}
+function frame(now){requestAnimationFrame(frame);
+  if(!RECHI&&QLAST){const d=now-QLAST;if(d>0&&d<100){QEMA+=(d-QEMA)*.08;
+   if(now>QCOOL){if(QEMA>22&&QA>.6){QA=Math.max(.6,QA*.88);QCOOL=now+1200;QGOOD=0;if(QWAIT<60000&&QA<1)QWAIT=Math.min(60000,QWAIT*1.6)}
+    else if(QEMA<17.6&&QA<1){if(!QGOOD)QGOOD=now;else if(now-QGOOD>QWAIT){QA=Math.min(1,QA/.88);QCOOL=now+1200;QGOOD=0}}else if(QEMA>=17.6)QGOOD=0}}}
+  QLAST=now;
+  const dpr=sizeCv();
+ if(dirty)build();
+ const e=[cam.t[0]+cam.d*Math.cos(cam.p)*Math.sin(cam.y),cam.t[1]+cam.d*Math.cos(cam.p)*Math.cos(cam.y),cam.t[2]+cam.d*Math.sin(cam.p)];
+ MVP=mul(persp(.8,W/Math.max(H,1),.05,1000),look(e,cam.t));
+ if(CIN.on)cinStep();gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.07,.09,.12,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);bgDraw();
+ gl.useProgram(pr);gl.uniformMatrix4fv(LM,false,MVP);gl.uniform1f(LR,rm==='r'?1:0);gl.uniform3f(LE,e[0],e[1],e[2]);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);if(SC){groundUpd();gl.uniformMatrix4fv(LM,false,mul(MVP,new Float32Array([1,0,0,0,0,1,0,0,0,0,-1,0,0,0,2*BB.gz,1])));draw(BSC,gl.TRIANGLES,1);if(rm!=='w')BG.forEach(B=>{if(CULL)gl.enable(gl.CULL_FACE);draw(B,gl.TRIANGLES,1,B.tx);gl.disable(gl.CULL_FACE)});gl.uniformMatrix4fv(LM,false,MVP);draw(BGR,gl.TRIANGLES,1);draw(BSC,gl.TRIANGLES,1)}if(rm!=='w')BG.forEach(B=>{if(CULL)gl.enable(gl.CULL_FACE);draw(B,gl.TRIANGLES,1,B.tx);gl.disable(gl.CULL_FACE)});gl.disable(gl.POLYGON_OFFSET_FILL);
+ if(!CIN.on)draw(BL,gl.LINES,1);gl.disable(gl.DEPTH_TEST);if(!CIN.on)draw(BP,gl.POINTS,10*dpr)}
+
+// ---------- scenes + cinematic camera ----------
+const SCN=[null,
+ {k:'city',a:[.02,.03,.08],b:[.14,.17,.34],c:[.02,.02,.04],h:.42,g:[.5,.6,1],gs:.22},
+ {k:'studio',a:[.10,.11,.13],b:[.42,.44,.48],c:[.05,.05,.06],h:.45,g:[1,1,1],gs:.16},
+ {k:'neon',a:[.02,.02,.09],b:[.38,.05,.48],c:[.02,.02,.05],h:.40,g:[.1,.85,1],gs:.28},
+ {k:'road',a:[.10,.08,.28],b:[1,.52,.20],c:[.12,.07,.08],h:.42,g:[1,.65,.25],gs:.45},
+ {k:'race',a:[.05,.02,.04],b:[.70,.14,.10],c:[.04,.02,.02],h:.40,g:[1,.3,.1],gs:.34},
+ {k:'forest',a:[.42,.58,.52],b:[.80,.88,.84],c:[.08,.14,.10],h:.45,g:[1,1,.9],gs:.2},
+ {k:'desert',a:[.35,.55,.90],b:[1,.85,.60],c:[.50,.38,.25],h:.42,g:[1,.9,.6],gs:.42},
+ {k:'beach',a:[.20,.45,.85],b:[1,.70,.50],c:[.10,.30,.40],h:.45,g:[1,.75,.4],gs:.42},
+ {k:'snow',a:[.55,.65,.80],b:[.90,.93,1],c:[.80,.85,.90],h:.45,g:[1,1,1],gs:.2},
+ {k:'space',a:[0,0,.02],b:[.06,.02,.14],c:[0,0,.02],h:.40,g:[.5,.3,1],gs:.3},
+ {k:'under',a:[.05,.04,.03],b:[.55,.35,.12],c:[.03,.03,.03],h:.40,g:[1,.6,.2],gs:.3},
+ {k:'market',a:[.03,.03,.10],b:[.50,.22,.10],c:[.04,.03,.03],h:.42,g:[1,.7,.3],gs:.35},
+ {k:'gas',a:[.04,.06,.18],b:[.30,.38,.62],c:[.05,.05,.07],h:.42,g:[.7,.8,1],gs:.22},
+ {k:'garage',a:[.08,.08,.10],b:[.30,.30,.34],c:[.04,.04,.05],h:.45,g:[1,.95,.85],gs:.14}];
+let SC=0;
+const bgp=gl.createProgram();
+gl.attachShader(bgp,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+gl.attachShader(bgp,sh(gl.FRAGMENT_SHADER,'precision mediump float;uniform vec2 rs;uniform vec3 ca,cb,cc,cg;uniform float hz,gs;void main(){vec2 u=gl_FragCoord.xy/rs;float y=u.y;vec3 c=y>hz?mix(cb,ca,pow((y-hz)/(1.-hz),.7)):mix(cb,cc,pow((hz-y)/hz,.6));vec2 d=(u-vec2(.5,hz))*vec2(rs.x/rs.y,1.);c+=cg*gs*exp(-dot(d,d)*5.);vec2 e=(u-.5)*vec2(rs.x/rs.y,1.);c*=1.-.6*smoothstep(.3,1.,length(e));gl_FragColor=vec4(c,1.);}'));
+gl.bindAttribLocation(bgp,0,'a');gl.linkProgram(bgp);
+const bgBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bgBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+function bgDraw(){if(!SC)return;const S=SCN[SC];gl.useProgram(bgp);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
+ gl.uniform2f(gl.getUniformLocation(bgp,'rs'),cv.width,cv.height);gl.uniform3fv(gl.getUniformLocation(bgp,'ca'),S.a);gl.uniform3fv(gl.getUniformLocation(bgp,'cb'),S.b);gl.uniform3fv(gl.getUniformLocation(bgp,'cc'),S.c);gl.uniform3fv(gl.getUniformLocation(bgp,'cg'),S.g);
+ gl.uniform1f(gl.getUniformLocation(bgp,'hz'),S.h);gl.uniform1f(gl.getUniformLocation(bgp,'gs'),S.gs);
+ gl.bindBuffer(gl.ARRAY_BUFFER,bgBuf);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.useProgram(pr)}
+const BGR=mkB(),BSC=mkB();let grKey='',BB={cx:0,cy:0,z0:0,L:1,x0:-1,x1:1,y0:-1,y1:1,z1:1};
+function bbox(){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(const v of M.v){if(v[0]<x0)x0=v[0];if(v[0]>x1)x1=v[0];if(v[1]<y0)y0=v[1];if(v[1]>y1)y1=v[1];if(v[2]<z0)z0=v[2];if(v[2]>z1)z1=v[2]}
+ if(!M.v.length){x0=y0=z0=-1;x1=y1=z1=1}BB={cx:(x0+x1)/2,cy:(y0+y1)/2,gz:isFinite(FLZ)?FLZ:z0,z0,L:Math.max(x1-x0,y1-y0,z1-z0,.5),x0,x1,y0,y1,z1}}
+const FD=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],rn=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function groundUpd(){const key=SC+':'+M.v.length+':'+(M.v[0]||[]).join()+':'+GMODE+':'+(isFinite(FLZ)?FLZ.toFixed(3):'n');if(key===grKey)return;grKey=key;bbox();
+ const {cx,cy,L}=BB,z0=BB.gz,Sx=SCN[SC],o={P:[],N:[],C:[]},f={P:[],N:null,C:[]},H=3.2*L,WH=2.1*L;
+ const box=(t,x,y,z,sx,sy,sz,c,em)=>{const h=[sx/2,sy/2,sz/2];for(const n of FD){const ax=n[0]?0:n[1]?1:2,u=(ax+1)%3,v=(ax+2)%3,sg=n[0]+n[1]+n[2];
+  const q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{const p=[x,y,z];p[ax]+=sg*h[ax];p[u]+=a*h[u];p[v]+=b*h[v];return p});
+  for(const i of[0,1,2,0,2,3]){t.P.push(...q[i]);t.C.push(c[0],c[1],c[2],255);if(t.N)t.N.push(...(em?[0,0,0]:n))}}};
+ const pri=(t,x,y,z,r,h,c,n)=>{n=n||10;for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+1)/n*6.2832,m=(a+b)/2,nn=[Math.cos(m),Math.sin(m),0],
+  A=[x+r*Math.cos(a),y+r*Math.sin(a)],B=[x+r*Math.cos(b),y+r*Math.sin(b)];
+  for(const p of[[A,z],[B,z],[B,z+h],[A,z],[B,z+h],[A,z+h]]){t.P.push(p[0][0],p[0][1],p[1]);t.C.push(c[0],c[1],c[2],255);if(t.N)t.N.push(...nn)}
+  for(const p of[[x,y],A,B]){t.P.push(p[0],p[1],z+h);t.C.push(c[0],c[1],c[2],255);if(t.N)t.N.push(0,0,1)}}};
+ const cone=(t,x,y,z,r,h,c,n)=>{n=n||8;for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+1)/n*6.2832,m=(a+b)/2,nn=[Math.cos(m)*.6,Math.sin(m)*.6,.8];
+  for(const p of[[x+r*Math.cos(a),y+r*Math.sin(a),z],[x+r*Math.cos(b),y+r*Math.sin(b),z],[x,y,z+h]]){t.P.push(...p);t.C.push(c[0],c[1],c[2],255);if(t.N)t.N.push(...nn)}}};
+ const fan=(t,x,y,z,rx,ry,c,a0,a1,n)=>{n=n||40;for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+1)/n*6.2832;t.P.push(x,y,z,x+rx*Math.cos(a),y+ry*Math.sin(a),z,x+rx*Math.cos(b),y+ry*Math.sin(b),z);t.C.push(c[0],c[1],c[2],a0,c[0],c[1],c[2],a1,c[0],c[1],c[2],a1)}};
+ const quad=(x,y,z,hx,hy,c,al)=>{for(const p of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){f.P.push(x+p[0]*hx,y+p[1]*hy,z);f.C.push(c[0],c[1],c[2],al)}};
+ const sph=(t,x,y,z,r,c,n)=>{n=n||12;const pt=(a,b)=>[Math.sin(a)*Math.cos(b),Math.sin(a)*Math.sin(b),Math.cos(a)];for(let i=0;i<n;i++)for(let j=0;j<2*n;j++){const q=[pt(Math.PI*i/n,Math.PI*j/n),pt(Math.PI*(i+1)/n,Math.PI*j/n),pt(Math.PI*(i+1)/n,Math.PI*(j+1)/n),pt(Math.PI*i/n,Math.PI*(j+1)/n)];
+  for(const m of[0,1,2,0,2,3]){const u=q[m];t.P.push(x+r*u[0],y+r*u[1],z+r*u[2]);t.C.push(c[0],c[1],c[2],255);if(t.N)t.N.push(...u)}}};
+ const room=(c,wc)=>{for(const [x,y,sx,sy] of[[cx,cy-H,2*H,.08*L],[cx,cy+H,2*H,.08*L],[cx-H,cy,.08*L,2*H],[cx+H,cy,.08*L,2*H]])box(o,x,y,z0+WH/2,sx,sy,WH,c)};
+ const k=Sx.k;
+ if(k==='city'){fan(f,cx,cy,z0,8*L,8*L,[20,22,30],170,0,48);
+  for(let i=-9;i<=9;i++)box(f,cx,cy+i*.8*L,z0+.003*L,.04*L,.3*L,.002*L,[220,220,220]);
+  for(let i=0;i<24;i++){const a=i/24*6.2832+rn(i)*.12,r=(5.2+rn(i+9)*1.6)*L,h=(1.6+rn(i+3)*3.4)*L,w=(.9+rn(i+5)*.5)*L,bx=cx+r*Math.cos(a),by=cy+r*Math.sin(a),dx=-Math.cos(a),dy=-Math.sin(a);
+   box(o,bx,by,z0+h/2,w,w,h,[16+rn(i)*14,19+rn(i)*10,32+rn(i)*16]);
+   for(let rr=0;rr<Math.floor(h/(.45*L));rr++)for(let cc=-1;cc<=1;cc++)if(rn(i*50+rr*5+cc+7)>.45)box(o,bx+dx*w/2-dy*cc*.28*L,by+dy*w/2+dx*cc*.28*L,z0+.3*L+rr*.45*L,.14*L,.14*L,.2*L,[255,215,130],1)}
+  for(let i=0;i<8;i++){const a=i/8*6.2832+.3,x=cx+4*L*Math.cos(a),y=cy+4*L*Math.sin(a);pri(o,x,y,z0,.025*L,1.5*L,[40,40,46],8);box(o,x,y,z0+1.5*L,.14*L,.14*L,.04*L,[255,225,160],1);if(i%2)box(o,x,y,z0+1*L,.5*L,.03*L,.2*L,i%4===1?[40,230,255]:[255,60,200],1)}} else if(k==='studio'){quad(cx,cy,z0,H*1.6,H*1.6,[30,31,35],190);fan(f,cx,cy,z0+.002*L,2.2*L,2.2*L,[70,72,80],120,0);
+  for(const s of[-1,1]){box(o,cx+s*3.2*L,cy,z0+.9*L,.05*L,1.6*L,1.6*L,[255,255,255],1);box(o,cx,cy+s*3.2*L,z0+.9*L,1.6*L,.05*L,1.6*L,[255,250,240],1)}}
+ else if(k==='neon'){room([18,18,34]);quad(cx,cy,z0,H,H,[10,10,22],205);
+  for(let w=0;w<4;w++)for(let i=-6;i<=6;i++){const s=w<2,p=(w%2?1:-1)*(H-.07*L),q=i*.14*H,c=(i+w)%2?[40,230,255]:[255,50,200];box(o,s?cx+q:cx+p,s?cy+p:cy+q,z0+WH*.5,s?.03*L:.03*L,s?.03*L:.03*L,WH*.85,c,1)}
+  for(const [x,y,sx,sy] of[[0,-1.7,3.4,.04],[0,1.7,3.4,.04],[-1.7,0,.04,3.4],[1.7,0,.04,3.4]])box(f,cx+x*L,cy+y*L,z0+.004*L,sx*L,sy*L,.004*L,[60,235,255],1)}
+ else if(k==='road'){fan(f,cx,cy,z0,8*L,8*L,[46,46,52],235,0,48);
+  for(let i=-9;i<=9;i++)box(f,cx,cy+i*.85*L,z0+.003*L,.06*L,.42*L,.002*L,[235,175,35]);
+  for(let i=0;i<30;i++){const a=i/30*6.2832+rn(i)*.1,r=(6.2+rn(i+9)*1.4)*L,h=(.6+rn(i+3)*2.2)*L,w=(.7+rn(i+5)*.9)*L;box(o,cx+r*Math.cos(a),cy+r*Math.sin(a),z0+h/2,w,w,h,[24+rn(i)*14,17+rn(i)*8,34+rn(i)*14])}
+  for(let i=0;i<8;i++){const a=i/8*6.2832+.2;pri(o,cx+4*L*Math.cos(a),cy+4*L*Math.sin(a),z0,.025*L,1.5*L,[40,40,46],8);box(o,cx+4*L*Math.cos(a),cy+4*L*Math.sin(a),z0+1.5*L,.14*L,.14*L,.04*L,[255,220,150],1)}}
+ else if(k==='race'){fan(f,cx,cy,z0,9*L,9*L,[72,72,76],235,0,48);
+  for(let i=-6;i<=6;i++)for(const [x,y,sx,sy] of[[i*.5,-3.2,.5,.14],[i*.5,3.2,.5,.14],[-3.2,i*.5,.14,.5],[3.2,i*.5,.14,.5]])box(f,cx+x*L,cy+y*L,z0+.01*L,sx*L,sy*L,.02*L,(i%2?[235,235,235]:[210,25,25]));
+  for(const [x,y] of[[-3.6,-3.6],[3.6,-3.6],[3.6,3.6],[-3.6,3.6],[0,-4.2],[0,4.2]])for(let j=0;j<3;j++)pri(o,cx+x*L,cy+y*L,z0+j*.12*L,.22*L,.12*L,[20,20,22],12);
+  for(const s of[-1,1])box(o,cx+s*5*L,cy,z0+.45*L,.1*L,6*L,.9*L,[200,40,35])}
+ else if(k==='forest'){fan(f,cx,cy,z0,9*L,9*L,[42,92,42],235,0,48);
+  for(let i=0;i<34;i++){const a=i/34*6.2832+rn(i)*.2,r=(3+rn(i+1)*4)*L,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a),h=(.9+rn(i+2)*1.2)*L;pri(o,x,y,z0,.08*L,h*.35,[85,58,35],8);cone(o,x,y,z0+h*.25,.45*L,h*.55,[26,86+rn(i)*30,40],9);cone(o,x,y,z0+h*.55,.34*L,h*.5,[30,96+rn(i)*30,46],9)}}
+ else if(k==='desert'){fan(f,cx,cy,z0,10*L,10*L,[212,172,112],240,0,48);
+  for(let i=0;i<14;i++){const a=i/14*6.2832+rn(i)*.2,r=(5+rn(i+1)*3)*L;cone(o,cx+r*Math.cos(a),cy+r*Math.sin(a),z0,(1.6+rn(i+2))*L,(.5+rn(i+3)*.5)*L,[205,160,98],12)}
+  for(let i=0;i<16;i++){const a=rn(i+20)*6.2832,r=(2.8+rn(i+21)*4)*L,s2=(.12+rn(i+22)*.25)*L;box(o,cx+r*Math.cos(a),cy+r*Math.sin(a),z0+s2/2,s2*1.4,s2,s2,[128+rn(i)*30,92,62])}
+  for(let i=0;i<5;i++){const a=i/5*6.2832+.5,x=cx+(3.6+rn(i)*1.5)*L*Math.cos(a),y=cy+(3.6+rn(i)*1.5)*L*Math.sin(a);pri(o,x,y,z0,.07*L,.8*L,[50,120,60],8);pri(o,x+.16*L,y,z0+.3*L,.045*L,.3*L,[50,120,60],8);pri(o,x-.16*L,y,z0+.4*L,.045*L,.25*L,[50,120,60],8)}}
+ else if(k==='beach'){fan(f,cx,cy,z0,9*L,9*L,[226,206,160],240,0,48);
+  box(f,cx,cy+6.2*L,z0+.002*L,9*L,4*L,.002*L,[24,108,150]);box(f,cx,cy+2.3*L,z0+.004*L,9*L,.1*L,.002*L,[235,246,250]);
+  for(let i=0;i<5;i++){const x=cx+(i-2)*1.7*L+rn(i)*.4*L,y=cy-(2.6+rn(i+1)*1.2)*L,h=(1.5+rn(i+2)*.4)*L;pri(o,x,y,z0,.05*L,h,[110,78,45],8);
+   for(let j=0;j<3;j++)box(o,x,y,z0+h,j===0?1.1*L:.14*L,j===1?1.1*L:.14*L,.04*L,[40,130,55]);box(o,x,y,z0+h,.8*L,.8*L,.03*L,[34,115,48])}}
+ else if(k==='snow'){fan(f,cx,cy,z0,10*L,10*L,[236,241,250],245,0,48);
+  for(let i=0;i<5;i++){const a=i/5*6.2832+.4;cone(o,cx+5*L*Math.cos(a),cy+5*L*Math.sin(a),z0,1.3*L,.45*L,[245,248,255],12)}
+  for(let i=0;i<26;i++){const a=i/26*6.2832+rn(i)*.2,r=(3.3+rn(i+1)*4)*L,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a),h=(1+rn(i+2)*1)*L;pri(o,x,y,z0,.06*L,.3*L,[80,55,38],8);
+   cone(o,x,y,z0+.25*L,.5*L,h*.5,[24,78,52],9);cone(o,x,y,z0+.25*L+h*.3,.38*L,h*.5,[28,88,58],9);cone(o,x,y,z0+.25*L+h*.6,.26*L,h*.45,[245,248,255],9)}}
+ else if(k==='space'){fan(f,cx,cy,z0,3.1*L,3.1*L,[90,200,255],255,255,48);fan(f,cx,cy,z0+.002*L,3*L,3*L,[28,30,44],215,215,48);
+  sph(o,cx-9*L,cy+16*L,z0+6*L,3.5*L,[200,120,70],16);sph(o,cx+14*L,cy+10*L,z0+9*L,5*L,[70,110,190],16);sph(o,cx+3*L,cy-18*L,z0+3*L,2.2*L,[190,190,210],14);
+  for(let i=0;i<220;i++){const a=rn(i)*6.2832,e=rn(i+7)*1.4-.1,r=26*L;box(o,cx+r*Math.cos(a)*Math.cos(e),cy+r*Math.sin(a)*Math.cos(e),z0+r*Math.sin(e),.07*L,.07*L,.07*L,[255,255,255],1)}}
+ else if(k==='under'){fan(f,cx,cy,z0,8*L,8*L,[62,62,64],240,0,48);
+  for(let i=-9;i<=9;i++)box(f,cx,cy+i*.85*L,z0+.003*L,.05*L,.42*L,.002*L,[235,175,35]);
+  box(o,cx,cy,z0+2.4*L,15*L,15*L,.4*L,[92,92,94]);
+  for(const [x,y] of[[-4,-4],[4,-4],[4,4],[-4,4]]){box(o,cx+x*L,cy+y*L,z0+1.2*L,.7*L,.7*L,2.4*L,[100,100,102]);for(let j=0;j<4;j++)box(o,cx+x*L,cy+y*L,z0+.12*L+j*.2*L,.74*L,.74*L,.1*L,j%2?[20,20,20]:[240,190,20])}
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)box(o,cx+i*2.4*L,cy+j*2.4*L,z0+2.18*L,.9*L,.12*L,.05*L,[255,175,75],1)}
+ else if(k==='market'){fan(f,cx,cy,z0,8*L,8*L,[64,58,52],235,0,48);const tc=[[210,50,45],[40,110,200],[240,190,40],[50,160,90]];
+  for(let sd=0;sd<4;sd++)for(let i=0;i<4;i++){const u=(i-1.5)*1.35*L,hz=sd<2,dd=(sd%2?1:-1)*3.7*L,x=hz?cx+u:cx+dd,y=hz?cy+dd:cy+u,sx=hz?1.1*L:.8*L,sy=hz?.8*L:1.1*L;
+   box(o,x,y,z0+.2*L,sx*.9,sy*.9,.4*L,[130,95,62]);box(o,x,y,z0+.46*L,sx*.8,sy*.8,.1*L,[200+rn(i+sd)*40,120+rn(i*3+sd)*80,60+rn(i+sd*7)*80]);
+   box(o,x,y,z0+1.5*L,sx*1.05,sy*1.05,.05*L,tc[(i+sd)%4]);for(const [ax,ay] of[[-1,-1],[1,-1],[1,1],[-1,1]])pri(o,x+ax*sx*.5,y+ay*sy*.5,z0,.02*L,1.5*L,[190,190,195],6);
+   box(o,x,y,z0+1.42*L,.1*L,.1*L,.1*L,[255,220,150],1)}
+  for(let i=0;i<44;i++){const a=i/44*6.2832;box(o,cx+2.9*L*Math.cos(a),cy+2.9*L*Math.sin(a),z0+2*L,.09*L,.09*L,.09*L,[[255,200,100],[255,90,90],[120,220,255]][i%3],1)}
+  for(let i=0;i<10;i++){const a=i/10*6.2832+.3;sph(o,cx+3.2*L*Math.cos(a),cy+3.2*L*Math.sin(a),z0+1.85*L,.12*L,[220,40,30],8)}}
+ else if(k==='gas'){fan(f,cx,cy,z0,9*L,9*L,[112,112,118],240,0,48);
+  box(o,cx,cy,z0+2.2*L,9*L,6*L,.25*L,[236,236,238]);
+  for(const [x,y,sx,sy] of[[0,-3,9,.1],[0,3,9,.1],[-4.5,0,.1,6],[4.5,0,.1,6]])box(o,cx+x*L,cy+y*L,z0+2.2*L,sx*L,sy*L,.5*L,(x+y>0)?[240,190,30]:[30,90,190]);
+  box(o,cx,cy,z0+2.06*L,8.6*L,5.6*L,.04*L,[255,255,245],1);
+  for(const [x,y] of[[-3.6,-2.2],[3.6,-2.2],[3.6,2.2],[-3.6,2.2]])box(o,cx+x*L,cy+y*L,z0+1.05*L,.4*L,.4*L,2.1*L,[235,235,238]);
+  for(const [x,y] of[[-2.1,-.8],[-2.1,.8],[2.1,-.8],[2.1,.8]]){box(o,cx+x*L,cy+y*L,z0+.06*L,.9*L,.5*L,.12*L,[150,150,152]);box(o,cx+x*L,cy+y*L,z0+.65*L,.4*L,.3*L,1.1*L,[215,50,45]);
+   box(o,cx+x*L,cy+y*L,z0+.85*L,.2*L,.32*L,.22*L,[70,235,130],1);pri(o,cx+(x>0?x*L-.24*L:x*L+.24*L),cy+y*L,z0+.5*L,.03*L,.4*L,[25,25,28],6)}
+  box(o,cx,cy+4.6*L,z0+.8*L,8*L,1.4*L,1.6*L,[226,226,220]);box(o,cx,cy+3.88*L,z0+.8*L,7*L,.04*L,.9*L,[150,215,235],1);box(o,cx,cy+3.86*L,z0+1.7*L,8.2*L,.2*L,.2*L,[200,40,40]);
+  pri(o,cx-5.2*L,cy-2.5*L,z0,.06*L,3.2*L,[220,220,225],10);box(o,cx-5.2*L,cy-2.5*L,z0+3.1*L,.9*L,.15*L,.9*L,[240,190,30],1);
+  for(let i=-3;i<=3;i++)box(f,cx+i*1.1*L,cy-3.6*L,z0+.003*L,.04*L,.7*L,.002*L,[235,235,235])}
+ else if(k==='garage'){room([150,156,162]);quad(cx,cy,z0,H,H,[58,58,62],225);
+  for(let i=0;i<7;i++)fan(f,cx+(rn(i)*2-1)*2.2*L,cy+(rn(i+3)*2-1)*2.2*L,z0+.004*L,(.3+rn(i+5)*.4)*L,(.2+rn(i+6)*.3)*L,[10,10,12],170,0,20);
+  for(let i=-4;i<=4;i++)for(const [x,y,sx,sy] of[[i*.4,-1.8,.2,.08],[i*.4,1.8,.2,.08],[-1.8,i*.4,.08,.2],[1.8,i*.4,.08,.2]])box(f,cx+x*L,cy+y*L,z0+.004*L,sx*L,sy*L,.002*L,i%2?[20,20,20]:[240,190,20]);
+  box(o,cx,cy+H-.05*L,z0+WH*.45,2.6*L,.03*L,WH*.85,[175,178,184]);for(let j=0;j<10;j++)box(o,cx,cy+H-.07*L,z0+.12*L+j*.17*L,2.6*L,.02*L,.02*L,[110,112,118]);
+  for(let i=-1;i<=1;i++){box(o,cx-H+.4*L,cy+i*.9*L,z0+.55*L,.5*L,.8*L,1.1*L,[205,40,35]);for(let j=0;j<4;j++)box(o,cx-H+.66*L,cy+i*.9*L,z0+.2*L+j*.25*L,.01*L,.7*L,.03*L,[60,15,15])}
+  box(o,cx+H-.4*L,cy,z0+.9*L,.6*L,2.4*L,.06*L,[120,88,55]);for(const y of[-1.1,1.1])for(const x of[-.2,.2])box(o,cx+H-.4*L+x*L,cy+y*L,z0+.45*L,.06*L,.06*L,.9*L,[80,80,85]);
+  box(o,cx+H-.06*L,cy,z0+1.5*L,.03*L,2.4*L,.9*L,[165,135,95]);for(let i=0;i<8;i++)box(o,cx+H-.1*L,cy+(i-3.5)*.28*L,z0+1.5*L+(rn(i)-.5)*.4*L,.02*L,.06*L,.3*L,[[60,60,66],[205,40,35],[240,190,30]][i%3]);
+  for(const [x,y] of[[-1,-1],[1,-1],[1,1]])for(let j=0;j<4;j++)pri(o,cx+x*(H-.7*L),cy+y*(H-.7*L),z0+j*.22*L,.28*L,.22*L,[22,22,24],12);
+  for(let i=0;i<3;i++)pri(o,cx-H+.5*L+i*.6*L,cy+H-.5*L,z0,.25*L,.8*L,i===1?[200,40,35]:[30,70,160],12);
+  for(const [x,y] of[[-1.8,-1.8],[1.8,-1.8],[1.8,1.8],[-1.8,1.8]])box(o,cx+x*L,cy+y*L,z0+2*L,2.4*L,.1*L,.05*L,[255,250,235],1);
+  for(let i=-1;i<=1;i++)box(o,cx+i*1.1*L,cy-H+.05*L,z0+1.4*L,.6*L,.02*L,.8*L,[[220,60,50],[50,110,200],[240,190,40]][i+1])}
+ fan(f,cx,cy,z0+.006*L,(BB.x1-BB.x0)*.62,(BB.y1-BB.y0)*.62,[0,0,0],150,0,32);
+ up(BSC,new Float32Array(o.P),new Float32Array(o.N),new Uint8Array(o.C));up(BGR,new Float32Array(f.P),null,new Uint8Array(f.C))}
+const CIN={on:false,type:0,t0:0,B:null,rec:null,prm:'t'};const CDUR=[12,10,14,12,12,10,12,16];
+function cinStep(){const dur=CDUR[CIN.type],t=(performance.now()-CIN.t0)/1000,ph=t%dur,k=6.2832*ph/dur,B=CIN.B,L=BB.L,ax=(BB.x1-BB.x0>=BB.y1-BB.y0)?0:1,ty=CIN.type,D0=Math.min(B.d,L*2.3);
+ if(CIN.rec&&t>=dur){const r=CIN.rec;CIN.rec=null;r.stop();return}
+ cam.t=B.t.slice();
+ if(ty===0){cam.y=B.y+k;cam.p=.17+.05*Math.sin(2*k);cam.d=D0*.92}
+ else if(ty===1){const e=.5-.5*Math.cos(k);cam.y=B.y+Math.sin(k);cam.p=.07+.12*e;cam.d=D0*(1.1-.38*e)}
+ else if(ty===2){cam.y=B.y+2*k;cam.p=.26+.2*Math.sin(k*2);cam.d=D0*(.82+.2*Math.sin(k))}
+ else if(ty===3){cam.t[ax]=B.t[ax]+Math.sin(k)*.34*L;cam.y=B.y+.9*Math.sin(k);cam.p=.08+.07*(.5-.5*Math.cos(2*k));cam.d=L*.95}
+ else if(ty===4){cam.y=B.y+k;cam.p=.48+.4*Math.cos(k);cam.d=L*(1.7+.7*Math.cos(k))}
+ else if(ty===5){cam.y=B.y+.9*Math.sin(k)+.4*Math.sin(3*k);cam.p=.12+.05*Math.sin(2*k);cam.d=L*(1.3+.25*Math.sin(2*k))}
+ else if(ty===6){cam.y=B.y+k;cam.p=.025+.035*Math.sin(2*k);cam.d=L*1.15}
+ else{const sh=Math.min(3,Math.floor(ph/4)),u=(ph%4)/4,S=[[.5+.15*u,.15,1.5],[3.6-.3*u,.04,1.0],[2+.4*u,1.1,1.8],[1.57+.3*u,.1,.8]][sh];
+  cam.y=B.y+S[0];cam.p=S[1];cam.d=L*S[2];if(sh===3)cam.t[ax]=B.t[ax]+(.12+.1*u)*L}}
+function cinStart(){if(CIN.on)return;if(!SC){$('scSel').value='1';SC=1}CIN.prm=rm;if(rm!=='r')document.querySelector('[data-r="r"]').click();
+ bbox();CIN.B={y:cam.y,p:cam.p,d:cam.d,t:cam.t.slice()};CIN.type=+$('cinSel').value;CIN.t0=performance.now();CIN.on=true;$('cinGo').textContent='⏹ หยุด'}
+function cinStop(){if(!CIN.on)return;CIN.on=false;RECHI=false;if(CIN.rec){try{CIN.rec.stop()}catch(_){}CIN.rec=null}const B=CIN.B;if(B){cam.y=B.y;cam.p=B.p;cam.d=B.d;cam.t=B.t}
+ $('cinGo').textContent='🎬 เล่น';$('cinRec').disabled=false;const b=document.querySelector('[data-r="'+CIN.prm+'"]');if(b&&rm!==CIN.prm)b.click()}
+function cinRecord(){if(!window.MediaRecorder||!cv.captureStream){toast('เบราว์เซอร์นี้ไม่รองรับการบันทึกวิดีโอ');return}
+ if(CIN.on)cinStop();cinStart();
+ const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+ RECHI=true;const dp_=sizeCv(),vbr=Math.round(Math.min(45e6,Math.max(16e6,cv.width*cv.height*60*.12)));
+ let rec;try{rec=new MediaRecorder(cv.captureStream(60),mt?{mimeType:mt,videoBitsPerSecond:vbr}:{videoBitsPerSecond:vbr})}catch(e){RECHI=false;toast('เริ่มบันทึกไม่ได้: '+e.message);cinStop();return}
+ const ch=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ rec.onstop=()=>{const ty=mt||'video/webm',bl=new Blob(ch,{type:ty}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=outBase()+'_cinematic.'+(ty.includes('mp4')?'mp4':'webm');document.body.appendChild(a);a.click();a.remove();toast('บันทึกวิดีโอเสร็จแล้ว ('+Math.round(bl.size/1024)+' KB)',6000);cinStop()};
+ CIN.rec=rec;CIN.t0=performance.now();rec.start();$('cinRec').disabled=true;toast('กำลังบันทึก 60fps '+cv.width+'×'+cv.height+' · '+CDUR[CIN.type]+' วินาที · อย่าสลับแอป',CDUR[CIN.type]*1000)}
+$('scSel').onchange=e=>{SC=+e.target.value;grKey=''};
+$('cinGo').onclick=()=>CIN.on?cinStop():cinStart();$('cinRec').onclick=cinRecord;
+cv.addEventListener('pointerdown',()=>{if(CIN.on&&!CIN.rec)cinStop()});
+function proj(p){const m=MVP,x=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],y=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];
+ if(w<=0)return null;return[(x/w*.5+.5)*W,(1-(y/w*.5+.5))*H,w]}
+// ---------- primitives ----------
+function prim(t){snap();const b=M.v.length,v=[],f=[],nd=selNode>=0&&selNode<M.fr.length?selNode:0;
+ if(t==='box'){for(const[x,y,z]of[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]])v.push([x,y,z]);
+  f.push([4,5,6,7],[1,0,3,2],[5,1,2,6],[0,4,7,3],[7,6,2,3],[0,1,5,4])}
+ else if(t==='pln'){v.push([-2,0,-2],[2,0,-2],[2,0,2],[-2,0,2]);f.push([3,2,1,0])}
+ else if(t==='sph'){const S=16,R=10;v.push([0,1,0]);for(let i=1;i<R;i++)for(let j=0;j<S;j++){const th=i*Math.PI/R,ph=j*2*Math.PI/S;v.push([Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph)])}v.push([0,-1,0]);
+  const r=(i,j)=>1+(i-1)*S+(j%S);for(let j=0;j<S;j++){f.push([0,r(1,j+1),r(1,j)]);for(let i=1;i<R-1;i++)f.push([r(i,j),r(i,j+1),r(i+1,j+1),r(i+1,j)]);f.push([v.length-1,r(R-1,j),r(R-1,j+1)])}}
+ else if(t==='cone'){const S=16;for(let j=0;j<S;j++)v.push([Math.cos(j*2*Math.PI/S),-1,Math.sin(j*2*Math.PI/S)]);v.push([0,1,0]);
+  for(let j=0;j<S;j++)f.push([(j+1)%S,j,S]);f.push([...Array(S).keys()])}
+ else if(t==='tube'){const S=16,r=.7,ring=(R,y)=>{for(let j=0;j<S;j++)v.push([R*Math.cos(j*2*Math.PI/S),y,R*Math.sin(j*2*Math.PI/S)])};ring(1,1);ring(1,-1);ring(r,1);ring(r,-1);
+  for(let j=0;j<S;j++){const k=(j+1)%S;f.push([j,k,S+k,S+j]);f.push([2*S+j,3*S+j,3*S+k,2*S+k]);f.push([2*S+j,2*S+k,k,j]);f.push([S+j,S+k,3*S+k,3*S+j])}}
+ else if(t==='tor'){const U=20,V2=10,R=1,r=.35;for(let i=0;i<U;i++)for(let j=0;j<V2;j++){const th=i*2*Math.PI/U,ph=j*2*Math.PI/V2,q=R+r*Math.cos(ph);v.push([q*Math.cos(th),r*Math.sin(ph),q*Math.sin(th)])}
+  for(let i=0;i<U;i++)for(let j=0;j<V2;j++){const i2=(i+1)%U,j2=(j+1)%V2;f.push([i*V2+j,i*V2+j2,i2*V2+j2,i2*V2+j])}}
+ else{const S=16;for(let j=0;j<S;j++)v.push([Math.cos(j*2*Math.PI/S),1,Math.sin(j*2*Math.PI/S)]);for(let j=0;j<S;j++)v.push([Math.cos(j*2*Math.PI/S),-1,Math.sin(j*2*Math.PI/S)]);
+  for(let j=0;j<S;j++){const k=(j+1)%S;f.push([j,k,S+k,S+j])}f.push([...Array(S).keys()].reverse(),[...Array(S).keys()].map(i=>S+i))}
+ v.forEach((p,i)=>{p=v[i]=[p[0],-p[2],p[1]];M.v.push(p);M.uv.push([p[0]*.5+.5,t==='pln'?p[2]*.25+.5:.5-p[1]*.5])});const s0=M.f.length;f.forEach(q=>{M.f.push(q.map(i=>i+b));M.m.push(0);M.pt.push(nd)});
+ sel.v.clear();sel.f.clear();if(mode==='o')mode=setMode('f');if(mode!=='v')f.forEach((_,i)=>sel.f.add(s0+i));else for(let i=0;i<v.length;i++)sel.v.add(b+i);dirty=true}
+function compact(){const used=new Set();M.f.forEach(f=>f.forEach(i=>used.add(i)));const map=new Map(),nv=[],nu=[],NM0=M.nm&&M.nm.length?M.nm:null,nn=NM0?[]:null;used.forEach(i=>{map.set(i,nv.length);nv.push(M.v[i]);nu.push(M.uv[i]||[0,0]);if(nn)nn.push(NM0[i]||[0,0,0])});M.v=nv;M.uv=nu;if(nn)M.nm=nn;M.f=M.f.map(f=>f.map(i=>map.get(i)))}
+// ---------- editing ----------
+function extrude(){if(mode!=='f'||!sel.f.size){alert('เลือกโหมด "หน้า" แล้วแตะเลือกหน้าก่อน');return}
+ snap();sel.f.forEach(fi=>{const f=M.f[fi],n=normal(f),nw=f.map(i=>{M.v.push(M.v[i].map((c,k)=>c+n[k]*.5));M.uv.push(M.uv[i]||[0,0]);if(M.nm&&M.nm.length===M.v.length-1)M.nm.push((M.nm[i]||[0,0,0]).slice());return M.v.length-1});
+  for(let i=0;i<f.length;i++){const j=(i+1)%f.length;M.f.push([f[i],f[j],nw[j],nw[i]]);M.m.push(M.m[fi]||0);M.pt.push(M.pt[fi]||0)}M.f[fi]=nw});dirty=true}
+function del(){if(!selCount())return;snap();const keep=M.f.map((f,i)=>mode!=='v'?!sel.f.has(i):!f.some(j=>sel.v.has(j)));M.m=M.m.filter((_,i)=>keep[i]);M.pt=M.pt.filter((_,i)=>keep[i]);if(M.hf)M.hf=Array.from(M.hf).filter((_,i)=>keep[i]);M.f=M.f.filter((_,i)=>keep[i]);compact();sel.v.clear();sel.f.clear();dirty=true}
+function pick(x,y){let hit=-1;
+ if(mode==='v'&&curG!=='tx'&&curG!=='mat'){let bd=34;M.v.forEach((p,i)=>{const s=proj(p);if(!s)return;const d=Math.hypot(s[0]-x,s[1]-y);if(d<bd){bd=d;hit=i}})}
+ else{let bw=1e9;M.f.forEach((f,fi)=>{if(HD[M.pt[fi]||0]||(M.hf&&M.hf[fi]))return;const s=f.map(i=>proj(M.v[i]));if(s.some(q=>!q))return;
+   for(let k=1;k<f.length-1;k++){const a=s[0],b=s[k],c=s[k+1],d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(!d)continue;
+    const l1=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/d,l2=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/d;
+    if(l1>=0&&l2>=0&&l1+l2<=1){const w=a[2]*l1+b[2]*l2+c[2]*(1-l1-l2);if(w<bw){bw=w;hit=fi}}}})}
+ if(curG==='mat'){if(hit<0)return;const mi=M.m[hit]||0,frame=M.pt[hit]||0;
+  if(mode==='o'||mode==='v')mode='f';
+  const partFaces=M.f.map((f,fi)=>fi).filter(fi=>(M.pt[fi]||0)===frame&&!(M.hf&&M.hf[fi]));
+  const already=selNode===frame&&partFaces.length>0&&partFaces.every(fi=>sel.f.has(fi));
+  sel.v.clear();sel.f.clear();
+  if(already){selNode=-1;matEditKey='';matEditTargets=[];toast('ยกเลิกการเลือกชิ้นส่วนแล้ว',2200)}
+  else{selNode=frame;partFaces.forEach(fi=>sel.f.add(fi));cm=mi;matEditKey='';matEditTargets=[];renderMats();toast('เลือกทั้งชิ้นส่วน ['+nmTh(M.fr[frame]?.n||'')+'] · '+sel.f.size.toLocaleString()+' หน้า',3500)}
+  dirty=tdirty=true;return}
+ if(curG==='tx'){if(hit<0)return;const mt=M.mats[M.m[hit]||0],k=((mt&&mt.tex)||'').toLowerCase();
+  if(k&&TX[k]){
+   const frame=M.pt[hit]||0,partFaces=M.f.map((f,fi)=>fi).filter(fi=>(M.pt[fi]||0)===frame&&!(M.hf&&M.hf[fi]));
+   const already=selNode===frame&&partFaces.length>0&&partFaces.every(fi=>sel.f.has(fi));
+   mode='f';sel.v.clear();sel.f.clear();
+   if(already){selNode=-1;txScopeKey='';toast('ยกเลิกการเลือกชิ้นส่วนแล้ว',2200)}
+   else{selNode=frame;partFaces.forEach(fi=>sel.f.add(fi));txCur=k;txScopeKey='';txList();toast('เลือกทั้งชิ้นส่วน ['+nmTh(M.fr[frame]?.n||'')+'] · เท็กซ์เจอร์ '+k,3500)}
+   dirty=tdirty=true;
+  }else toast(k?'ส่วนนี้ใช้รูป "'+k+'" ซึ่งไม่มีใน TXD ที่เปิด':'ส่วนนี้ไม่มีรูป (ใช้สีเรียบ) ไปแก้ที่แท็บ "วัสดุ"',5000);return}
+ if(mode==='p'){if(hit>=0)selectNode(M.pt[hit]||0);else if(!multi){sel.f.clear();selNode=-1;tdirty=dirty=true}return}
+ if(mode==='f'&&hit>=0&&(linked||byMat)){const g=grp(hit);if(!multi)sel.f.clear();const on=g.every(i=>sel.f.has(i));g.forEach(i=>on?sel.f.delete(i):sel.f.add(i));dirty=true;return}
+ const S=mode==='v'?sel.v:sel.f;
+ if(hit<0){if(!multi)S.clear();dirty=true;return}
+ if(multi){if(S.has(hit))S.delete(hit);else S.add(hit)}
+ else{const already=S.size===1&&S.has(hit);S.clear();if(!already)S.add(hit)}
+ dirty=true}
+function viewVec(){const e=[Math.cos(cam.p)*Math.sin(cam.y),Math.cos(cam.p)*Math.cos(cam.y),Math.sin(cam.p)],r=nz(cr([0,0,1],e));return{e,r,u:cr(e,r)}}
+function moveSel(dx,dy,vs0,c0){const vs=vs0||selVerts();if(!vs.length)return;let c=c0;if(!c){c=[0,0,0];vs.forEach(i=>{for(let k=0;k<3;k++)c[k]+=M.v[i][k]/vs.length})}
+ let m;
+ if(mvFree){const{e,r,u}=viewVec(),dist=Math.max(.1,(cam.t[0]+cam.d*e[0]-c[0])*e[0]+(cam.t[1]+cam.d*e[1]-c[1])*e[1]+(cam.t[2]+cam.d*e[2]-c[2])*e[2]),k=dist*.85/Math.max(H,1);
+  m=[0,1,2].map(i=>(r[i]*dx-u[i]*dy)*k)}
+ else{const ax=[0,0,0];ax[axis]=1;const a=proj(c),b=proj([c[0]+ax[0],c[1]+ax[1],c[2]+ax[2]]);if(!a||!b)return;
+  const d=[b[0]-a[0],b[1]-a[1]],l=d[0]*d[0]+d[1]*d[1];if(l<1e-6)return;m=[0,0,0];m[axis]=(dx*d[0]+dy*d[1])/l}
+ vs.forEach(i=>{const p=M.v[i];p[0]+=m[0];p[1]+=m[1];p[2]+=m[2]});for(let k=0;k<3;k++)c[k]+=m[k];dirty=true}
+// ---------- OBJ ----------
+function parseOBJ(t){const o=NM(),vt=[];for(const l of t.split('\n')){const a=l.trim().split(/\s+/);
+ if(a[0]==='v')o.v.push([+a[1],+a[2],+a[3]]);else if(a[0]==='vt')vt.push([+a[1],1-a[2]]);
+ else if(a[0]==='f'){const q=a.slice(1).map(s=>{const p=s.split('/'),i=parseInt(p[0]),vi=i<0?o.v.length+i:i-1;if(p[1]&&!o.uv[vi])o.uv[vi]=vt[parseInt(p[1])-1];return vi});if(q.length>2){o.f.push(q);o.m.push(0);o.pt.push(0)}}}
+ o.v.forEach((_,i)=>o.uv[i]=o.uv[i]||[0,0]);return o}
+// ---------- RenderWare: DFF / TXD ----------
+const ch=(dv,o,e)=>{e=Math.min(e,dv.byteLength);const r=[];while(o+12<=e){const z=dv.getUint32(o+4,true);r.push({t:dv.getUint32(o,true),s:Math.min(z,e-o-12),v:dv.getUint32(o+8,true),o:o+12});o+=12+z}return r};
+const badFile=(ab,what)=>{const dv=new DataView(ab),n=Math.min(16,ab.byteLength),h=hx(dv,0,n),hint=/^(1f8b|789c|78da|7801|504b)/i.test(h)?' (ไฟล์น่าจะถูกบีบอัดหรือเข้ารหัส)':'';return new Error(what+' · ขนาด '+ab.byteLength+' ไบต์ · ไบต์แรก '+h+hint)};
+const hx=(dv,o,n)=>{let r='';for(let i=0;i<n;i++)r+=dv.getUint8(o+i).toString(16).padStart(2,'0');return r};
+const rs=(dv,o,n)=>{let r='';for(let i=0;i<n;i++){const c=dv.getUint8(o+i);if(!c)break;r+=String.fromCharCode(c)}return r};
+function parseDFF(ab){const dv=new DataView(ab),cl=ch(dv,0,ab.byteLength).find(c=>c.t==0x10);if(!cl)throw badFile(ab,'ไม่ใช่ DFF แบบมาตรฐาน (ไม่พบ Clump)');
+ const K=ch(dv,cl.o,cl.o+cl.s),fr=[],f32=o=>dv.getFloat32(o,true),R=NM();R.mats=[];
+ const fl=K.find(c=>c.t==0x0E);if(fl){const z=ch(dv,fl.o,fl.o+fl.s)[0],n=dv.getUint32(z.o,true);for(let i=0;i<n;i++){const q=z.o+4+i*56;fr.push({r:[0,1,2,3,4,5,6,7,8].map(k=>f32(q+k*4)),t:[0,1,2].map(k=>f32(q+36+k*4)),par:dv.getInt32(q+48,true),fl:dv.getUint32(q+52,true)})}
+  const ex=ch(dv,fl.o,fl.o+fl.s).filter(c=>c.t==3);fr.forEach((f,i)=>{f.n='';if(ex[i]){const nm=ch(dv,ex[i].o,ex[i].o+ex[i].s).find(c=>c.t==0x253F2FE);if(nm)f.n=rs(dv,nm.o,nm.s)}})}
+ R.fr=fr.length?fr.map((f,i)=>({n:f.n||'frame'+i,p:f.par,r:f.r,t:f.t,fl:f.fl,h:0})):[RT()];
+ const W=(fi,p)=>{for(let g=0;fi>=0&&fi<fr.length&&g<64;g++){const{r,t,par}=fr[fi];p=[r[0]*p[0]+r[3]*p[1]+r[6]*p[2]+t[0],r[1]*p[0]+r[4]*p[1]+r[7]*p[2]+t[1],r[2]*p[0]+r[5]*p[1]+r[8]*p[2]+t[2]];fi=par}return p};
+ const gC=K.find(c=>c.t==0x1A),geoms=gC?ch(dv,gC.o,gC.o+gC.s).filter(c=>c.t==0x0F):[];
+ const ats=K.filter(c=>c.t==0x14).map(a=>{const kk=ch(dv,a.o,a.o+a.s),z=kk[0],e=kk.find(c=>c.t==3);return[dv.getUint32(z.o,true),dv.getUint32(z.o+4,true),e?hx(dv,e.o,e.s):'']});
+ if(!ats.length)geoms.forEach((_,i)=>ats.push([-1,i]));
+ function addGeom(g,fi){const k=ch(dv,g.o,g.o+g.s);let o=k[0].o;const fg=dv.getUint32(o,true),nt=dv.getUint32(o+4,true),nv=dv.getUint32(o+8,true);o+=16;if(g.v<0x34000)o+=12;
+  const ns=(fg>>16)&255||(fg&4?1:fg&128?2:0);if(fg&8)o+=nv*4;const uv=[];for(let i=0;i<nv;i++)uv.push(ns?[f32(o+i*8),f32(o+i*8+4)]:[0,0]);o+=nv*8*ns;
+  const tri=[];for(let i=0;i<nt;i++){const q=o+i*8;tri.push([dv.getUint16(q+2,true),dv.getUint16(q,true),dv.getUint16(q+6,true),dv.getUint16(q+4,true)])}o+=nt*8+24;
+  const pos=[];for(let i=0;i<nv;i++)pos.push(W(fi,[f32(o+i*12),f32(o+i*12+4),f32(o+i*12+8)]));
+  const nrm=[];if(dv.getUint32(o-4,true)&&(fg&16)){const no=o+nv*12;for(let i=0;i<nv;i++){let p=[f32(no+i*12),f32(no+i*12+4),f32(no+i*12+8)],q=fi;for(let g=0;q>=0&&q<fr.length&&g<64;g++){const r=fr[q].r;p=[r[0]*p[0]+r[3]*p[1]+r[6]*p[2],r[1]*p[0]+r[4]*p[1]+r[7]*p[2],r[2]*p[0]+r[5]*p[1]+r[8]*p[2]];q=fr[q].par}const l=Math.hypot(p[0],p[1],p[2]);nrm.push(l>1e-6&&isFinite(l)?[p[0]/l,p[1]/l,p[2]/l]:[0,0,0])}R.nmAny=true}
+  const b0=R.mats.length,ml=k.find(c=>c.t==8);
+  if(ml)ch(dv,ml.o,ml.o+ml.s).filter(c=>c.t==7).forEach(m=>{const mk=ch(dv,m.o,m.o+m.s),q=mk[0].o,c=[0,1,2,3].map(i=>dv.getUint8(q+4+i)/255),tx=mk.find(c=>c.t==6),me=mk.find(c=>c.t==3);let name='',mask='',tf=0x1106;
+   if(tx){const tk=ch(dv,tx.o,tx.o+tx.s),ts=tk.filter(c=>c.t==2);if(tk[0]&&tk[0].t==1)tf=dv.getUint32(tk[0].o,true);if(ts[0])name=rs(dv,ts[0].o,ts[0].s);if(ts[1])mask=rs(dv,ts[1].o,ts[1].s)}
+   const o={c,tex:name,tf,mask,st:[dv.getUint32(q,true),dv.getUint32(q+8,true),f32(q+16),f32(q+20),f32(q+24)],ex:me?hx(dv,me.o,me.s):''};R.mats.push(o);if(o.ex&&!R.mxd)R.mxd=o.ex});
+  if(!tri.length){const ex=k.find(c=>c.t==3);if(ex)ch(dv,ex.o,ex.o+ex.s).filter(c=>c.t==0x50E).forEach(bm=>{let q=bm.o;const st=dv.getUint32(q,true),nm=dv.getUint32(q+4,true);q+=12;for(let i=0;i<nm;i++){const n=dv.getUint32(q,true),mi=dv.getUint32(q+4,true);q+=8;const ix=[];for(let j=0;j<n;j++)ix.push(dv.getUint32(q+j*4,true));q+=n*4;
+   if(st&1){for(let j=2;j<n;j++){const a=ix[j-2],b=ix[j-1],c=ix[j];if(a!=b&&b!=c&&a!=c)tri.push(j&1?[a,c,b,mi]:[a,b,c,mi])}}else for(let j=0;j+2<n;j+=3)tri.push([ix[j],ix[j+1],ix[j+2],mi])}})}
+  const vb=R.v.length;pos.forEach((p,i)=>{R.v.push(p);R.uv.push(uv[i]);(R.nm||(R.nm=[])).push(nrm[i]||[0,0,0])});tri.forEach(t=>{if(t[0]<nv&&t[1]<nv&&t[2]<nv){R.f.push([t[0]+vb,t[1]+vb,t[2]+vb]);R.m.push(t[3]+b0);R.pt.push(fi>=0&&fi<R.fr.length?fi:0)}})}
+ ats.forEach(([fi,gi])=>{if(geoms[gi])addGeom(geoms[gi],fi)});
+ ats.forEach(([fi,gi,ax])=>{if(ax&&fi>=0&&fi<R.fr.length){if(!R.fr[fi].ax)R.fr[fi].ax=ax;if(ax.length>(R.axd||'').length)R.axd=ax}});
+ {const ce=K.find(c=>c.t==3);if(ce&&ce.s)R.cx=hx(dv,ce.o,ce.s)}
+ if(!R.nmAny)delete R.nm;delete R.nmAny;if(!R.mats.length)R.mats.push({c:[.62,.7,.82,1],tex:''});if(!R.f.length)throw 0;return R}
+function WM(fi){const F=M.fr,ap=(r,v)=>[r[0]*v[0]+r[3]*v[1]+r[6]*v[2],r[1]*v[0]+r[4]*v[1]+r[7]*v[2],r[2]*v[0]+r[5]*v[1]+r[8]*v[2]];
+ let R=F[fi].r.slice(),t=F[fi].t.slice(),p=F[fi].p;
+ for(let g=0;p>=0&&p<F.length&&g<64;g++){const P=F[p];R=[...ap(P.r,R.slice(0,3)),...ap(P.r,R.slice(3,6)),...ap(P.r,R.slice(6,9))];const q=ap(P.r,t);t=[q[0]+P.t[0],q[1]+P.t[1],q[2]+P.t[2]];p=P.p}
+ return{R,t}}
+function writeDFF(){const VER=0x1803FFFF,UA=a=>new Uint8Array(new Uint32Array(a).buffer),U=(...a)=>UA(a),F=a=>new Uint8Array(new Float32Array(a).buffer),
+ cat=a=>{const o=new Uint8Array(a.reduce((q,x)=>q+x.length,0));let p=0;a.forEach(x=>{o.set(x,p);p+=x.length});return o},
+ CH=(t,d)=>cat([U(t,d.length,VER),d]),E=()=>CH(3,new Uint8Array(0)),
+ S=q=>{const o=new Uint8Array(Math.ceil((q.length+1)/4)*4);for(let i=0;i<q.length;i++){const c=q.charCodeAt(i);o[i]=c<128?c:95}return o};
+ const HX=h=>{const o=new Uint8Array((h||'').length/2);for(let i=0;i<o.length;i++)o[i]=parseInt(h.substr(i*2,2),16);return o},
+  NB=q=>Uint8Array.from([...q].map(c=>c.charCodeAt(0)<256?c.charCodeAt(0):95)),NZ=q=>{const n=NB(q),o=new Uint8Array(n.length+1);o.set(n);return o};
+ function geom(lv,lu,tri,mats){const nv=lv.length,nr=lv.map(()=>[0,0,0]);
+  tri.forEach(t=>{const n=nz(cr(sub(lv[t[1]],lv[t[0]]),sub(lv[t[2]],lv[t[1]])));for(let k=0;k<3;k++)for(let j=0;j<3;j++)nr[t[k]][j]+=n[j]});
+  const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];lv.forEach(p=>p.forEach((c,k)=>{mn[k]=Math.min(mn[k],c);mx[k]=Math.max(mx[k],c)}));
+  const ce=mn.map((c,k)=>(c+mx[k])/2),rad=Math.max(...lv.map(p=>Math.hypot(p[0]-ce[0],p[1]-ce[1],p[2]-ce[2])));
+  const tb=new Uint8Array(new Uint16Array(tri.flatMap(t=>[t[1],t[0],t[3],t[2]])).buffer);
+  const st=cat([U(0x10037,tri.length,nv,1),F(lu.flat()),tb,F([...ce,rad]),U(1,1),F(lv.flat()),F(nr.flatMap(n=>nz(n)))]);
+  const ml=mats.map(m=>{const c=m.c.map(x=>Math.round(Math.max(0,Math.min(1,x))*255)),tx=!!m.tex;
+   const sx=m.st||[0,0,1,1,1];return CH(7,cat([CH(1,cat([U(sx[0],(c[0]|c[1]<<8|c[2]<<16|c[3]<<24)>>>0,sx[1],tx?1:0),F([sx[2],sx[3],sx[4]])])),...(tx?[CH(6,cat([CH(1,U(m.tf||0x1106)),CH(2,NZ(m.tex)),CH(2,m.mask?NZ(m.mask):new Uint8Array(4)),E()]))]:[]),CH(3,HX(m.ex!==undefined?m.ex:(M.mxd||'')))]))});
+  const gp={};tri.forEach(t=>(gp[t[3]]=gp[t[3]]||[]).push(t[0],t[1],t[2]));const ks=Object.keys(gp);
+  const bin=CH(0x50E,cat([U(0,ks.length,tri.length*3),...ks.flatMap(k=>[U(gp[k].length,+k),UA(gp[k])])]));
+  return CH(0x0F,cat([CH(1,st),CH(8,cat([CH(1,UA([ml.length,...ml.map(()=>-1)])),...ml])),CH(3,cat([bin,CH(0x253F2FD,U(0))]))]))}
+ const FR=M.fr,groups={};M.f.forEach((f,fi)=>{const n=M.pt[fi]||0;(groups[n]=groups[n]||[]).push(fi)});
+ const geos=[],ats=[];
+ Object.keys(groups).forEach(k=>{
+  // k is the frame index stored in M.pt (the atomic must point at this frame)
+  const fi=+k,{R,t}=WM(fi),chunks=[];let cur=[],cs=new Set();groups[k].forEach(fx=>{const ad=M.f[fx].filter(v=>!cs.has(v)).length;if(cs.size+ad>60000){chunks.push(cur);cur=[];cs=new Set()}cur.push(fx);M.f[fx].forEach(v=>cs.add(v))});if(cur.length)chunks.push(cur);
+ chunks.forEach(ck=>{const vm=new Map(),lv=[],lu=[],mm=new Map(),mats=[],tri=[];
+  const loc=i=>{if(!vm.has(i)){const p=M.v[i],d=[p[0]-t[0],p[1]-t[1],p[2]-t[2]];vm.set(i,lv.length);lv.push([dt(R.slice(0,3),d),dt(R.slice(3,6),d),dt(R.slice(6,9),d)]);lu.push(M.uv[i]||[0,0])}return vm.get(i)};
+  ck.forEach(fx=>{const f=M.f[fx].map(loc),mi=M.m[fx]||0;if(!mm.has(mi)){mm.set(mi,mats.length);mats.push(M.mats[mi]||M.mats[0])}for(let q=1;q<f.length-1;q++)tri.push([f[0],f[q],f[q+1],mm.get(mi)])});
+  geos.push(geom(lv,lu,tri,mats));ats.push([fi,geos.length-1])})});
+ const frm=CH(0x0E,cat([CH(1,cat([U(FR.length),...FR.map(f=>cat([F(f.r),F(f.t),UA([f.p<0?0xFFFFFFFF:f.p,f.fl||0])]))])),...FR.map(f=>CH(3,CH(0x253F2FE,NB(f.n))))]));
+ return CH(0x10,cat([CH(1,U(ats.length,0,0)),frm,CH(0x1A,cat([CH(1,U(geos.length)),...geos])),...ats.map(([fi,gi])=>CH(0x14,cat([CH(1,U(fi,gi,5,0)),CH(3,HX(FR[fi].ax||M.axd||''))]))),CH(3,HX(M.cx||''))]))}
+function dxt(dv,o,w,h,ty){const out=new Uint8Array(w*h*4),bs=ty==1?8:16,bw=(w+3)>>2,R=new Int16Array(4),G=new Int16Array(4),B=new Int16Array(4),A=new Int16Array(4);
+ for(let by=0;by<h;by+=4)for(let bx=0;bx<w;bx+=4){const b=o+((by>>2)*bw+(bx>>2))*bs,co=ty==1?b:b+8,c0=dv.getUint16(co,true),c1=dv.getUint16(co+2,true);
+  R[0]=(c0>>11&31)*255/31|0;G[0]=(c0>>5&63)*255/63|0;B[0]=(c0&31)*255/31|0;R[1]=(c1>>11&31)*255/31|0;G[1]=(c1>>5&63)*255/63|0;B[1]=(c1&31)*255/31|0;A[0]=A[1]=A[2]=A[3]=255;
+  if(c0>c1||ty!=1){R[2]=(2*R[0]+R[1])/3|0;G[2]=(2*G[0]+G[1])/3|0;B[2]=(2*B[0]+B[1])/3|0;R[3]=(R[0]+2*R[1])/3|0;G[3]=(G[0]+2*G[1])/3|0;B[3]=(B[0]+2*B[1])/3|0}
+  else{R[2]=(R[0]+R[1])/2|0;G[2]=(G[0]+G[1])/2|0;B[2]=(B[0]+B[1])/2|0;R[3]=G[3]=B[3]=A[3]=0}
+  const bits=dv.getUint32(co+4,true);let a0=0,a1=0;if(ty==5){a0=dv.getUint8(b);a1=dv.getUint8(b+1)}
+  for(let i=0;i<16;i++){const x=bx+(i&3),y=by+(i>>2);if(x>=w||y>=h)continue;const c=bits>>(2*i)&3;let al=A[c];
+   if(ty==3)al=(dv.getUint8(b+(i>>1))>>((i&1)*4)&15)*17;
+   else if(ty==5){const bo=3*i,by2=b+2+(bo>>3),cd=((dv.getUint8(by2)|(by2+1<b+8?dv.getUint8(by2+1)<<8:0))>>(bo&7))&7;
+    al=cd==0?a0:cd==1?a1:a0>a1?((8-cd)*a0+(cd-1)*a1)/7|0:cd<6?((6-cd+1)*a0+(cd-1)*a1)/5|0:cd==6?0:255}
+   const q=(y*w+x)*4;out[q]=R[c];out[q+1]=G[c];out[q+2]=B[c];out[q+3]=al}}
+ return out}
+function decodeNative(dv,ab,tn){const z=ch(dv,tn.o,tn.o+tn.s)[0],pl=dv.getUint32(z.o,true);let o=z.o+8;const name=rs(dv,o,32);o+=64;
+ const rf=dv.getUint32(o,true),x=dv.getUint32(o+4,true);o+=8;const w=dv.getUint16(o,true),h=dv.getUint16(o+2,true),dp=dv.getUint8(o+4),nm=dv.getUint8(o+5),cp=dv.getUint8(o+7);o+=8;
+ const ty=pl==9?({0x31545844:1,0x33545844:3,0x35545844:5}[x]||0):(cp==1?1:cp==3?3:cp==5?5:0);
+ let pal=null;if(rf&0x2000){pal=new Uint8Array(ab,o,1024);o+=1024}else if(rf&0x4000){pal=new Uint8Array(ab,o,64);o+=64}
+ o+=4;let px;
+ if(ty)px=dxt(dv,o,w,h,ty);
+ else{px=new Uint8Array(w*h*4);for(let i=0;i<w*h;i++){let r,g,b,a=255;
+  if(rf&0x2000){const j=dv.getUint8(o+i)*4;[r,g,b,a]=[pal[j],pal[j+1],pal[j+2],pal[j+3]]}
+  else if(rf&0x4000){const j=(dv.getUint8(o+(i>>1))>>((i&1)*4)&15)*4;[r,g,b,a]=[pal[j],pal[j+1],pal[j+2],pal[j+3]]}
+  else if(dp==32){b=dv.getUint8(o+i*4);g=dv.getUint8(o+i*4+1);r=dv.getUint8(o+i*4+2);a=(rf&0xF00)==0x600?255:dv.getUint8(o+i*4+3)}
+  else{const v=dv.getUint16(o+i*2,true),f=rf&0xF00;if(f==0x200){r=(v>>11&31)*255/31;g=(v>>5&63)*255/63;b=(v&31)*255/31}else if(f==0x300){a=(v>>12&15)*17;r=(v>>8&15)*17;g=(v>>4&15)*17;b=(v&15)*17}else{a=v>>15?255:0;r=(v>>10&31)*255/31;g=(v>>5&31)*255/31;b=(v&31)*255/31}}
+  px.set([r,g,b,a],i*4)}}
+ return{name,w,h,px,pl,rf,x,dp,nm,ty,z}}
+function txUpload(tx,px){const T=gl.TEXTURE_2D;let w=tx.w,h=tx.h;while(w>TXCAP||h>TXCAP){const d=down(px,w,h);px=d.px;w=d.w;h=d.h}
+ if((w&(w-1))||(h&(h-1))){try{const np=x=>{let p=1;while(p*2<=x*1.2&&p<TXCAP)p*=2;return p},nw=np(w),nh=np(h),c1=document.createElement('canvas');c1.width=w;c1.height=h;c1.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px.buffer,px.byteOffset,w*h*4),w,h),0,0);const c2=document.createElement('canvas');c2.width=nw;c2.height=nh;const x2=c2.getContext('2d');x2.imageSmoothingQuality='high';x2.drawImage(c1,0,0,nw,nh);px=new Uint8Array(x2.getImageData(0,0,nw,nh).data.buffer);w=nw;h=nh}catch(_){}}
+ const p2=!(w&(w-1))&&!(h&(h-1));gl.bindTexture(T,tx.t);gl.texImage2D(T,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,px);if(p2)gl.generateMipmap(T);
+ gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,p2?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(T,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(AF&&p2)gl.texParameterf(T,AF.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(16,AFMAX));
+ const wr=p2?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(T,gl.TEXTURE_WRAP_S,wr);gl.texParameteri(T,gl.TEXTURE_WRAP_T,wr)}
+const TXSKIP=[];
+function loadTXD(ab,fname){const dv=new DataView(ab),td=ch(dv,0,ab.byteLength).find(c=>c.t==0x16);if(!td)throw badFile(ab,'ไม่ใช่ TXD แบบมาตรฐาน (ไม่พบส่วนหัว Texture Dictionary)');let n=0;
+ {const tot=ch(dv,td.o,td.o+td.s).filter(c=>c.t==0x15).length+Object.keys(TX).length;let c=MOBI?1024:2048;while(c>256&&tot*c*c*5.4*.6>TXBUD)c>>=1;TXCAP=c}
+ ch(dv,td.o,td.o+td.s).filter(c=>c.t==0x15).forEach(tn=>{let nm0='?';try{const z0=ch(dv,tn.o,tn.o+tn.s)[0],pl=dv.getUint32(z0.o,true);nm0=rs(dv,z0.o+8,32)||'?';
+  if(pl!==8&&pl!==9)throw new Error('แพลตฟอร์ม '+pl+' ไม่รองรับ');const x0=dv.getUint32(z0.o+76,true);
+  if(pl===9&&x0>255&&![0x31545844,0x33545844,0x35545844].includes(x0))throw new Error('รูปแบบ 0x'+x0.toString(16)+' ไม่รองรับ');
+  const d=decodeNative(dv,ab,tn),{name,w,h,px}=d;if(!(w>0&&h>0&&w<=4096&&h<=4096))throw new Error('ขนาด '+w+'x'+h+' ผิดปกติ');
+  const tx0={t:gl.createTexture(),w,h,ab,tn,fn:fname||'textures.txd',name,adj:null};txUpload(tx0,px);TX[name.toLowerCase()]=tx0;n++}catch(e){TXSKIP.push(nm0+' ('+(e.message||'อ่านไม่ได้')+')')}});return n}
+// ---------- TXD colour editing ----------
+const adjOff=a=>!a||(!a.col&&a.h===0&&a.s===100&&a.l===0);
+function hslAdj(px,a){const o=new Uint8Array(px.length),H=a.h/360,S=a.s/100,Lg=a.l/100,k=a.col?[a.col[0]/255,a.col[1]/255,a.col[2]/255]:null,fast=H===0&&S===1&&Lg===0;
+ for(let i=0;i<px.length;i+=4){let r=px[i]/255,g=px[i+1]/255,b=px[i+2]/255;if(k){r*=k[0];g*=k[1];b*=k[2]}
+  if(!fast){const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let l=(mx+mn)/2,h=0,s=0;
+   if(d>0){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=(mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4))/6}
+   h=(h+H+2)%1;s=Math.min(1,s*S);l=Lg>=0?l+(1-l)*Lg:l*(1+Lg);
+   if(s===0){r=g=b=l}else{const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=(t%1+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};r=f(h+1/3);g=f(h);b=f(h-1/3)}}
+  o[i]=r*255+.5;o[i+1]=g*255+.5;o[i+2]=b*255+.5;o[i+3]=px[i+3]}
+ return o}
+function encDXT(px,w,h,ty){const bw=Math.max(1,(w+3)>>2),bh=Math.max(1,(h+3)>>2),bs=ty==1?8:16,out=new Uint8Array(bw*bh*bs),P=new Array(16),
+ p5=(r,g,b)=>((r*31/255+.5|0)<<11)|((g*63/255+.5|0)<<5)|(b*31/255+.5|0),e5=c=>[(c>>11&31)*255/31|0,(c>>5&63)*255/63|0,(c&31)*255/31|0];
+ for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){const o=(by*bw+bx)*bs;let mnR=255,mnG=255,mnB=255,mxR=0,mxG=0,mxB=0,hasA=false;
+  for(let i=0;i<16;i++){const x=Math.min(w-1,bx*4+(i&3)),y=Math.min(h-1,by*4+(i>>2)),k=(y*w+x)*4,r=px[k],g=px[k+1],b=px[k+2],a=px[k+3];P[i]=[r,g,b,a];
+   if(ty==1&&a<128){hasA=true;continue}if(r<mnR)mnR=r;if(g<mnG)mnG=g;if(b<mnB)mnB=b;if(r>mxR)mxR=r;if(g>mxG)mxG=g;if(b>mxB)mxB=b}
+  if(mxR<mnR){mnR=mnG=mnB=mxR=mxG=mxB=0}
+  let c0=p5(mxR,mxG,mxB),c1=p5(mnR,mnG,mnB);if(hasA){if(c0>c1)[c0,c1]=[c1,c0]}else if(c0<c1)[c0,c1]=[c1,c0];
+  const A=e5(c0),D=e5(c1),pal=[A,D];
+  if(c0>c1||ty!=1)pal.push(A.map((x,i)=>(2*x+D[i])/3|0),A.map((x,i)=>(x+2*D[i])/3|0));else pal.push(A.map((x,i)=>(x+D[i])/2|0));
+  let bits=0;for(let i=0;i<16;i++){const q=P[i];let ix=0;if(hasA&&q[3]<128)ix=3;else{let bd=1e9;for(let j=0;j<pal.length;j++){const e=(q[0]-pal[j][0])**2+(q[1]-pal[j][1])**2+(q[2]-pal[j][2])**2;if(e<bd){bd=e;ix=j}}}bits|=ix<<(2*i)}
+  const co=ty==1?o:o+8;out[co]=c0&255;out[co+1]=c0>>8;out[co+2]=c1&255;out[co+3]=c1>>8;out[co+4]=bits&255;out[co+5]=(bits>>8)&255;out[co+6]=(bits>>16)&255;out[co+7]=(bits>>>24)&255;
+  if(ty==3)for(let i=0;i<8;i++){const l=Math.min(15,(P[2*i][3]+8)>>4),hi=Math.min(15,(P[2*i+1][3]+8)>>4);out[o+i]=l|(hi<<4)}
+  else if(ty==5){let a0=0,a1=255;for(let i=0;i<16;i++){if(P[i][3]>a0)a0=P[i][3];if(P[i][3]<a1)a1=P[i][3]}out[o]=a0;out[o+1]=a1;
+   if(a0>a1){const pa=[a0,a1,...[1,2,3,4,5,6].map(k=>((7-k)*a0+k*a1)/7|0)];for(let i=0;i<16;i++){let ix=0,bd=1e9;for(let j=0;j<8;j++){const e=Math.abs(P[i][3]-pa[j]);if(e<bd){bd=e;ix=j}}const bp=3*i,by2=o+2+(bp>>3);out[by2]|=(ix<<(bp&7))&255;if((bp&7)>5)out[by2+1]|=ix>>(8-(bp&7))}}}}
+ return out}
+const bgra=px=>{const o=new Uint8Array(px.length);for(let i=0;i<px.length;i+=4){o[i]=px[i+2];o[i+1]=px[i+1];o[i+2]=px[i];o[i+3]=px[i+3]}return o};
+function down(px,w,h){const w2=Math.max(1,w>>1),h2=Math.max(1,h>>1),o=new Uint8Array(w2*h2*4);
+ for(let y=0;y<h2;y++)for(let x=0;x<w2;x++)for(let c=0;c<4;c++){let s=0,n=0;for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const xx=Math.min(w-1,x*2+dx),yy=Math.min(h-1,y*2+dy);s+=px[(yy*w+xx)*4+c];n++}o[(y*w2+x)*4+c]=s/n+.5}
+ return{px:o,w:w2,h:h2}}
+function writeTXD(ab){const dv=new DataView(ab),td=ch(dv,0,ab.byteLength).find(c=>c.t==0x16),UA=a=>new Uint8Array(new Uint32Array(a).buffer),
+ cat=a=>{const o=new Uint8Array(a.reduce((q,x)=>q+x.length,0));let p=0;a.forEach(x=>{o.set(x,p);p+=x.length});return o};
+ const children=ch(dv,td.o,td.o+td.s),made=new Set(),inUse=nm=>M.mats.some(m=>(m.tex||'').toLowerCase()===nm);
+ function encode(k,tx,newName){
+  const raw=new Uint8Array(ab,k.o-12,12+k.s),d=decodeNative(dv,ab,k),z=d.z;
+  if(!tx.solid&&adjOff(tx.adj)){
+   if(!newName)return raw;
+   const out=raw.slice(),off=z.o-(k.o-12)+8;
+   out.fill(0,off,off+32);for(let i=0;i<Math.min(32,newName.length);i++)out[off+i]=newName.charCodeAt(i)&255;
+   return out;
+  }
+  const hdr=new Uint8Array(ab,z.o,88).slice(),hv=new DataView(hdr.buffer),nl=tx.solid?1:Math.max(1,d.nm);let cur=tx.img?tx.img.px:tx.solid?solidPx(tx.solid):hslAdj(d.px,tx.adj),lw=tx.img?tx.img.w:tx.solid?4:d.w,lh=tx.img?tx.img.h:tx.solid?4:d.h;
+  if(tx.solid){hv.setUint16(80,lw,true);hv.setUint16(82,lh,true);hdr[85]=1}
+  if(newName){hdr.fill(0,8,40);for(let i=0;i<Math.min(32,newName.length);i++)hdr[8+i]=newName.charCodeAt(i)&255}
+  if(!d.ty){hv.setUint32(72,(d.rf&~0x6F00)|0x0500,true);hv.setUint32(76,d.pl==9?21:1,true);hdr[84]=32;if(d.pl==9)hdr[87]&=~8}
+  const lv=[];for(let l=0;l<nl;l++){lv.push(d.ty?encDXT(cur,lw,lh,d.ty):bgra(cur));const dn=down(cur,lw,lh);cur=dn.px;lw=dn.w;lh=dn.h}
+  const data=cat([hdr,...lv.map(x=>cat([UA([x.length]),x]))]),rest=new Uint8Array(ab,z.o+z.s,k.o+k.s-(z.o+z.s)),body=cat([UA([1,data.length,z.v]),data,rest]);
+  return cat([UA([0x15,body.length,k.v]),body]);
+ }
+ const parts=children.map(k=>{
+  if(k.t===0x01){
+   const raw=new Uint8Array(ab,k.o-12,12+k.s).slice();
+   const added=Object.keys(TX).filter(nm=>{const tx=TX[nm];return tx&&tx.ab===ab&&tx.cloneOf&&TX[tx.cloneOf]&&TX[tx.cloneOf].ab===ab&&inUse(nm)}).length;
+   const count=children.filter(x=>x.t===0x15).length+added;
+   if(raw.length>=16)new DataView(raw.buffer).setUint16(12,Math.min(65535,count),true);
+   return raw;
+  }
+  if(k.t!==0x15)return new Uint8Array(ab,k.o-12,12+k.s);
+  const nm=rs(dv,ch(dv,k.o,k.o+k.s)[0].o+8,32).toLowerCase(),tx=TX[nm];
+  if(!tx||tx.ab!==ab)return new Uint8Array(ab,k.o-12,12+k.s);
+  made.add(nm);return encode(k,tx,null);
+ });
+ // Append per-part texture copies as separate dictionary entries; their source chunk is retained.
+ Object.keys(TX).forEach(nm=>{
+  const tx=TX[nm];if(!tx||tx.ab!==ab||!tx.cloneOf||!inUse(nm))return;
+  const source=TX[tx.cloneOf];if(!source||source.ab!==ab)return;
+  const k=source.tn;parts.push(encode(k,tx,tx.name||nm));
+ });
+ const body=cat(parts);return cat([UA([0x16,body.length,td.v]),body])}
+function toast(m,ms){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,ms||12000);t.onclick=()=>t.hidden=true}
+function txReport(){const has=Object.keys(TX).length;if(!has&&!TXSKIP.length)return;const used=[...new Set(M.mats.map(m=>m.tex).filter(Boolean))],miss=used.filter(t=>!TX[t.toLowerCase()]),msg=[];
+ if(has&&used.length&&miss.length)msg.push('โมเดลใช้รูป '+used.length+' ชื่อ TXD นี้มีให้ '+(used.length-miss.length)+' ชื่อ ส่วนที่ไม่มีรูปจะเป็นสีเรียบ (ปกติ ไม่ใช่ข้อผิดพลาด)\nรูปที่ขาด: '+miss.slice(0,8).join(', ')+(miss.length>8?' ...':''));
+ if(TXSKIP.length)msg.push('ข้ามรูปที่อ่านไม่ได้: '+TXSKIP.slice(0,6).join(', ')+(TXSKIP.length>6?' ...':''));
+ TXSKIP.length=0;if(msg.length)toast(msg.join('\n')+'\n(แตะที่ข้อความนี้เพื่อปิด)')}
+let txCur=null,txPx=null,txCz=false,txTm=0;
+const thumb=(px,w,h)=>{const c=$('txc'),x=c.getContext('2d'),S=c.width,id=x.createImageData(S,S);for(let j=0;j<S;j++)for(let i=0;i<S;i++){const k=(((j*h/S)|0)*w+((i*w/S)|0))*4,q=(j*S+i)*4;id.data[q]=px[k];id.data[q+1]=px[k+1];id.data[q+2]=px[k+2];id.data[q+3]=px[k+3]}x.putImageData(id,0,0)};
+const hx2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),rgbHex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+function txRead(){return{h:+$('txh').value,s:+$('txsat').value,l:+$('txl').value,col:txCz?hx2($('txcol').value):null}}
+function txShow(){const tx=TX[txCur];if(tx&&tx.solid){const sp=tx.img?tx.img.px:solidPx(tx.solid);txUpload(tx,sp);thumb(sp,tx.img?tx.img.w:4,tx.img?tx.img.h:4);return}if(!tx||!txPx)return;const out=adjOff(tx.adj)?txPx:hslAdj(txPx,tx.adj);txUpload(tx,out);thumb(out,tx.w,tx.h)}
+function txList(){const s=$('txs'),k=Object.keys(TX),use={};let tot=0;
+ M.f.forEach((f,i)=>{const t=((M.mats[M.m[i]||0]||{}).tex||'').toLowerCase(),n=f.length-2;if(t){use[t]=(use[t]||0)+n;tot+=n}});
+ k.sort((x,y)=>(use[y]||0)-(use[x]||0));s.textContent='';
+ k.forEach(n=>{const o=document.createElement('option'),u=use[n];o.value=n;o.textContent=TX[n].name+(u&&tot?' · ใช้ '+Math.max(1,Math.round(u/tot*100))+'%':' · ไม่ได้ใช้')+(adjOff(TX[n].adj)?'':' *');s.appendChild(o)});
+ if(k.length){if(!TX[txCur])txCur=k[0];s.value=txCur;txSel()}}
+function txSel(){txCur=$('txs').value;const tx=TX[txCur];if(!tx)return;if(tx.solid){txPx=null;txCz=true;$('txcz').classList.add('on');$('txcol').value=rgbHex(tx.solid);txShow();return}txPx=decodeNative(new DataView(tx.ab),tx.ab,tx.tn).px;const a=tx.adj||{h:0,s:100,l:0,col:null};
+ $('txh').value=a.h;$('txsat').value=a.s;$('txl').value=a.l;txCz=!!a.col;$('txcz').classList.toggle('on',txCz);if(a.col)$('txcol').value=rgbHex(a.col);txShow()}
+let txScopeKey='',txInPlace=true;
+function cloneTextureForSelection(){
+ const fs=[...sel.f].filter(i=>i>=0&&i<M.f.length),srcKey=txCur,src=TX[srcKey];
+ if(!fs.length||!src)return false;
+ const scope=fs.join(',');
+ if(txScopeKey===scope&&src.cloneOf)return true;
+ const nameBase=(src.name||srcKey).replace(/[^a-z0-9_]/gi,'_').slice(0,22)||'texture';
+ let name=nameBase+'_p',n=1;while(TX[name.toLowerCase()])name=nameBase+'_p'+(n++);
+ const key=name.toLowerCase(),clone={...src,name,cloneOf:srcKey,adj:src.adj?{...src.adj,col:src.adj.col?src.adj.col.slice():null}:null,t:gl.createTexture()};
+ const basePx=decodeNative(new DataView(src.ab),src.ab,src.tn).px;
+ txUpload(clone,adjOff(clone.adj)?basePx:hslAdj(basePx,clone.adj));
+ TX[key]=clone;
+ const mats=new Map();
+ fs.forEach(fi=>{
+  const old=Math.max(0,M.m[fi]||0),m=M.mats[old];
+  if(!m||(m.tex||'').toLowerCase()!==srcKey)return;
+  if(!mats.has(old)){const cp={...m,c:(m.c||[1,1,1,1]).slice(),st:m.st?m.st.slice():undefined,tex:name};mats.set(old,M.mats.length);M.mats.push(cp)}
+  M.m[fi]=mats.get(old);
+ });
+ txCur=key;txPx=basePx;txScopeKey=scope;txList();dirty=tdirty=true;
+ toast('แยกเท็กซ์เจอร์เป็น '+name+' แล้ว · ไม่กระทบชิ้นอื่น',3500);
+ return true;
+}
+function txChange(){
+ clearTimeout(txTm);
+ txTm=setTimeout(()=>{
+  const a=txRead(),fs=[...sel.f].filter(i=>i>=0&&i<M.f.length);
+  if(txInPlace||(TX[txCur]&&TX[txCur].solid)){
+   const used=new Set(),bare=[];
+   fs.forEach(fi=>{const m=M.mats[M.m[fi]||0],k=((m&&m.tex)||'').toLowerCase();if(k&&TX[k])used.add(k);else bare.push(fi)});
+   if(!fs.length)used.add(txCur);
+   const list=[...used].filter(k=>TX[k]);
+   if(!list.length&&!bare.length){toast('เลือกรูปในรายการก่อน',3000);return}
+   list.forEach(k=>{const tx=TX[k];
+    if(tx.solid){if(txCz&&!tx.img){tx.solid=hx2($('txcol').value);txUpload(tx,solidPx(tx.solid))}return}
+    tx.adj=a;const px=decodeNative(new DataView(tx.ab),tx.ab,tx.tn).px;txUpload(tx,adjOff(a)?px:hslAdj(px,a))});
+   if(list.length&&list[0]!==txCur){txCur=list[0];$('txs').value=txCur;const t0=TX[txCur];if(!t0.solid)txPx=decodeNative(new DataView(t0.ab),t0.ab,t0.tn).px}
+   let msg='ปรับสีเท็กซ์เจอร์ '+list.filter(k=>!TX[k].solid).map(k=>TX[k].name).join(', ')+' แล้ว (ชื่อเดิม · ทับ TXD เดิมในเกมได้เลย)';
+   if(bare.length){
+    if(txCz){if(solidForFaces(bare,$('txcol').value))msg+='\nส่วนสีล้วน '+bare.length+' หน้า ทำเป็นรูปสีใหม่ · ต้องส่งออก DFF + TXD ทั้งคู่';else msg+='\nส่วนสีล้วนต้องเปิดไฟล์ TXD ก่อน'}
+    else msg+='\nบางส่วนที่เลือกเป็นสีล้วน (ไม่มีรูป) — กด "ย้อมสีนี้" แล้วเลือกสี ส่วนนั้นจะเปลี่ยนด้วย'}
+   tdirty=dirty=true;txShow();txList();toast(msg,5000);return}
+  if(!fs.length){toast('แตะชิ้นส่วนในโมเดลก่อน แล้วจึงปรับสีเท็กซ์เจอร์',3500);return}
+  if(!cloneTextureForSelection())return;
+  {const tx=TX[txCur];if(!tx)return;
+  tx.adj=a;txShow();tdirty=true;txList();
+  toast('ปรับสีเท็กซ์เจอร์ '+(tx.name||txCur)+' แล้ว (ชื่อใหม่ · ต้องใช้ DFF คู่กัน) · กดส่งออก TXD',3200)}
+ },40)
+}
+
+
+// ---------- จัดโมเดลที่เพิ่งเปิด: รวมจุดซ้ำ + รวมสามเหลี่ยมที่อยู่ระนาบเดียวกันเป็นแผ่นเรียบ ----------
+function cleanMesh(o){const DL=Date.now()+2500;let cut=false;const V=o.v,F=o.f,nv0=V.length,nf0=F.length;if(!nv0||!nf0)return null;
+ let x0=1e9,y0=1e9,z0=1e9,x1=-1e9,y1=-1e9,z1=-1e9;
+ for(let i=0;i<nv0;i++){const v=V[i];if(v[0]<x0)x0=v[0];if(v[0]>x1)x1=v[0];if(v[1]<y0)y0=v[1];if(v[1]>y1)y1=v[1];if(v[2]<z0)z0=v[2];if(v[2]>z1)z1=v[2]}
+ const ext=Math.max(x1-x0,y1-y0,z1-z0,1e-6),qs=65000/ext;
+ // 1) รวมจุดที่ตำแหน่ง+UV+ชิ้นเดียวกัน (จุดที่ UV ต่างกัน = รอยต่อเท็กซ์เจอร์ ยังแยกไว้ถูกต้อง)
+ const vpt=new Int32Array(nv0).fill(-1);for(let fi=0;fi<nf0;fi++){const p=o.pt[fi]||0,f=F[fi];for(let k=0;k<f.length;k++)if(vpt[f[k]]<0)vpt[f[k]]=p}
+ const NMo=(o.nm&&o.nm.length===nv0)?o.nm:null,NN=[],nq=x=>Math.round(x*32),map=new Map(),nxt=[],NV=[],NU=[],NP=[],remap=new Int32Array(nv0).fill(-1);
+ for(let i=0;i<nv0;i++){if(vpt[i]<0)continue;const v=V[i],u=o.uv[i]||[0,0],key=(Math.round((v[0]-x0)*qs)*65536+Math.round((v[1]-y0)*qs))*65536+Math.round((v[2]-z0)*qs),ur=Math.round(u[0]*4096),vr=Math.round(u[1]*4096);
+  let h=map.get(key),found=-1,cl=0;for(let j=h===undefined?-1:h;j>=0&&cl++<48;j=nxt[j]){const q=NU[j],pj=NV[j];if(Math.abs(pj[0]-v[0])<1e-4&&Math.abs(pj[1]-v[1])<1e-4&&Math.abs(pj[2]-v[2])<1e-4&&NP[j]===vpt[i]&&Math.round(q[0]*4096)===ur&&Math.round(q[1]*4096)===vr&&(!NMo||(nq(NN[j][0])===nq(NMo[i][0])&&nq(NN[j][1])===nq(NMo[i][1])&&nq(NN[j][2])===nq(NMo[i][2])))){found=j;break}}
+  if(found<0){found=NV.length;NV.push(v);NU.push(u);if(NMo)NN.push(NMo[i]);NP.push(vpt[i]);nxt.push(h===undefined?-1:h);map.set(key,found)}remap[i]=found}
+ let P=[],PM=[],PP=[];
+ for(let fi=0;fi<nf0;fi++){const f=F[fi],g=[];for(let k=0;k<f.length;k++){const r=remap[f[k]];if(g.length===0||g[g.length-1]!==r)g.push(r)}
+  while(g.length>1&&g[0]===g[g.length-1])g.pop();if(g.length<3)continue;if(g.length===3?(g[0]===g[1]||g[1]===g[2]||g[0]===g[2]):new Set(g).size<g.length)continue;P.push(g);PM.push(o.m[fi]||0);PP.push(o.pt[fi]||0)}
+ // 2) รวมหน้าที่อยู่ระนาบเดียวกัน วัสดุเดียวกัน เป็นหลายเหลี่ยมนูน (ไม่ให้ UV เพี้ยน)
+ const nv=NV.length,nf=P.length,N=new Float32Array(nf*3),alive=new Uint8Array(nf).fill(1),em=new Map();
+ const normOf=(g,out,o3)=>{const a=NV[g[0]],b=NV[g[1]],c=NV[g[2]];const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-b[0],vy=c[1]-b[1],vz=c[2]-b[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nq=ux*vy-uy*vx;const l=Math.hypot(nx,ny,nq)||1;out[o3]=nx/l;out[o3+1]=ny/l;out[o3+2]=nq/l};
+ for(let i=0;i<nf;i++){normOf(P[i],N,i*3);const g=P[i];for(let k=0;k<g.length;k++)em.set(g[k]*nv+g[(k+1)%g.length],i)}
+ const COS=.9995,UVT=2e-3;
+ const stamp=new Int32Array(nv+1);let stampN=0;
+ const ok=(g,i,nx,ny,nq)=>{const n=g.length;if(n>48)return false;
+  for(let k=0;k<n;k++){const a=NV[g[k]],b=NV[g[(k+1)%n]],c=NV[g[(k+2)%n]];const ex=b[0]-a[0],ey=b[1]-a[1],ez=b[2]-a[2],fx=c[0]-b[0],fy=c[1]-b[1],fz=c[2]-b[2];
+   const cx=ey*fz-ez*fy,cy=ez*fx-ex*fz,cz=ex*fy-ey*fx,d=cx*nx+cy*ny+cz*nq,sc=Math.hypot(ex,ey,ez)*Math.hypot(fx,fy,fz);if(d<-1e-6*sc)return false}
+  // UV ต้องเป็นแบบเส้นตรงบนแผ่นนี้ ไม่งั้นเท็กซ์เจอร์ยืดเพี้ยนตอนแบ่งสามเหลี่ยมใหม่
+  const p0=NV[g[0]];let i1=1,bd=-1;for(let k=1;k<n;k++){const p=NV[g[k]],d=Math.hypot(p[0]-p0[0],p[1]-p0[1],p[2]-p0[2]);if(d>bd){bd=d;i1=k}}
+  const p1=NV[g[i1]],e1=[p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]];let i2=-1,ba=1e-12;for(let k=1;k<n;k++){if(k===i1)continue;const p=NV[g[k]],d=[p[0]-p0[0],p[1]-p0[1],p[2]-p0[2]],c=cr(e1,d),a=Math.hypot(c[0],c[1],c[2]);if(a>ba){ba=a;i2=k}}
+  if(i2<0)return false;
+  const p2=NV[g[i2]],u0=NU[g[0]],u1=NU[g[i1]],u2=NU[g[i2]],e2=[p2[0]-p0[0],p2[1]-p0[1],p2[2]-p0[2]],a11=dt(e1,e1),a12=dt(e1,e2),a22=dt(e2,e2),de=a11*a22-a12*a12;if(Math.abs(de)<1e-18)return false;
+  for(let k=1;k<n;k++){if(k===i1||k===i2)continue;const p=NV[g[k]],d=[p[0]-p0[0],p[1]-p0[1],p[2]-p0[2]],b1=dt(e1,d),b2=dt(e2,d),s_=(b1*a22-b2*a12)/de,t_=(a11*b2-a12*b1)/de,u=NU[g[k]];
+   if(Math.abs(u0[0]+s_*(u1[0]-u0[0])+t_*(u2[0]-u0[0])-u[0])>UVT||Math.abs(u0[1]+s_*(u1[1]-u0[1])+t_*(u2[1]-u0[1])-u[1])>UVT)return false;
+   if(NMo){const n0=NN[g[0]],n1=NN[g[i1]],n2=NN[g[i2]],nk=NN[g[k]];for(let c=0;c<3;c++)if(Math.abs(n0[c]+s_*(n1[c]-n0[c])+t_*(n2[c]-n0[c])-nk[c])>.02)return false}}
+  return true};
+ for(let i=0;i<nf;i++){if(!alive[i])continue;if((i&127)===0&&Date.now()>DL){cut=true;break}let again=true;
+  while(again){again=false;const g=P[i],n=g.length;
+   for(let k=0;k<n;k++){const a=g[k],b=g[(k+1)%n],j=em.get(b*nv+a);if(j===undefined||j===i||!alive[j]||PM[j]!==PM[i]||PP[j]!==PP[i])continue;
+    if(N[i*3]*N[j*3]+N[i*3+1]*N[j*3+1]+N[i*3+2]*N[j*3+2]<COS)continue;
+    const h=P[j],m=h.length;let q=h.indexOf(a);if(q<0||h[(q+m-1)%m]!==b)continue;
+    // เดินจาก b ... a ในหน้า i แล้วต่อด้วยจุดของ j ที่อยู่ระหว่าง a ... b
+    const out=[];for(let t=1;t<=n;t++)out.push(g[(k+t)%n]);for(let t=1;t<m-1;t++)out.push(h[(q+t)%m]);
+    {let dup=false;stampN++;for(let t=0;t<out.length;t++){if(stamp[out[t]]===stampN){dup=true;break}stamp[out[t]]=stampN}if(dup)continue}
+    if(!ok(out,i,N[i*3],N[i*3+1],N[i*3+2]))continue;
+    for(let t=0;t<n;t++)em.delete(g[t]*nv+g[(t+1)%n]);for(let t=0;t<m;t++)em.delete(h[t]*nv+h[(t+1)%m]);
+    P[i]=out;alive[j]=0;for(let t=0;t<out.length;t++)em.set(out[t]*nv+out[(t+1)%out.length],i);again=true;break}}}
+ const nF=[],nM=[],nP=[];for(let i=0;i<nf;i++)if(alive[i]){nF.push(P[i]);nM.push(PM[i]);nP.push(PP[i])}
+ const use=new Int32Array(NV.length).fill(-1),FV=[],FU=[],FN=[];
+ for(const g of nF)for(let k=0;k<g.length;k++){const v=g[k];if(use[v]<0){use[v]=FV.length;FV.push(NV[v]);FU.push(NU[v]);if(NMo)FN.push(NN[v])}g[k]=use[v]}
+ o.v=FV;o.uv=FU;if(NMo)o.nm=FN;else delete o.nm;o.f=nF;o.m=nM;o.pt=nP;delete o.hf;
+ return{v0:nv0,v1:FV.length,f0:nf0,f1:nF.length,cut}}
+function frameAll(vs){const P=vs&&vs.length?vs.map(i=>M.v[i]):M.v;if(!P.length)return;const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];P.forEach(p=>p.forEach((c,k)=>{mn[k]=Math.min(mn[k],c);mx[k]=Math.max(mx[k],c)}));cam.t=mn.map((c,k)=>(c+mx[k])/2);cam.d=Math.max(.5,Math.hypot(...mx.map((c,k)=>c-mn[k]))*1.3)}
+$('open').onclick=()=>$('fi').click();
+$('fi').onchange=async e=>{const fs=[...e.target.files].sort((a,b)=>/txd$/i.test(b.name)-/txd$/i.test(a.name));e.target.value='';
+ for(const f of fs){try{const ab=await f.arrayBuffer(),n=f.name.toLowerCase();
+  if(n.endsWith('.txd')){loadTXD(ab,f.name);TXRAW.push(ab);touched=true;saveAt=Date.now()+500}
+  else{toast('กำลังอ่าน '+f.name+' ('+Math.round(ab.byteLength/1024)+' KB) … รอสักครู่',60000);await new Promise(r=>setTimeout(r,60));guardSet('open');guardOpen=true;const o=n.endsWith('.dff')?parseDFF(ab):n.endsWith('.json')?JSON.parse(new TextDecoder().decode(ab)):parseOBJ(new TextDecoder().decode(ab));if(!o.f.length)throw 0;
+   const cm_=n.endsWith('.json')?null:cleanMesh(o);if(cm_)setTimeout(()=>toast((cm_.cut?'(รวมหน้าไม่ครบ เพราะโมเดลใหญ่ — ปกติ ใช้งานได้) ':'')+'จัดชิ้นส่วนแล้ว · จุด '+cm_.v0.toLocaleString()+' → '+cm_.v1.toLocaleString()+' · หน้า '+cm_.f0.toLocaleString()+' → '+cm_.f1.toLocaleString()+' (ไม่ลดรายละเอียด)',7000),300);
+   const tris=o.f.reduce((a,f)=>a+f.length-2,0);snap();M=o;if(!n.endsWith('.json')||!M.oname)M.oname=f.name.replace(/\.[^.]*$/,'');undo.length=0;redo.length=0;sel.v.clear();sel.f.clear();selNode=-1;col.clear();
+   
+   frameAll()}
+  dirty=tdirty=true}catch(e){alert('อ่านไฟล์ '+f.name+' ไม่ได้\n'+(e&&e.message?e.message:'ข้อมูลในไฟล์ไม่ถูกต้อง')+'\n(รองรับ DFF / TXD / OBJ)')}}txReport()};
+function dl(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+const outBase=()=>((M.oname||'model').replace(/[\\/:*?"<>|]/g,'_').trim()||'model');
+function outLabel(){const b=$('oname');if(b)b.textContent='ชื่อไฟล์: '+outBase()}
+$('oname').onclick=()=>{const n=prompt('ชื่อไฟล์ส่งออก (ไม่ต้องใส่ .dff) เช่น nrg500',outBase());if(n&&n.trim()){M.oname=n.trim().replace(/\.(dff|txd|obj)$/i,'');outLabel()}};
+setInterval(outLabel,800);
+$('sdff').onclick=()=>{if(!M.f.length){alert('ยังไม่มีโมเดล');return}dl(writeDFF(),outBase()+'.dff')};
+$('save').onclick=()=>{if(!M.f.length){alert('ยังไม่มีโมเดล');return}
+ dl(M.v.map(p=>'v '+p.join(' ')).join('\n')+'\n'+M.f.map(f=>'f '+f.map(i=>i+1).join(' ')).join('\n')+'\n',outBase()+'.obj')};
+// ---------- UI ----------
+const col=new Set();
+function setMode(m){mode=m;sel.v.clear();sel.f.clear();selNode=-1;dirty=tdirty=true;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));return m}
+function selectNode(i){if(mode!=='p')mode=setMode('p');selNode=i;sel.f.clear();
+ const inS=n=>{for(let g=0;n>=0&&n<M.fr.length&&g<64;g++,n=M.fr[n].p)if(n===i)return true;return false};
+ M.f.forEach((_,fi)=>{const n=M.pt[fi]||0;if(inc?inS(n):n===i)sel.f.add(fi)});dirty=tdirty=true}
+// ---------- ชื่อชิ้นส่วนภาษาไทย ----------
+const THN={chassis:'ตัวถังหลัก',chassis_dummy:'โครงรถ (จุดอ้างอิงหลัก)',chassis_vlo:'ตัวถัง (ละเอียดต่ำ ใช้ตอนไกล)',
+ forks_front:'โช้คหน้า + แฮนด์ (หมุนตามการเลี้ยว)',forks_rear:'โช้คหลัง / สวิงอาร์ม',swingarm:'สวิงอาร์ม',handlebars:'แฮนด์',steering:'แกนเลี้ยว',
+ mudguard:'บังโคลนหน้า',wheel_front:'ล้อหน้า',wheel_rear:'ล้อหลัง',wheel_front_dummy:'จุดติดตั้งล้อหน้า',wheel_rear_dummy:'จุดติดตั้งล้อหลัง',
+ ped_frontseat:'จุดนั่งคนขับ',ped_backseat:'จุดนั่งคนซ้อน',petrolcap:'ฝาถังน้ำมัน',headlights:'ไฟหน้า',headlights2:'ไฟหน้า 2',
+ taillights:'ไฟท้าย',taillights2:'ไฟท้าย 2',bargrip:'ปลอกแฮนด์ / มือจับ',engine:'เครื่องยนต์',exhaust:'ท่อไอเสีย',
+ misc_a:'ชิ้นส่วนเสริม A',misc_b:'ชิ้นส่วนเสริม B',misc_c:'ชิ้นส่วนเสริม C',windscreen:'กระจกบังลม'};
+const THT={front:'หน้า',rear:'หลัง',back:'หลัง',left:'ซ้าย',right:'ขวา',f:'หน้า',b:'หลัง',fork:'โช้ค',forks:'โช้ค',mudguard:'บังโคลน',fender:'บังโคลน',
+ wheel:'ล้อ',tyre:'ยาง',tire:'ยาง',rim:'ล้อแม็ก',spoke:'ซี่ล้อ',spokes:'ซี่ล้อ',disc:'จานเบรก',disk:'จานเบรก',brake:'เบรก',caliper:'ก้ามเบรก',
+ mirror:'กระจกมองข้าง',mirrors:'กระจกมองข้าง',basket:'ตะกร้า',rack:'แร็คท้าย',carrier:'แร็คท้าย',seat:'เบาะ',shock:'โช้คอัพ',chain:'โซ่',
+ sprocket:'สเตอร์',footpeg:'ที่พักเท้า',peg:'ที่พักเท้า',stand:'ขาตั้ง',speedo:'ไมล์',meter:'ไมล์',light:'ไฟ',lights:'ไฟ',headlight:'ไฟหน้า',
+ headlights:'ไฟหน้า',taillight:'ไฟท้าย',taillights:'ไฟท้าย',indicator:'ไฟเลี้ยว',signal:'ไฟเลี้ยว',blinker:'ไฟเลี้ยว',plate:'ป้ายทะเบียน',
+ fairing:'แฟริ่ง',body:'ตัวถัง',cover:'ฝาครอบ',tank:'ถังน้ำมัน',handle:'แฮนด์',handlebar:'แฮนด์',handlebars:'แฮนด์',lever:'คันเบรก/คลัตช์',
+ clutch:'คลัตช์',engine:'เครื่องยนต์',exhaust:'ท่อไอเสีย',muffler:'ท่อไอเสีย',pipe:'ท่อ',logo:'โลโก้',bolt:'น็อต',screw:'สกรู',nut:'น็อต',
+ frame:'โครง',swingarm:'สวิงอาร์ม',hub:'ดุมล้อ',axle:'แกนล้อ',glass:'กระจก',windscreen:'กระจกบังลม',windshield:'กระจกบังลม',cable:'สายเคเบิล',
+ halogen:'ไฟฮาโลเจน',led:'ไฟ LED',xenon:'ไฟซีนอน',lamp:'หลอดไฟ',bulb:'หลอดไฟ',surface:'พื้นผิว',skin:'พื้นผิว',bumper:'กันชน',door:'ประตู',hood:'ฝากระโปรง',bonnet:'ฝากระโปรง',
+ trunk:'ท้ายรถ',window:'หน้าต่าง',bodykit:'ชุดแต่ง',kit:'ชุดแต่ง',sticker:'สติกเกอร์',decal:'สติกเกอร์',paint:'สี',chrome:'โครเมียม',metal:'โลหะ',plastic:'พลาสติก',
+ rubber:'ยาง',carbon:'คาร์บอน',leather:'หนัง',guard:'การ์ด',skirt:'สเกิร์ต',shield:'บังลม',visor:'บังลม',helmet:'หมวกกันน็อค',rider:'คนขี่',driver:'คนขับ',
+ passenger:'คนซ้อน',horn:'แตร',battery:'แบตเตอรี่',radiator:'หม้อน้ำ',filter:'ไส้กรอง',carb:'คาร์บู',throttle:'คันเร่ง',wire:'สายไฟ',spring:'สปริง',arm:'แขน',
+ rod:'แกน',number:'เลข',license:'ทะเบียน',reflector:'ทับทิม',tail:'ท้าย',head:'หัว',top:'บน',bottom:'ล่าง',up:'บน',down:'ล่าง',mid:'กลาง',middle:'กลาง',
+ side:'ข้าง',inner:'ด้านใน',outer:'ด้านนอก',small:'เล็ก',big:'ใหญ่',main:'หลัก',base:'ฐาน',dash:'หน้าปัด',dashboard:'หน้าปัด',gauge:'เกจ',needle:'เข็ม',
+ key:'กุญแจ',lock:'ล็อค',cap:'ฝา',lid:'ฝา',box:'กล่อง',bag:'กระเป๋า',trim:'แต่งขอบ',strip:'แถบ',line:'เส้น',stripe:'ลายขีด',logo2:'โลโก้',emblem:'เครื่องหมาย',
+ badge:'ตรา',text:'ตัวอักษร',shadow:'เงา',body2:'ตัวถัง',part:'ชิ้นส่วน',parts:'ชิ้นส่วน',object:'วัตถุ',mesh:'ตาข่าย',grill:'กระจัง',grille:'กระจัง',
+ intake:'ช่องอากาศ',vent:'ช่องระบาย',duct:'ท่อลม',nose:'จมูก',wing:'ปีก',spoiler:'สปอยเลอร์',floor:'พื้น',step:'พื้นวางเท้า',footboard:'พื้นวางเท้า',
+ gear:'เกียร์',pedal:'คันเหยียบ',kick:'คันสตาร์ท',dummy:'จุดอ้างอิง',petrolcap:'ฝาถังน้ำมัน',bargrip:'ปลอกแฮนด์',chassis:'ตัวถัง'};
+THT.tube='ท่อ';THT.pipes='ท่อ';THT.hose='สายยาง';THT.oil='น้ำมัน';THT.cylinder='กระบอกสูบ';THT.piston='ลูกสูบ';THT.cooler='คูลเลอร์';THT.cool='เย็น';THT.fan='พัดลม';THT.wheels='ล้อ';THT.tyres='ยาง';THT.tires='ยาง';THT.fenders='บังโคลน';THT.fairings='แฟริ่ง';THT.panel='แผง';THT.panels='แผง';THT.under='ใต้';THT.sub='ย่อย';THT.exhausts='ท่อไอเสีย';THT.silencer='ท่อไอเสีย';THT.header='คอท่อ';THT.engineblock='เครื่องยนต์';THT.motor='เครื่องยนต์';THT.carburetor='คาร์บูเรเตอร์';THT.airbox='กรองอากาศ';THT.speedometer='ไมล์';THT.tachometer='เรือนไมล์';THT.display='หน้าจอ';THT.screen='หน้าจอ';THT.camera='กล้อง';THT.mount='ขายึด';THT.bracket='ขายึด';THT.support='ขายึด';THT.stay='ขายึด';THT.fork='โช้ค';THT.tube2='ท่อ';THT.pad='แผ่นรอง';THT.pads='แผ่นรอง';THT.foot='เท้า';THT.hand='มือ';THT.grip='ปลอกมือ';THT.steering='พวงมาลัย';THT.wheel2='ล้อ';THT.white='ขาว';THT.black='ดำ';THT.red='แดง';THT.blue='น้ำเงิน';THT.green='เขียว';THT.yellow='เหลือง';THT.silver='เงิน';THT.gold='ทอง';THT.orange='ส้ม';THT.pink='ชมพู';THT.gray='เทา';THT.grey='เทา';THT.old='เก่า';THT.new='ใหม่';THT.low='ต่ำ';THT.high='สูง';THT.hi='สูง';THT.lod='ละเอียดต่ำ';THT.vlo='ละเอียดต่ำ';THT.dam='สภาพพัง';THT.ok='สภาพปกติ';THT.damaged='สภาพพัง';THT.fuel='เชื้อเพลิง';THT.gas='แก๊ส';THT.petrol='น้ำมัน';THT.nitro='ไนตรัส';THT.turbo='เทอร์โบ';THT.bottle='ขวด';THT.can='กระป๋อง';THT.sticker2='สติกเกอร์';THT.number2='เลข';THT.neon='นีออน';THT.underglow='ไฟใต้ท้อง';THT.antenna='เสาอากาศ';THT.aerial='เสาอากาศ';THT.flag='ธง';THT.sign='ป้าย';THT.mudflap='ยางกันโคลน';THT.crash='การ์ดกันล้ม';THT.bar='แกน/บาร์';THT.bars='แกน/บาร์';THT.engine2='เครื่องยนต์';THT.transmission='เกียร์';THT.gearbox='เกียร์';THT.sprocket2='สเตอร์';THT.belt='สายพาน';THT.rack2='แร็ค';THT.saddle='เบาะ';THT.bag2='กระเป๋า';THT.storage='ช่องเก็บของ';
+const THP=new Set(['front','rear','back','left','right','f','b']);
+let NAMES={};try{NAMES=JSON.parse(localStorage.getItem('wrpz_names')||'{}')||{}}catch(_){NAMES={}}
+function thName(raw){
+ const n=dn(raw||'').trim(),k=n.toLowerCase();if(!k)return '';
+ if(NAMES[k])return NAMES[k];
+ if(THN[k])return THN[k];
+ let suf='',base=k;const m=k.match(/^(.*?)_(ok|dam|vlo)$/);
+ if(m){base=m[1];suf=m[2]==='dam'?' (สภาพพัง)':m[2]==='vlo'?' (ละเอียดต่ำ)':'';if(THN[base])return THN[base]+suf}
+ const tk=(m?base:n.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase()).split(/[_\s.\-]+/).filter(Boolean);let known=0;const nouns=[],pos=[];
+ tk.forEach((t,i)=>{let th=THT[t];if(!th){const mm=t.match(/^([a-z]+)(\d+)$/);if(mm&&THT[mm[1]])th=THT[mm[1]]+' '+mm[2]}if(!th&&(t==='l'||t==='r')&&i===tk.length-1)th=t==='l'?'ซ้าย':'ขวา';
+  if(th){known++;(THP.has(t)||t==='l'||t==='r'?pos:nouns).push(th)}else nouns.push(t)});
+ if(!known)return '';
+ return nouns.join(' ')+(pos.length?' '+pos.join(' '):'')+suf}
+const nmTh=raw=>thName(raw)||dn(raw||'');
+const ICO={fr:'data:image/png;base64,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',ge:'data:image/png;base64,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',ey:'data:image/png;base64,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'};
+
+let posC={M:null,k:'',d:[],bb:null};
+function nodePos(i){const k=M.v.length+':'+M.f.length+':'+M.pt.length;
+ if(posC.M!==M||posC.k!==k){const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9],sm=[],ct=[];
+  for(let fi=0;fi<M.f.length;fi++){const p=M.v[M.f[fi][0]];if(!p)continue;const n=M.pt[fi]||0;let s=sm[n];if(!s){s=sm[n]=[0,0,0];ct[n]=0}
+   for(let a=0;a<3;a++){s[a]+=p[a];if(p[a]<mn[a])mn[a]=p[a];if(p[a]>mx[a])mx[a]=p[a]}ct[n]++}
+  posC={M,k,d:sm.map((s,n)=>s&&s.map(v=>v/ct[n])),bb:[mn,mx]}}
+ const c=posC.d[i];if(!c)return '';const [mn,mx]=posC.bb,r=a=>mx[a]-mn[a]>1e-6?(c[a]-mn[a])/(mx[a]-mn[a]):.5,x=r(0),y=r(1),z=r(2),o=[];
+ if(y>.66)o.push('ด้านหน้า');else if(y<.34)o.push('ด้านหลัง');
+ if(z>.66)o.push('ส่วนบน');else if(z<.34)o.push('ส่วนล่าง');
+ if(x>.62)o.push('ข้างขวา');else if(x<.38)o.push('ข้างซ้าย');
+ return o.length?o.join(' · '):'กลางคัน'}
+function nodeMenu(i){const f=M.fr[i];if(!f)return;const raw=dn(f.n||'')||('frame'+i),old=$('nmenu');if(old)old.remove();
+ const w=document.createElement('div');w.id='nmenu';const bx=document.createElement('div');bx.className='bx';w.appendChild(bx);
+ const hd=document.createElement('div');hd.className='hd';hd.textContent=raw;bx.appendChild(hd);
+ const close=()=>w.remove(),add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{close();fn()};bx.appendChild(b)};
+ add('✏️ ตั้งชื่อไทยให้ชิ้นนี้',()=>renameNode(i));
+ add(f.h?'👁 แสดงชิ้นนี้':'🚫 ซ่อนชิ้นนี้',()=>{snap();f.h=f.h?0:1;dirty=tdirty=true});
+ add('🎯 ดูเฉพาะชิ้นนี้ (ซ่อนชิ้นอื่น)',()=>{snap();M.fr.forEach((g,j)=>{g.h=j===i?0:1});dirty=tdirty=true});
+ add('👁 แสดงทุกชิ้น',()=>{snap();M.fr.forEach(g=>{g.h=0});dirty=tdirty=true});
+ add('ℹ️ ข้อมูลโหนด',()=>{const r=f.r||[],t=f.t||[],pn=M.fr[f.p]?dn(M.fr[f.p].n||'')||('frame'+f.p):'(ไม่มี — โหนดราก)',n=M.pt.reduce((a,p)=>a+((p||0)===i?1:0),0),fx=v=>(+v).toFixed(3);
+  alert('ชื่อ: '+raw+'\nชื่อไทย: '+(thName(f.n)||'-')+'\nโหนดแม่: '+pn+'\nตำแหน่ง (x, y, z): '+t.map(fx).join(', ')+'\nการหมุน:\n  '+[r.slice(0,3),r.slice(3,6),r.slice(6,9)].map(a=>a.map(fx).join(', ')).join('\n  ')+'\nจำนวนหน้าที่ผูกกับโหนดนี้: '+n.toLocaleString()+'\nตำแหน่งโดยประมาณบนโมเดล: '+(nodePos(i)||'-'))});
+ add('ปิด',()=>{});w.onclick=e=>{if(e.target===w)close()};document.body.appendChild(w)}
+function renameNode(i){const f=M.fr[i];if(!f)return;const raw=dn(f.n||'').trim().toLowerCase();if(!raw)return;const cur=thName(f.n)||dn(f.n||'');const v=prompt('ตั้งชื่อภาษาไทยให้ชิ้นนี้ (แสดงในแถบซ้ายเท่านั้น ไม่เปลี่ยนชื่อในไฟล์ DFF)\nชื่อเดิม: '+dn(f.n||'')+'\nเว้นว่าง = ล้างชื่อที่ตั้งไว้',cur);if(v===null)return;if(v.trim())NAMES[raw]=v.trim();else delete NAMES[raw];try{localStorage.setItem('wrpz_names',JSON.stringify(NAMES))}catch(_){}tdirty=true;dirty=true}
+function renderTree(){const el=$('tree'),kids=M.fr.map(()=>[]),roots=[],cnt=[],vis=new Set();el.textContent='';
+ M.fr.forEach((f,i)=>(f.p>=0&&f.p<M.fr.length&&f.p!==i?kids[f.p]:roots).push(i));M.pt.forEach(p=>cnt[p]=(cnt[p]||0)+1);
+ const add=(i,d)=>{if(vis.has(i))return;vis.add(i);const f=M.fr[i],r=document.createElement('div');r.className='row'+(selNode===i?' sl':'');r.style.paddingLeft=(6+d*10)+'px';
+  const ar=document.createElement('span');ar.className='ar';ar.textContent=kids[i].length?(col.has(i)?'▸':'▾'):'·';ar.onclick=e=>{e.stopPropagation();col.has(i)?col.delete(i):col.add(i);tdirty=true};
+  const nm=document.createElement('span');nm.className='nm';
+  {const th=thName(f.n),raw=dn(f.n||'')||('frame'+i),tp=document.createElement('b');tp.textContent=raw;nm.appendChild(tp);
+    const t2=document.createElement('small');t2.className='th';t2.textContent=th&&th.toLowerCase()!==raw.toLowerCase()?'ไทย: '+th:(cnt[i]?'ชื่อเดิมของไฟล์ (ไม่มีคำแปล) · แตะค้างเพื่อตั้งชื่อไทย':'โหนดจุดอ้างอิง');nm.appendChild(t2);
+    const sm=document.createElement('small');sm.className='ps';sm.textContent=(cnt[i]?cnt[i].toLocaleString()+' หน้า · ตำแหน่ง: '+nodePos(i):'ไม่มีรูปทรง'+(kids[i].length?' · มี '+kids[i].length+' ชิ้นย่อย':''));nm.appendChild(sm)}
+   const ic=document.createElement('img');ic.className='ic';ic.src=cnt[i]?ICO.ge:ICO.fr;ic.alt='';
+  const ey=document.createElement('span');ey.className='ey'+(f.h?' off':'');{const im=document.createElement('img');im.src=ICO.ey;im.alt='แสดง/ซ่อน';ey.appendChild(im)}ey.onclick=e=>{e.stopPropagation();snap();f.h=f.h?0:1;dirty=tdirty=true};
+  let lp=0,lx=0,ly=0,lpd=false;r.onpointerdown=e=>{lpd=false;lx=e.clientX;ly=e.clientY;clearTimeout(lp);lp=setTimeout(()=>{lpd=true;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}nodeMenu(i)},550)};r.onpointermove=e=>{if(Math.abs(e.clientX-lx)>8||Math.abs(e.clientY-ly)>8)clearTimeout(lp)};r.onpointerup=r.onpointercancel=r.onpointerleave=()=>clearTimeout(lp);r.oncontextmenu=e=>e.preventDefault();r.onclick=()=>{if(lpd){lpd=false;return}selectNode(i)};r.append(ar,ic,nm,ey);el.appendChild(r);if(!col.has(i))kids[i].forEach(k=>add(k,d+1))};
+ roots.forEach(i=>add(i,0))}
+function selFaces(){return mode==='v'?M.f.map((f,i)=>f.every(j=>sel.v.has(j))?i:-1).filter(i=>i>=0):[...sel.f]}
+function renderMats(){const s=$('msel');s.textContent='';M.mats.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=i+': '+(m.tex||'(สีล้วน)');s.appendChild(o)});cm=Math.min(cm,M.mats.length-1);s.value=cm;loadMat()}
+function loadMat(){const m=M.mats[cm];$('mcol').value=m.tint||('#'+m.c.slice(0,3).map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join(''));$('mal').value=m.c[3];$('mcol').title='สีปัจจุบัน '+$('mcol').value.toUpperCase();matFxLoad()}
+const sn=()=>{if(Date.now()-lastSn>1000){snap();lastSn=Date.now()}};
+$('msel').onchange=e=>{cm=+e.target.value;matEditKey='';loadMat()};
+// แก้สีเฉพาะหน้าที่เลือก: คัดลอก Material แยกจากส่วนอื่นก่อนแก้
+let matEditKey='',matEditTargets=[];
+function isolateFacesForMaterialEdit(){
+ const fs=selFaces().filter(i=>i>=0&&i<M.f.length).sort((a,b)=>a-b);
+ if(!fs.length){matEditKey='';matEditTargets=[];return null}
+ const key=fs.join(',');
+ if(key===matEditKey)return matEditTargets;
+ snap();const clones=new Map(),targets=[];
+ fs.forEach(fi=>{
+  const old=Math.max(0,Math.min(M.mats.length-1,M.m[fi]||0));
+  if(!clones.has(old)){
+   const src=M.mats[old]||M.mats[cm]||{c:[1,1,1,1],tex:''};
+   const ni=M.mats.length;M.mats.push({...src,c:(src.c||[1,1,1,1]).slice()});
+   clones.set(old,ni);targets.push(ni);
+  }
+  M.m[fi]=clones.get(old);
+ });
+ matEditTargets=targets;matEditKey=key;
+ cm=targets[0];const opt=document.createElement('option');opt.value=cm;opt.textContent=cm+': '+(M.mats[cm].tex||'(สีล้วน)');$('msel').appendChild(opt);$('msel').value=cm;dirty=tdirty=true;
+ return targets;
+}
+function bakeMaterialTintToTexture(targets,rgb){
+ targets.forEach(i=>{
+  const m=M.mats[i],name=(m.tex||'').toLowerCase();if(!name)return;
+  let tx=TX[name];if(!tx||!tx.ab||!tx.tn||tx.solid)return;
+  if(!tx.cloneOf){
+   const src=tx,base=(src.name||name).replace(/[^a-z0-9_]/gi,'_').slice(0,20)||'texture';
+   let newName=base+'_mat',n=1;while(TX[newName.toLowerCase()])newName=base+'_mat'+(n++);
+   tx={...src,name:newName,cloneOf:name,adj:src.adj?{...src.adj,col:rgb.slice()}:{h:0,s:100,l:0,col:rgb.slice()},t:gl.createTexture()};
+   const px=decodeNative(new DataView(src.ab),src.ab,src.tn).px;txUpload(tx,hslAdj(px,tx.adj));TX[newName.toLowerCase()]=tx;
+  }else{
+   tx.adj={...(tx.adj||{h:0,s:100,l:0}),col:rgb.slice()};
+   const px=decodeNative(new DataView(tx.ab),tx.ab,tx.tn).px;txUpload(tx,hslAdj(px,tx.adj));
+  }
+  m.tex=tx.name;
+ });
+}
+const solidPx=rgb=>{const o=new Uint8Array(64);for(let i=0;i<16;i++){o[i*4]=rgb[0];o[i*4+1]=rgb[1];o[i*4+2]=rgb[2];o[i*4+3]=255}return o};
+function newSolidTex(rgb){
+ const key0=Object.keys(TX).find(k=>TX[k]&&TX[k].ab&&TX[k].tn);if(!key0)return null;
+ const src=TX[key0];let n=1;while(TX['wrpc'+n])n++;const nm='wrpc'+n;
+ const tx={...src,name:nm,cloneOf:key0,solid:rgb.slice(),adj:null,w:4,h:4,t:gl.createTexture()};
+ txUpload(tx,solidPx(rgb));TX[nm]=tx;return tx}
+function solidForFaces(fs,value){
+ const rgb=hx2(value),tx=newSolidTex(rgb);if(!tx)return false;
+ snap();const cl=new Map();
+ fs.forEach(fi=>{const old=Math.max(0,M.m[fi]||0);if(!cl.has(old)){const src=M.mats[old]||M.mats[0]||{c:[1,1,1,1]};M.mats.push({...src,c:[1,1,1,(src.c||[1,1,1,1])[3]],tex:tx.name,tint:value,tf:src.tf||0x1106});cl.set(old,M.mats.length-1)}M.m[fi]=cl.get(old)});
+ renderMats();txList();dirty=tdirty=true;return true}
+function bakeMatColor(ids,rgb,value){
+ let ok=true;
+ ids.forEach(i=>{const m=M.mats[i],key=(m.tex||'').toLowerCase(),tx=key&&TX[key];
+  if(tx&&tx.img){const c=m.c||(m.c=[1,1,1,1]);c[0]=rgb[0]/255;c[1]=rgb[1]/255;c[2]=rgb[2]/255;m.tint=value;return}
+  if(tx&&tx.solid){tx.solid=rgb.slice();txUpload(tx,solidPx(tx.solid))}
+  else if(tx&&tx.ab&&tx.tn)bakeMaterialTintToTexture([i],rgb);
+  else{const nt=newSolidTex(rgb);if(!nt){ok=false;const c=m.c||(m.c=[1,1,1,1]);c[0]=rgb[0]/255;c[1]=rgb[1]/255;c[2]=rgb[2]/255;m.tint=value;return}m.tex=nt.name;if(!m.tf)m.tf=0x1106}
+  const c=m.c||(m.c=[1,1,1,1]);c[0]=c[1]=c[2]=1;m.tint=value});
+ return ok}
+
+// ---------- เปลี่ยน/เพิ่มรูปเอง (ใช้ได้กับชิ้นที่ไม่มีไฟล์รูปด้วย) ----------
+async function pickImage(tgt){
+ const inp=$('imgpick');inp.value='';
+ const f=await new Promise(r=>{inp.onchange=()=>r(inp.files[0]);inp.click()});if(!f)return null;
+ const bm=await createImageBitmap(f),mx=Math.min(1024,TXCAP),pot=x=>{let p=4;while(p*2<=x*1.2&&p<mx)p*=2;return p};
+ let sx=0,sy=0,sw=bm.width,sh=bm.height,w,h;
+ if(tgt){ // เปลี่ยนรูปเดิม: ครอปกลางภาพให้ได้สัดส่วนเท่ารูปเดิม ไม่บีบภาพ
+  const ta=tgt.w/tgt.h,ia=sw/sh;if(ia>ta){const nw=sh*ta;sx=(sw-nw)/2;sw=nw}else{const nh=sw/ta;sy=(sh-nh)/2;sh=nh}
+  const L=Math.min(512,mx);if(ta>=1){w=L;h=Math.max(4,pot(L/ta))}else{h=L;w=Math.max(4,pot(L*ta))}
+ }else{w=pot(bm.width);h=pot(bm.height)}
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bm,sx,sy,sw,sh,0,0,w,h);
+ return{px:new Uint8Array(x.getImageData(0,0,w,h).data.buffer),w,h,ar:bm.width/bm.height,name:f.name}}
+function newImageTex(img){
+ const key0=Object.keys(TX).find(k=>TX[k]&&TX[k].ab&&TX[k].tn);if(!key0)return null;
+ const src=TX[key0];let n=1;while(TX['wrpi'+n])n++;const nm='wrpi'+n;
+ const tx={...src,name:nm,cloneOf:key0,solid:[255,255,255],img:{px:img.px,w:img.w,h:img.h},adj:null,w:img.w,h:img.h,t:gl.createTexture()};
+ txUpload(tx,img.px);TX[nm]=tx;return tx}
+function planarUV(fs){ // ทำ UV ใหม่ให้ชิ้นที่ไม่มี UV: ฉายตามแกนที่หน้ากว้างที่สุด
+ let nx=0,ny=0,nz=0;const vs=new Set();
+ fs.forEach(fi=>{const f=M.f[fi],a=M.v[f[0]],b=M.v[f[1]],c=M.v[f[2]];const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];nx+=Math.abs(uy*vz-uz*vy);ny+=Math.abs(uz*vx-ux*vz);nz+=Math.abs(ux*vy-uy*vx);f.forEach(i=>vs.add(i))});
+ const ax=nx>=ny&&nx>=nz?[1,2]:ny>=nz?[0,2]:[0,1];let a0=1e9,b0=1e9,a1=-1e9,b1=-1e9;
+ vs.forEach(i=>{const v=M.v[i];a0=Math.min(a0,v[ax[0]]);a1=Math.max(a1,v[ax[0]]);b0=Math.min(b0,v[ax[1]]);b1=Math.max(b1,v[ax[1]])});
+ const e=Math.max(a1-a0,b1-b0,1e-6),keepNm=M.nm&&M.nm.length===M.v.length,map=new Map();
+ vs.forEach(i=>{const v=M.v[i];M.v.push(v);M.uv.push([(v[ax[0]]-a0)/e,1-(v[ax[1]]-b0)/e]);if(keepNm)M.nm.push(M.nm[i]);map.set(i,M.v.length-1)});
+ fs.forEach(fi=>{M.f[fi]=M.f[fi].map(i=>map.get(i))})}
+function camProjectUV(fs,ar){
+ const E=[Math.cos(cam.p)*Math.sin(cam.y),Math.cos(cam.p)*Math.cos(cam.y),Math.sin(cam.p)];
+ let R=[-E[1],E[0],0];const rl=Math.hypot(R[0],R[1])||1;R=[R[0]/rl,R[1]/rl,0];
+ const U=[E[1]*R[2]-E[2]*R[1],E[2]*R[0]-E[0]*R[2],E[0]*R[1]-E[1]*R[0]];
+ const vs=new Set();fs.forEach(fi=>M.f[fi].forEach(i=>vs.add(i)));let a0=1e9,b0=1e9,a1=-1e9,b1=-1e9;
+ const pr=v=>[v[0]*R[0]+v[1]*R[1]+v[2]*R[2],v[0]*U[0]+v[1]*U[1]+v[2]*U[2]];
+ vs.forEach(i=>{const p=pr(M.v[i]);a0=Math.min(a0,p[0]);a1=Math.max(a1,p[0]);b0=Math.min(b0,p[1]);b1=Math.max(b1,p[1])});
+ const A=Math.max(a1-a0,1e-6),B=Math.max(b1-b0,1e-6),ac=(a0+a1)/2,bc=(b0+b1)/2;let uE,vE;if(A/B>=ar){uE=A;vE=A/ar}else{vE=B;uE=B*ar}
+ const keepNm=M.nm&&M.nm.length===M.v.length,map=new Map();
+ vs.forEach(i=>{const v=M.v[i],p=pr(v);M.v.push(v);M.uv.push([(p[0]-ac)/uE+.5,1-((p[1]-bc)/vE+.5)]);if(keepNm)M.nm.push(M.nm[i]);map.set(i,M.v.length-1)});
+ fs.forEach(fi=>{M.f[fi]=M.f[fi].map(i=>map.get(i))})}
+$('txmk').onclick=async()=>{
+ const key0=Object.keys(TX).find(k=>TX[k]&&TX[k].ab&&TX[k].tn);
+ if(!key0){toast('ต้องเปิดไฟล์ TXD ก่อน (ใช้เป็นแม่แบบสร้างรูปใหม่)',4000);return}
+ let fs=[...sel.f].filter(i=>i>=0&&i<M.f.length);const sc=fs.length>0;if(!sc)fs=M.f.map((_,i)=>i);
+ const miss=new Map();fs.forEach(fi=>{const m=M.mats[M.m[fi]||0],t=(m&&m.tex)||'';if(t&&!TX[t.toLowerCase()])miss.set(t.toLowerCase(),t)});
+ if(!miss.size){toast((sc?'ชิ้นที่เลือก':'โมเดลนี้')+'ไม่มีรูปที่ขาดใน TXD (ทุกรูปมีครบแล้ว) · ถ้าจะใส่รูปให้ชิ้นที่ไม่มีรูปเลย ให้ใช้ "ใส่รูปให้ส่วนที่เลือก"',5000);return}
+ const names=[...miss.values()];
+ const pic=confirm('สร้างรูปที่ขาดใน TXD: '+names.slice(0,6).join(', ')+(names.length>6?' ...':'')+'\n(ใช้ชื่อเดิม ไม่ต้องแก้ DFF)\n\nตกลง = เลือกไฟล์รูปจากเครื่องมาใช้\nยกเลิก = สร้างแผ่นเปล่าสีขาว ไว้ส่งออกผัง UV ไปวาดสติกเกอร์ต่อ');
+ let img=null;if(pic){try{img=await pickImage()}catch(e){toast('เปิดรูปไม่ได้: '+(e.message||e),4000);return}if(!img)return}
+ if(!img){const w=512,h=512,px=new Uint8Array(w*h*4).fill(255);img={px,w,h,ar:1,name:'แผ่นเปล่า'}}
+ snap();const src=TX[key0];
+ names.forEach(nm=>{const key=nm.toLowerCase(),tx={...src,name:nm,cloneOf:key0,solid:[255,255,255],img:{px:img.px,w:img.w,h:img.h},adj:null,w:img.w,h:img.h,t:gl.createTexture()};txUpload(tx,img.px);TX[key]=tx});
+ renderMats();txCur=names[0].toLowerCase();txList();$('txs').value=txCur;txSel();build();dirty=tdirty=true;
+ toast('สร้างรูป '+names.join(', ')+' แล้ว ('+img.w+'×'+img.h+', '+img.name+')\nต่อไป: กด "ส่งออกผัง UV" ไปวาดสติกเกอร์ แล้วกลับมากด "เปลี่ยนรูป" · ส่งออก TXD ได้เลย (DFF ไม่ต้องแก้)',8000)};
+$('txuv').onclick=()=>{
+ const tx=TX[txCur];if(!tx){toast('เลือกรูปในรายการก่อน (ผังจะวาดเฉพาะชิ้นที่ใช้รูปนี้)',3500);return}
+ let fs=[...sel.f].filter(i=>i>=0&&i<M.f.length&&((M.mats[M.m[i]||0]||{}).tex||'').toLowerCase()===txCur);
+ const sc=fs.length>0;if(!sc)fs=M.f.map((_,i)=>i).filter(i=>((M.mats[M.m[i]||0]||{}).tex||'').toLowerCase()===txCur);
+ if(!fs.length){toast('ไม่มีชิ้นไหนใช้รูปนี้',3000);return}
+ let px,w,h;try{if(tx.img){px=tx.img.px;w=tx.img.w;h=tx.img.h}else if(tx.solid){px=solidPx(tx.solid);w=h=4}else{const d=decodeNative(new DataView(tx.ab),tx.ab,tx.tn);px=adjOff(tx.adj)?d.px:hslAdj(d.px,tx.adj);w=d.w;h=d.h}}catch(_){px=null}
+ const L=Math.max(1024,Math.min(2048,Math.max(w||1,h||1))),W=w>=h?L:Math.round(L*w/h),H=w>=h?Math.round(L*h/w):L,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#202830';x.fillRect(0,0,W,H);
+ if(px){const t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px.buffer,px.byteOffset,w*h*4),w,h),0,0);x.globalAlpha=.55;x.imageSmoothingQuality='high';x.drawImage(t,0,0,W,H);x.globalAlpha=1}
+ x.lineJoin='round';x.lineWidth=Math.max(1.5,W/700);x.strokeStyle='#19d3ff';x.fillStyle='rgba(25,211,255,.10)';
+ fs.forEach(fi=>{const f=M.f[fi];x.beginPath();f.forEach((vi,k)=>{const u=M.uv[vi]||[0,0],X=u[0]*W,Y=u[1]*H;k?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fill();x.stroke()});
+ c.toBlob(b=>{dl(b,(tx.name||'texture').replace(/[^a-z0-9_-]/gi,'_')+'_uv.png');toast('ส่งออกผัง UV '+W+'×'+H+' ('+fs.length+' หน้า'+(sc?' ที่เลือก':'')+')\nเส้นฟ้า = ขอบของแต่ละชิ้น · วาดสติกเกอร์ในเส้นฟ้า แล้วลบเส้นออกก่อนนำเข้า',7000)},'image/png')};
+$('txrep').onclick=async()=>{
+ const tx=TX[txCur];if(!tx){toast('เลือกรูปในรายการก่อน',3000);return}
+ let img;try{img=await pickImage({w:tx.w||1,h:tx.h||1})}catch(e){toast('เปิดรูปไม่ได้: '+(e.message||e),4000);return}if(!img)return;
+ snap();tx.img={px:img.px,w:img.w,h:img.h};tx.solid=tx.solid||[255,255,255];tx.adj=null;tx.w=img.w;tx.h=img.h;
+ txUpload(tx,img.px);txList();txSel();dirty=tdirty=true;
+ toast('เปลี่ยนรูป '+tx.name+' เป็น '+img.name+' แล้ว ('+img.w+'×'+img.h+') · ชื่อเดิม ทับ TXD เดิมในเกมได้',5000)};
+$('txadd').onclick=async()=>{
+ const fs=[...sel.f].filter(i=>i>=0&&i<M.f.length);
+ if(!fs.length){toast('แตะเลือกชิ้นส่วนในโมเดลก่อน (รวมชิ้นที่ไม่มีรูปด้วย) แล้วค่อยกดปุ่มนี้',4500);return}
+ if(!Object.keys(TX).some(k=>TX[k]&&TX[k].ab&&TX[k].tn)){toast('ต้องเปิดไฟล์ TXD ก่อน จึงจะเพิ่มรูปใหม่ได้',4000);return}
+ let img;try{img=await pickImage()}catch(e){toast('เปิดรูปไม่ได้: '+(e.message||e),4000);return}if(!img)return;
+ const tx=newImageTex(img);if(!tx)return;snap();
+ // UV เดิมใช้ได้ไหม? ถ้าทั้งชิ้นเล็กจนเกือบเป็นจุดเดียว (ชิ้นสีล้วน) ให้ฉาย UV ใหม่
+ let u0=1e9,v0=1e9,u1=-1e9,v1=-1e9;fs.forEach(fi=>M.f[fi].forEach(i=>{const u=M.uv[i]||[0,0];u0=Math.min(u0,u[0]);u1=Math.max(u1,u[0]);v0=Math.min(v0,u[1]);v1=Math.max(v1,u[1])}));
+ const camMode_=confirm('ฉายรูปตามมุมกล้องที่เห็นอยู่ตอนนี้ไหม?\n\nตกลง = ฉายตามมุมกล้อง (แนะนำสำหรับรูปถ่าย/โลโก้ รักษาสัดส่วนรูป ไม่ยืด)\nยกเลิก = ใช้ UV เดิมของชิ้น (เหมาะกับลายที่ทำตามผัง UV มาแล้ว)');
+ const regen=camMode_?true:(u1-u0)*(v1-v0)<1e-4;if(camMode_)camProjectUV(fs,img.ar||img.w/img.h);else if(regen)planarUV(fs);
+ const cl=new Map();
+ fs.forEach(fi=>{const old=Math.max(0,M.m[fi]||0);if(!cl.has(old)){const src=M.mats[old]||M.mats[0]||{c:[1,1,1,1]};M.mats.push({...src,c:[1,1,1,(src.c||[1,1,1,1])[3]],tex:tx.name,tint:undefined,tf:src.tf||0x1106});cl.set(old,M.mats.length-1)}M.m[fi]=cl.get(old)});
+ renderMats();txList();$('txs').value=tx.name.toLowerCase();txCur=tx.name.toLowerCase();txSel();build();dirty=tdirty=true;
+ toast('ใส่รูป '+img.name+' ให้ '+fs.length+' หน้าแล้ว'+(camMode_?' · ฉายตามมุมกล้อง (รักษาสัดส่วนรูป)':regen?' · ชิ้นนี้ไม่มี UV เลยฉายลายให้ใหม่':' · ใช้ UV เดิมของชิ้น')+'\nส่งออก DFF + TXD ทั้งคู่',6000)};
+$('txr').addEventListener('click',e=>{const tx=TX[txCur];if(!tx||!tx.img||tx.cloneOf)return;e.stopImmediatePropagation();
+ delete tx.img;delete tx.solid;tx.adj=null;try{const d=decodeNative(new DataView(tx.ab),tx.ab,tx.tn);tx.w=d.w;tx.h=d.h;txUpload(tx,d.px)}catch(_){}txList();txSel();dirty=tdirty=true;toast('คืนรูปเดิมแล้ว',2500)},true);
+function applyMaterialColor(e){
+ const value=(e&&e.target&&e.target.value)||$('mcol').value;
+ if(!/^#[0-9a-f]{6}$/i.test(value))return;
+ const targets=isolateFacesForMaterialEdit();if(!targets)snap();
+ const rgb=hx2(value),ids=targets||[cm];
+ const ok=bakeMatColor(ids,rgb,value);
+ $('mcol').value=value;dirty=tdirty=true;renderMats();$('mcol').value=value;
+ toast(ok?'ตั้งสีวัสดุ '+value.toUpperCase()+' แล้ว (ฝังเข้าเท็กซ์เจอร์) · ต้องส่งออก DFF + TXD ทั้งคู่':'ยังไม่ได้เปิด TXD — สีวัสดุจะไม่ขึ้นในเกม เปิดไฟล์ TXD ก่อน',4500);
+}
+$('mcol').addEventListener('input',e=>{applyMaterialColor(e);});
+$('mcol').addEventListener('change',e=>{applyMaterialColor(e);});
+$('mal').oninput=e=>{
+ const targets=isolateFacesForMaterialEdit();if(!targets)sn();
+ (targets||[cm]).forEach(i=>M.mats[i].c[3]=+e.target.value);dirty=true;
+};
+$('mtx').onclick=()=>{
+ const targets=isolateFacesForMaterialEdit(),base=M.mats[cm];
+ const n=prompt('ชื่อ Texture (ต้องตรงกับชื่อใน TXD)',base.tex);
+ if(n!==null){if(!targets)snap();(targets||[cm]).forEach(i=>M.mats[i].tex=n.trim());dirty=tdirty=true;renderMats()}
+};
+$('mnew').onclick=()=>{snap();matEditKey='';matEditTargets=[];M.mats.push({c:[1,1,1,1],tex:''});cm=M.mats.length-1;renderMats()};
+$('map').onclick=()=>{
+ const fs=[...new Set(selFaces().filter(i=>i>=0&&i<M.f.length))];
+ if(!fs.length){alert('ยังไม่มีหน้าที่เลือก กรุณาเลือกโหมดหน้า (Face) แล้วแตะหน้าที่ต้องการก่อน');return}
+ if(!Number.isInteger(cm)||!M.mats[cm]){alert('กรุณาเลือกวัสดุในรายการก่อน');return}
+ snap();
+ fs.forEach(i=>{M.m[i]=cm});
+ dirty=tdirty=true;
+ toast('ใส่วัสดุหมายเลข '+cm+' ให้ '+fs.length+' หน้าแล้ว',3500);
+};
+// ---------- Saved parts library: save selected geometry and reuse it in another model ----------
+const PARTS_KEY='wrpz_parts_library_v1';let savedParts=[];
+function loadPartLibrary(){try{savedParts=JSON.parse(localStorage.getItem(PARTS_KEY)||'[]');if(!Array.isArray(savedParts))savedParts=[]}catch(_){savedParts=[]}renderPartLibrary()}
+function storePartLibrary(){try{localStorage.setItem(PARTS_KEY,JSON.stringify(savedParts));return true}catch(e){alert('บันทึกคลังอะไหล่ในเครื่องไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม กรุณากดส่งออกคลังเพื่อเก็บไฟล์สำรอง');return false}}
+function renderPartLibrary(){const q=$('partList'),v=q.value;q.textContent='';const z=document.createElement('option');z.value='';z.textContent='— เลือกอะไหล่ที่บันทึก ('+savedParts.length+') —';q.appendChild(z);savedParts.forEach((p,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=p.name+' · '+p.faces.length+' หน้า';q.appendChild(o)});if(v!==''&&savedParts[+v])q.value=v}
+function saveSelectedPart(){const fs=[...new Set(selFaces().filter(i=>i>=0&&i<M.f.length))];if(!fs.length){alert('กรุณาเลือกโหมดหน้า (Face) แล้วเลือกหน้าของอะไหล่ที่ต้องการบันทึกก่อน');return}const name=($('partName').value||'').trim()||prompt('ตั้งชื่ออะไหล่ เช่น ล้อหน้า / ท่อไอเสีย / ชุดไฟ');if(!name)return;
+ const vm=new Map(),verts=[],uv=[],faces=[],mats=[],matMap=new Map();
+ const vertex=(fi,vi)=>{const frame=M.pt[fi]||0,p=M.v[vi],w=[p[0],p[1],p[2]],key=frame+':'+vi;if(!vm.has(key)){vm.set(key,verts.length);verts.push(w);uv.push((M.uv[vi]||[0,0]).slice())}return vm.get(key)};
+ fs.forEach(fi=>{const oldMat=M.m[fi]||0;if(!matMap.has(oldMat)){matMap.set(oldMat,mats.length);const m=M.mats[oldMat]||M.mats[0];mats.push({...m,c:(m.c||[1,1,1,1]).slice(),st:m.st?m.st.slice():undefined})}faces.push({v:M.f[fi].map(v=>vertex(fi,v)),m:matMap.get(oldMat)})});
+ const part={name,version:2,created:new Date().toISOString(),verts,uv,faces,mats};savedParts.push(part);storePartLibrary();renderPartLibrary();$('partName').value='';toast('บันทึกอะไหล่ “'+name+'” แล้ว · '+faces.length+' หน้า',4000)}
+function findAttachFrame(){
+  // Static body frame only (never a fender/fork/swingarm: those move with suspension in game)
+  const nm=i=>(M.fr[i].n||'').toLowerCase();
+  let i=M.fr.findIndex((f,k)=>k>0&&nm(k)==='chassis');if(i>0)return i;
+  const c=M.fr.map((f,k)=>k).filter(k=>k>0&&/^chassis/.test(nm(k)));
+  const nd=c.find(k=>!/dummy/.test(nm(k)));if(nd!==undefined)return nd;if(c.length)return c[0];
+  i=M.fr.findIndex((f,k)=>k>0&&['body','frame'].includes(nm(k)));return i>0?i:0;
+}
+function worldToLocal(fi,p){
+  const {R,t}=WM(fi),q=[p[0]-t[0],p[1]-t[1],p[2]-t[2]];
+  return [R[0]*q[0]+R[1]*q[1]+R[2]*q[2],R[3]*q[0]+R[4]*q[1]+R[5]*q[2],R[6]*q[0]+R[7]*q[1]+R[8]*q[2]];
+}
+function addSavedPart(){
+ const ix=+$('partList').value,part=savedParts[ix];
+ if(!part){alert('กรุณาเลือกอะไหล่จากคลังก่อน');return}
+ if(!part.verts?.length||!part.faces?.length){alert('ข้อมูลอะไหล่นี้ไม่สมบูรณ์');return}
+ snap();
+ let parent=findAttachFrame();
+ const pname=(part.name||'').toLowerCase();
+ if(/mirror|กระจก/.test(pname)){
+  const front=M.fr.findIndex((f,i)=>i>0&&/^(handlebars|forks_front|front_fork|steering)/i.test((f.n||'').toLowerCase()));
+  if(front>0)parent=front;
+ }
+ const frame=M.fr.length;
+ M.fr.push({n:(part.name||'imported_part').replace(/[^\wก-๙ ._-]/g,'_').slice(0,48)||'imported_part',p:parent,r:[1,0,0,0,1,0,0,0,1],t:[0,0,0],fl:0,h:0});
+ const vb=M.v.length,mb=M.mats.length;
+ (part.mats||[]).forEach(m=>M.mats.push({...m,c:(m.c||[1,1,1,1]).slice(),st:m.st?m.st.slice():undefined}));
+ part.verts.forEach((v,i)=>{M.v.push(part.version>=2?[v[0],v[1],v[2]]:worldToLocal(parent,v));M.uv.push((part.uv?.[i]||[0,0]).slice())});
+ const first=M.f.length;
+ part.faces.forEach(f=>{M.f.push(f.v.map(i=>i+vb));M.m.push(mb+(f.m||0));M.pt.push(frame)});
+ sel.f.clear();sel.v.clear();part.faces.forEach((_,i)=>sel.f.add(first+i));
+ mode='f';selNode=frame;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==='f'));
+ dirty=tdirty=true;toast('เพิ่มอะไหล่ “'+part.name+'” แล้ว · ผูกกับ '+nmTh(M.fr[parent].n||'root')+' · '+part.faces.length+' หน้า'+(part.version>=2?'':'\n⚠ อะไหล่นี้บันทึกด้วยเวอร์ชันเก่า ตำแหน่งอาจเพี้ยน — ลบแล้วบันทึกใหม่จากโมเดลต้นทาง'),part.version>=2?5000:9000)
+}
+function exportPartLibrary(){const data={format:'WRP_PART_LIBRARY',version:1,parts:savedParts};dl(JSON.stringify(data), 'WRP_Parts_Library.json')}
+function importPartLibrary(file){const rd=new FileReader();rd.onload=()=>{try{const x=JSON.parse(rd.result),arr=Array.isArray(x)?x:x.parts;if(!Array.isArray(arr))throw Error('ไม่พบรายการอะไหล่');let n=0;arr.forEach(p=>{if(p&&Array.isArray(p.verts)&&Array.isArray(p.faces)&&Array.isArray(p.mats)){savedParts.push(p);n++}});storePartLibrary();renderPartLibrary();toast('นำเข้าอะไหล่ '+n+' รายการแล้ว',4000)}catch(e){alert('อ่านคลังอะไหล่ไม่ได้: '+e.message)}};rd.readAsText(file)}
+$('partSave').onclick=saveSelectedPart;$('partAdd').onclick=addSavedPart;$('partDelete').onclick=()=>{const i=+$('partList').value;if(!savedParts[i]){alert('เลือกอะไหล่ที่ต้องการลบก่อน');return}if(confirm('ลบอะไหล่ “'+savedParts[i].name+'” ออกจากคลังหรือไม่?')){savedParts.splice(i,1);storePartLibrary();renderPartLibrary()}};$('partExport').onclick=exportPartLibrary;$('partImport').onclick=()=>$('partFile').click();$('partFile').onchange=e=>{if(e.target.files[0])importPartLibrary(e.target.files[0]);e.target.value=''};loadPartLibrary();
+
+function xf(fn){const vs=selVerts();if(!vs.length){alert('เลือกชิ้นส่วน หน้า หรือจุดก่อน');return}snapV(vs);const c=[0,0,0];vs.forEach(i=>{for(let k=0;k<3;k++)c[k]+=M.v[i][k]/vs.length});vs.forEach(i=>{M.v[i]=fn(M.v[i].map((x,k)=>x-c[k])).map((x,k)=>x+c[k])});dirty=true}
+const rot=g=>xf(p=>{const t=g*Math.PI/12,c=Math.cos(t),s=Math.sin(t),i=(axis+1)%3,j=(axis+2)%3,q=p.slice();q[i]=p[i]*c-p[j]*s;q[j]=p[i]*s+p[j]*c;return q});
+$('sup').onclick=()=>xf(p=>p.map(x=>x*1.1));$('sdn').onclick=()=>xf(p=>p.map(x=>x/1.1));
+$('sax').onclick=()=>xf(p=>{const q=p.slice();q[axis]*=1.1;return q});$('sah').onclick=()=>xf(p=>{const q=p.slice();q[axis]/=1.1;return q});
+$('rl').onclick=()=>rotStep(-1);$('rr').onclick=()=>rotStep(1);
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rm=b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));dirty=true});
+$('sproj').onclick=()=>{dl(JSON.stringify(M),outBase()+'.wrp.json')};
+$('spl').onclick=()=>{const fs=selFaces();if(!fs.length){alert('เลือกหน้าหรือชิ้นส่วนก่อน');return}snap();const par=M.pt[fs[0]]||0;
+ M.fr.push({n:'part'+M.fr.length,p:par,r:[1,0,0,0,1,0,0,0,1],t:[0,0,0],fl:0,h:0});const ni=M.fr.length-1;fs.forEach(i=>M.pt[i]=ni);selectNode(ni)};
+$('mrg').onclick=()=>{if(selNode<0||M.fr[selNode].p<0){alert('แตะชิ้นส่วนที่มีพ่อในรายการก่อน');return}snap();const p=M.fr[selNode].p;M.pt=M.pt.map(n=>n===selNode?p:n);selectNode(p)};
+$('hd').onclick=()=>{if(selNode<0){alert('แตะชิ้นส่วนในรายการก่อน');return}snap();M.fr[selNode].h=M.fr[selNode].h?0:1;dirty=tdirty=true};
+$('tobody').onclick=()=>{
+ const np=findAttachFrame();
+ if(sel.f.size){snap();const n=sel.f.size;sel.f.forEach(i=>{M.pt[i]=np});try{compactFrames()}catch(_){}dirty=tdirty=true;toast('ย้ายหน้า '+n+' หน้า ไปติดกับ ['+nmTh(M.fr[np]&&M.fr[np].n||'root')+'] แล้ว · ส่งออก DFF ใหม่',5000);return}
+ if(selNode>0&&M.fr[selNode]&&selNode!==np){
+  for(let n=np,g=0;n>=0&&g<64;g++,n=M.fr[n].p)if(n===selNode){alert('ทำไม่ได้: ตัวรถอยู่ใต้ชิ้นนี้');return}
+  snap();const i=selNode,w=WM(i);M.fr[i].p=np;const pw=WM(np),iv=v=>[dt(pw.R.slice(0,3),v),dt(pw.R.slice(3,6),v),dt(pw.R.slice(6,9),v)];
+  M.fr[i].r=[...iv(w.R.slice(0,3)),...iv(w.R.slice(3,6)),...iv(w.R.slice(6,9))];M.fr[i].t=iv(sub(w.t,pw.t));dirty=tdirty=true;
+  toast('ผูกชิ้นนี้เข้ากับ ['+nmTh(M.fr[np].n||'root')+'] แล้ว · ส่งออก DFF ใหม่',5000);return}
+ alert('แตะชิ้นส่วน (เช่น ตะกร้า / แร็คท้าย) ก่อน แล้วกด ติดตัวรถ')};
+$('par').onclick=()=>{if(selNode<0){alert('แตะชิ้นส่วนในรายการก่อน');return}const nm=prompt('ชื่อชิ้นส่วนพ่อ (เว้นว่าง = ไม่มีพ่อ)','');if(nm===null)return;
+ const np=nm.trim()?M.fr.findIndex(f=>f.n.toLowerCase()===nm.trim().toLowerCase()):-1;if(nm.trim()&&np<0){alert('ไม่พบชื่อนี้');return}
+ for(let n=np,g=0;n>=0&&g<64;g++,n=M.fr[n].p)if(n===selNode){alert('ตั้งแบบนี้จะวนลูป');return}
+ snap();const i=selNode,w=WM(i);M.fr[i].p=np;const pw=np>=0?WM(np):{R:[1,0,0,0,1,0,0,0,1],t:[0,0,0]},iv=v=>[dt(pw.R.slice(0,3),v),dt(pw.R.slice(3,6),v),dt(pw.R.slice(6,9),v)];
+ M.fr[i].r=[...iv(w.R.slice(0,3)),...iv(w.R.slice(3,6)),...iv(w.R.slice(6,9))];M.fr[i].t=iv(sub(w.t,pw.t));tdirty=dirty=true};
+let linked=false,byMat=false;
+const dn=n=>{if(!/[\x80-\xff]/.test(n))return n;try{const u=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from([...n],c=>c.charCodeAt(0)&255));if(u)return u}catch(_){}try{return new TextDecoder('windows-874').decode(Uint8Array.from([...n],c=>c.charCodeAt(0)&255))}catch(_){return n}};
+function grp(h){const vis=i=>!(M.hf&&M.hf[i])&&!HD[M.pt[i]||0],K=p=>p.map(x=>Math.round(x*1e4)).join();let list;
+ if(linked){const vf=new Map();M.f.forEach((f,i)=>{if(vis(i))f.forEach(v=>{const k=K(M.v[v]);let a=vf.get(k);if(!a)vf.set(k,a=[]);a.push(i)})});
+  const c=new Set([h]),st=[h];while(st.length){const i=st.pop();M.f[i].forEach(v=>(vf.get(K(M.v[v]))||[]).forEach(j=>{if(!c.has(j)){c.add(j);st.push(j)}}))}list=[...c]}
+ else list=M.f.map((_,i)=>i);
+ if(byMat){const m=M.m[h]||0;list=list.filter(i=>(M.m[i]||0)===m)}return list.filter(vis)}
+$('lnk').onclick=e=>{linked=!linked;e.currentTarget.classList.toggle('on',linked);if(linked&&mode!=='f')setMode('f')};
+$('bym').onclick=e=>{byMat=!byMat;e.currentTarget.classList.toggle('on',byMat);if(byMat&&mode!=='f')setMode('f')};
+$('hsel').onclick=()=>{const fs=selFaces();if(!fs.length){alert('เลือกหน้าก่อน');return}snap();M.hf=M.hf||[];fs.forEach(i=>M.hf[i]=1);sel.v.clear();sel.f.clear();dirty=tdirty=true};
+$('honly').onclick=()=>{const fs=new Set(selFaces());if(!fs.size){alert('เลือกหน้าก่อน');return}snap();M.hf=M.f.map((_,i)=>fs.has(i)?0:1);sel.v.clear();sel.f.clear();dirty=tdirty=true};
+$('shall').onclick=()=>{snap();M.hf=[];M.fr.forEach(f=>f.h=0);dirty=tdirty=true};
+const PROT=n=>/^(chassis|forks_|wheel|handlebars|swingarm|ped_|petrol|headlight|taillight|engine|exhaust|bargrip|brakelight|indicator|reversing|door|bonnet|boot|bump|windscreen|wing|misc|steer|siren|extra)/i.test(n)||/(_dummy|_dam|_ok|_hi|_lo|_vlo)$/i.test(n);
+function compactFrames(){const n=M.fr.length,cnt=new Array(n).fill(0);M.pt.forEach(p=>cnt[p]++);const keep=M.fr.map((f,i)=>i===0||cnt[i]>0||PROT(f.n));
+ for(let g=0;g<64;g++){let c=false;M.fr.forEach((f,i)=>{if(keep[i]&&f.p>=0&&f.p<n&&!keep[f.p]){keep[f.p]=true;c=true}});if(!c)break}
+ const map=[];let k=0;M.fr.forEach((f,i)=>map[i]=keep[i]?k++:-1);const old=selNode;
+ M.fr=M.fr.filter((_,i)=>keep[i]).map(f=>({...f,p:f.p>=0?map[f.p]:-1}));M.pt=M.pt.map(p=>map[p]);selNode=old>=0?map[old]:-1;tdirty=dirty=true;return n-M.fr.length}
+function autoMerge(q){snap();let ch=M.fr.findIndex(f=>f.n.toLowerCase()==='chassis');const ok=nm=>PROT(nm)&&!/_dummy$/i.test(nm);
+ const tgt=i=>{for(let g=0;i>=0&&g<64;g++,i=M.fr[i].p)if(ok(M.fr[i].n))return i;return -1};const b4=new Set(M.pt).size;
+ M.pt=M.pt.map(p=>{if(ok(M.fr[p].n))return p;const t=tgt(p);if(t>=0)return t;if(ch<0){M.fr.push({n:'chassis',p:0,r:[1,0,0,0,1,0,0,0,1],t:[0,0,0],fl:0,h:0});ch=M.fr.length-1}return ch});
+ const rm=compactFrames();selNode=-1;if(!q)alert('รวมชิ้นส่วน: จาก '+b4+' เหลือ '+new Set(M.pt).size+' ชิ้น · ลบเฟรมว่าง '+rm+'\nชิ้นที่ชื่อสำคัญ (ล้อ, forks, chassis ฯลฯ) ถูกเก็บไว้')}
+function mergeKids(){if(selNode<0){alert('แตะชิ้นส่วนในรายการก่อน');return}snap();const D=new Set(),st=[selNode];
+ for(let g=0;st.length&&g<9999;g++){const x=st.pop();M.fr.forEach((f,c)=>{if(f.p===x&&c!==x&&!PROT(f.n)){D.add(c);st.push(c)}})}
+ M.pt=M.pt.map(p=>D.has(p)?selNode:p);const rm=compactFrames();selectNode(selNode);alert('รวมแล้ว · ลบเฟรมว่าง '+rm)}
+function decimate(arg){const fs=selFaces(),use=fs.length?fs:(()=>{const q={};M.f.forEach((f,i)=>{const t=M.pt[i]||0;q[t]=(q[t]||0)+f.length-2});return M.f.map((_,i)=>i).filter(i=>q[M.pt[i]||0]>=5000)})(),lv=arg||parseInt(prompt('ระดับการลดความละเอียด: 1 = น้อย ... 5 = มากที่สุด\n(ทำกับชิ้นที่เลือก ถ้าไม่เลือกจะทำเฉพาะชิ้นที่หนักเกิน 5,000 หน้า ชิ้นเล็กไม่แตะ)','2'));if(!(lv>=1&&lv<=5))return;
+ if(!use.length){alert('ไม่มีชิ้นไหนหนักเกิน 5,000 หน้า — แตะเลือกชิ้นที่ต้องการลดเองได้');return}
+ snap();const T=()=>M.f.reduce((a,f)=>a+f.length-2,0),b4=T(),mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];M.v.forEach(p=>p.forEach((c,k)=>{mn[k]=Math.min(mn[k],c);mx[k]=Math.max(mx[k],c)}));
+ const c=Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])*[.0015,.004,.01,.02,.04][lv-1],key=new Map(),acc=[],map=new Map(),uq=[32,32,24,12,6][lv-1];
+ const cl=(i,pt)=>{if(map.has(i))return map.get(i);const p=M.v[i],u=M.uv[i]||[0,0],k=[Math.round(p[0]/c),Math.round(p[1]/c),Math.round(p[2]/c),Math.round(u[0]*uq),Math.round(u[1]*uq),pt].join();let j=key.get(k);
+  if(j===undefined){j=acc.length;key.set(k,j);acc.push({s:[0,0,0],u:[0,0],n:0})}const a=acc[j];a.s[0]+=p[0];a.s[1]+=p[1];a.s[2]+=p[2];a.u[0]+=u[0];a.u[1]+=u[1];a.n++;map.set(i,j);return j};
+ const nf=new Map();use.forEach(fi=>{const pt=M.pt[fi]||0,q=M.f[fi].map(i=>cl(i,pt)),r=q.filter((v,k)=>v!==q[(k+1)%q.length]);nf.set(fi,new Set(r).size>=3?r:null)});
+ const base=M.v.length;acc.forEach(a=>{M.v.push(a.s.map(x=>x/a.n));M.uv.push(a.u.map(x=>x/a.n))});
+ const del=new Set();nf.forEach((r,fi)=>{if(r)M.f[fi]=r.map(j=>base+j);else del.add(fi)});
+ const keep=M.f.map((_,i)=>!del.has(i));M.m=M.m.filter((_,i)=>keep[i]);M.pt=M.pt.filter((_,i)=>keep[i]);if(M.hf)M.hf=Array.from(M.hf).filter((_,i)=>keep[i]);M.f=M.f.filter((_,i)=>keep[i]);compact();sel.v.clear();sel.f.clear();dirty=true;
+ if(!arg)alert('สามเหลี่ยมทั้งโมเดล: '+b4.toLocaleString()+' → '+T().toLocaleString()+'\nถ้ายังมากไป ลองระดับสูงขึ้น หรือย้อนกลับได้')}
+$('fc2').onclick=()=>{const cnt=M.fr.map(()=>0);M.f.forEach((f,i)=>{cnt[M.pt[i]||0]+=f.length-2});const tot=cnt.reduce((a,b)=>a+b,0)||1;
+ const top=cnt.map((n,i)=>[n,i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,14);
+ alert('สามเหลี่ยมรวม '+tot.toLocaleString()+'\nชิ้นที่หนักที่สุด:\n'+top.map(([n,i])=>nmTh(M.fr[i].n||('frame'+i))+' ('+dn(M.fr[i].n||'')+') : '+n.toLocaleString()+' ('+Math.round(n/tot*100)+'%)').join('\n'))};
+$('am').onclick=()=>autoMerge();$('mk').onclick=()=>mergeKids();$('dc').onclick=()=>decimate();$('cf').onclick=()=>{snap();alert('ลบเฟรมว่าง '+compactFrames())};
+function trim(arg){const T=()=>M.f.reduce((a,f)=>a+f.length-2,0),cur=T();
+ const tg=arg||parseInt(prompt('ต้องการให้เหลือสามเหลี่ยมประมาณกี่หน้า? (ตอนนี้ '+cur.toLocaleString()+')\nระบบจะลบชิ้นเล็กๆ ที่ละเอียดเกินตัวก่อน เช่น น็อต สกรู ย้อนกลับได้','30000'));if(!(tg>0)||tg>=cur)return;
+ snap();const par=M.v.map((_,i)=>i),fd=i=>{while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i};
+ M.f.forEach(f=>{for(let k=1;k<f.length;k++){const a=fd(f[0]),b=fd(f[k]);if(a!==b)par[a]=b}});
+ const C=new Map(),mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];M.v.forEach(p=>p.forEach((c,k)=>{mn[k]=Math.min(mn[k],c);mx[k]=Math.max(mx[k],c)}));
+ const dg=Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]);
+ M.f.forEach((f,fi)=>{const r=fd(f[0]);let c=C.get(r);if(!c){c={fs:[],t:0,a:[1e9,1e9,1e9],b:[-1e9,-1e9,-1e9]};C.set(r,c)}c.fs.push(fi);c.t+=f.length-2;f.forEach(v=>M.v[v].forEach((x,k)=>{c.a[k]=Math.min(c.a[k],x);c.b[k]=Math.max(c.b[k],x)}))});
+ const sz=c=>Math.hypot(c.b[0]-c.a[0],c.b[1]-c.a[1],c.b[2]-c.a[2]),sc=c=>c.t/(sz(c)**2+1e-6*dg*dg);
+ const cs=[...C.values()].filter(c=>sz(c)<=.15*dg).sort((a,b)=>sc(b)-sc(a)),del=new Set();let left=cur,n=0;
+ for(const c of cs){if(left<=tg)break;c.fs.forEach(f=>del.add(f));left-=c.t;n++}
+ const keep=M.f.map((_,i)=>!del.has(i));M.m=M.m.filter((_,i)=>keep[i]);M.pt=M.pt.filter((_,i)=>keep[i]);if(M.hf)M.hf=Array.from(M.hf).filter((_,i)=>keep[i]);M.f=M.f.filter((_,i)=>keep[i]);compact();sel.v.clear();sel.f.clear();dirty=true;
+ if(!arg)alert('ลบชิ้นเล็ก '+n+' ชิ้น · สามเหลี่ยม '+cur.toLocaleString()+' → '+T().toLocaleString()+(T()>tg*1.05?'\nยังมากกว่าเป้า ลองกด "ลดความละเอียด" ต่อ':'')+'\nดูโมเดลว่ายังโอเคไหม ถ้าไม่ชอบกด ย้อนกลับ')}
+$('tr').onclick=()=>trim();
+$('txs').onchange=txSel;['txh','txsat','txl'].forEach(i=>$(i).oninput=txChange);$('txcol').oninput=()=>{if(txCz)txChange()};
+let txHl=0;
+function txFlash(){const tx=TX[txCur];if(!tx)return 0;if(mode==='o'||mode==='v')setMode('f');sel.f.clear();
+ M.f.forEach((_,fi)=>{const mt=M.mats[M.m[fi]||0];if(mt&&(mt.tex||'').toLowerCase()===txCur&&!(M.hf&&M.hf[fi])&&!HD[M.pt[fi]||0])sel.f.add(fi)});dirty=true;
+ const mine=++txHl;setTimeout(()=>{if(txHl===mine&&sel.f.size){sel.f.clear();dirty=true}},1500);return sel.f.size}
+$('txhl').onclick=()=>{if(!TX[txCur])return;if(!txFlash())toast('โมเดลนี้ไม่ได้ใช้รูปนี้ ลองแตะที่โมเดลตรงส่วนที่อยากเปลี่ยนสี',5000)};
+$('txip').onclick=()=>{txInPlace=!txInPlace;$('txip').classList.toggle('on',txInPlace);$('txip').textContent='ทับชื่อเดิม: '+(txInPlace?'เปิด':'ปิด');toast(txInPlace?'ย้อมทั้งรูปโดยใช้ชื่อเดิม — ส่งออกแค่ TXD ไปทับในเกมก็เห็นสี':'ย้อมเฉพาะชิ้นที่เลือก — สร้างรูปชื่อใหม่ ต้องใช้ DFF กับ TXD คู่กัน',3500)};
+$('txcz').onclick=()=>{txCz=!txCz;$('txcz').classList.toggle('on',txCz);txChange()};
+$('txr').onclick=()=>{const tx=TX[txCur];if(!tx)return;tx.adj=null;$('txh').value=0;$('txsat').value=100;$('txl').value=0;txCz=false;$('txcz').classList.remove('on');txShow();txList()};
+$('txall').onclick=()=>{const a=txRead();if(adjOff(a)){alert('ปรับสีก่อน แล้วค่อยกดใช้กับทุกรูป');return}const cur=txCur;
+ for(const n in TX){const tx=TX[n];if(tx.ab!==TX[cur].ab||tx.solid)continue;tx.adj={...a};const px=decodeNative(new DataView(tx.ab),tx.ab,tx.tn).px;txUpload(tx,hslAdj(px,a))}txList()};
+function txdList(){const m=new Map();Object.values(TX).forEach(t=>{if(t&&t.ab&&!m.has(t.ab))m.set(t.ab,t)});return[...m.values()]}
+const txdName=(tx,n)=>(M.oname&&n===1)?outBase()+'.txd':(tx.fn||'textures.txd');
+$('txe').onclick=()=>{const tx=TX[txCur];if(!tx){alert('ยังไม่ได้เปิดไฟล์ TXD (เปิดพร้อม DFF ได้ที่ปุ่ม เปิด)');return}
+ dl(writeTXD(tx.ab),txdName(tx,txdList().length))};
+$('sboth').onclick=()=>{if(!M.f.length){alert('ยังไม่มีโมเดล');return}
+ dl(writeDFF(),outBase()+'.dff');const L=txdList();
+ if(!L.length){toast('ไม่มี TXD ที่เปิดอยู่ ส่งออกเฉพาะ DFF',3000);return}
+ L.forEach((tx,i)=>setTimeout(()=>dl(writeTXD(tx.ab),txdName(tx,L.length)),900*(i+1)));
+ toast('ส่งออก DFF + TXD แล้ว · ชื่อไฟล์ต้องตรงกับโมเดลในเกม และใช้ทับทั้งคู่',5000)};
+$('mfree').onclick=()=>{mvFree=true;document.querySelectorAll('[data-a]').forEach(x=>x.classList.remove('on'));$('mfree').classList.add('on');info()};
+const STEPS=[[.005,'0.5 ซม.'],[.02,'2 ซม.'],[.1,'10 ซม.'],[.5,'50 ซม.']];let nstep=1;
+function nudge(sx,sy){const vs=selVerts();if(!vs.length){alert('เลือกชิ้นส่วน หน้า หรือจุดก่อน');return}snapV(vs);const sz=STEPS[nstep][0],{r,u}=viewVec();
+ const m=[0,1,2].map(k=>(r[k]*sx+u[k]*sy)*sz);vs.forEach(i=>{const p=M.v[i];p[0]+=m[0];p[1]+=m[1];p[2]+=m[2]});dirty=true}
+$('nl').onclick=()=>nudge(-1,0);$('nr').onclick=()=>nudge(1,0);$('nu').onclick=()=>nudge(0,1);$('nd').onclick=()=>nudge(0,-1);
+$('nst').onclick=()=>{nstep=(nstep+1)%STEPS.length;$('nst').textContent='ระยะ '+STEPS[nstep][1]};
+const tabs=g=>{curG=g;dirty=true;if(g==='tx')txList();if(g==='mat'){const fs=selFaces();if(fs.length)cm=M.m[fs[0]]||0;renderMats()}document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('[data-grp]').forEach(x=>x.hidden=x.dataset.grp!==g)};
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>tabs(b.dataset.g));
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{axis=+b.dataset.a;mvFree=false;$('mfree').classList.remove('on');document.querySelectorAll('[data-a]').forEach(x=>x.classList.toggle('on',x===b));info()});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>prim(b.dataset.p));
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{camMode=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const[y,p]=b.dataset.v.split(',').map(Number);cam.y=y;cam.p=p});
+$('tg').onclick=()=>{const t=$('tree');t.hidden=!t.hidden};
+$('mv').onclick=e=>{mvOn=!mvOn;e.currentTarget.classList.toggle('on',mvOn);info()};
+$('multi').onclick=e=>{multi=!multi;e.currentTarget.classList.toggle('on',multi)};
+$('inc').onclick=e=>{inc=!inc;e.currentTarget.classList.toggle('on',inc)};
+$('all').onclick=()=>{if(mode==='v')M.v.forEach((_,i)=>sel.v.add(i));else if(mode!=='o')M.f.forEach((_,i)=>sel.f.add(i));dirty=true};
+$('ext').onclick=extrude;$('del').onclick=del;
+$('ren').onclick=()=>{if(selNode<0){alert('แตะชิ้นส่วนในรายการก่อน');return}const n=prompt('ชื่อใหม่ (ภาษาอังกฤษ/ตัวเลข)',M.fr[selNode].n);if(n){snap();M.fr[selNode].n=n.trim();tdirty=true}};
+$('fa').onclick=()=>frameAll();$('fs').onclick=()=>frameAll(selCount()?selVerts():null);
+$('und').onclick=()=>stepHist(undo,redo);$('rdo').onclick=()=>stepHist(redo,undo);
+// ---------- gestures ----------
+const cl=d=>Math.min(500,Math.max(.3,d));
+function pan(dx,dy){const e=[Math.cos(cam.p)*Math.sin(cam.y),Math.cos(cam.p)*Math.cos(cam.y),Math.sin(cam.p)],r=nz(cr([0,0,1],e)),u=cr(e,r),k=cam.d*.85/Math.max(H,1);for(let i=0;i<3;i++)cam.t[i]+=(-r[i]*dx+u[i]*dy)*k}
+const ptr=new Map();let t0=0,mvd=0,pm=null,moved=false,dragVs=null,dragC=null;
+const mid=()=>{const[a,b]=[...ptr.values()];return[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size===1){t0=Date.now();mvd=0;moved=false;dragVs=null;dragC=null}else if(ptr.size===2){mvd=99;pm=mid()}});
+cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size>=2){const m=mid();if(pm){cam.d=cl(cam.d*pm[2]/Math.max(m[2],1));pan(m[0]-pm[0],m[1]-pm[1])}pm=m;return}
+ mvd+=Math.abs(dx)+Math.abs(dy);if(mvd<8)return;
+ if(RDRAG&&curG==='rot'&&mode!=='o'&&selCount()){if(!moved){dragVs=selVerts();snapV(dragVs);rotNmSave(dragVs);dragC=rotPivot(dragVs);moved=true}rotDrag(dx,dy,dragVs,dragC)}
+ else if(mvOn&&mode!=='o'&&selCount()){if(!moved){dragVs=selVerts();snapV(dragVs);dragC=[0,0,0];dragVs.forEach(i=>{for(let k=0;k<3;k++)dragC[k]+=M.v[i][k]/dragVs.length});moved=true}moveSel(dx,dy,dragVs,dragC)}
+ else if(camMode==='p')pan(dx,dy);else if(camMode==='z')cam.d=cl(cam.d*Math.exp(dy*.01));else{cam.y-=dx*.01;cam.p=Math.max(-1.5,Math.min(1.5,cam.p+dy*.01))}});
+const end=e=>{const o=ptr.get(e.pointerId);ptr.delete(e.pointerId);if(e.type==='pointerup'&&o&&ptr.size===0&&mvd<8&&Date.now()-t0<500&&(mode!=='o'||curG==='tx'||curG==='mat'||curG==='uv')){const r=cv.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)}};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.d=cl(cam.d*(1+e.deltaY*.001))},{passive:false});
+// ---------- autosave / restore ----------
+function idb(cb){const r=indexedDB.open('wrpz',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>cb(r.result)}
+function autosave(force,cb){const done=()=>{if(cb){const c=cb;cb=null;c()}};if((!touched&&!force)||M.v.length>150000){done();return}try{const rec={m:JSON.stringify(M),txd:TXRAW,t:Date.now()};idb(db=>{const tx=db.transaction('s','readwrite');tx.objectStore('s').put(rec,'last');tx.oncomplete=()=>{db.close();done()};tx.onerror=tx.onabort=done})}catch(_){done()}}
+function restore(auto){try{idb(db=>{const q=db.transaction('s').objectStore('s').get('last');q.onsuccess=()=>{db.close();const r=q.result;if(!r)return;
+ try{const o=JSON.parse(r.m);if(!o.f||!o.f.length||!o.fr)return;if(!auto){askRestore(r,o);return}
+  doRestore(r,o)}catch(_){}}})}catch(_){}}
+function askRestore(r,o){const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:70px;z-index:80;background:#171d25;border:1px solid #2ee6a6;border-radius:12px;padding:12px;color:#fff;font-size:14px;line-height:1.5';d.innerHTML='พบงานที่บันทึกอัตโนมัติไว้ ('+new Date(r.t).toLocaleString('th-TH')+')<br><button id="rsY" class="on" style="margin:8px 6px 0 0">กู้คืน</button><button id="rsN" style="margin-top:8px">ไม่ต้อง</button>';document.body.appendChild(d);d.querySelector('#rsY').onclick=()=>{d.remove();doRestore(r,o)};d.querySelector('#rsN').onclick=()=>d.remove()}
+function doRestore(r,o){try{
+  guardSet('restore');guardOpen=true;(r.txd||[]).forEach(ab=>{try{loadTXD(ab);TXRAW.push(ab)}catch(_){}});snap();M=o;sel.v.clear();sel.f.clear();selNode=-1;frameAll();dirty=tdirty=true}catch(_){}}
+$('rst').onclick=()=>restore(false);
+$('chk').onclick=()=>{if(!M.f.length){alert('ยังไม่มีโมเดล');return}
+ const nt=M.f.reduce((a,f)=>a+f.length-2,0),names=new Set(M.fr.map(f=>f.n.toLowerCase())),vp={};
+ M.f.forEach((f,i)=>{const k=M.pt[i]||0;(vp[k]=vp[k]||new Set());f.forEach(v=>vp[k].add(v))});
+ const maxV=Math.max(...Object.values(vp).map(x=>x.size));let sz=0;try{sz=writeDFF().length}catch(_){}
+ const bike=names.has('wheel_front')||names.has('wheel_rear');
+ const need=bike?['chassis','wheel_front','wheel_rear','forks_front','forks_rear']:['chassis','wheel_lf_dummy','wheel_rf_dummy','wheel_lb_dummy','wheel_rb_dummy'];
+ const miss=need.filter(n=>!names.has(n)),w=[];
+ if(sz>3e6)w.push('ไฟล์ DFF ใหญ่ ~'+(sz/1048576).toFixed(1)+' MB (รถเดิมของเกมมักเล็กกว่านี้มาก) เกมมือถืออาจโหลดไม่ผ่าน');
+ if(nt>60000)w.push('สามเหลี่ยม '+nt.toLocaleString()+' หน้า สูงมาก (รถเดิมของเกมประมาณ 5,000–20,000)');
+ if(maxV>65000)w.push('มีชิ้นส่วนที่มี '+maxV+' จุด เกิน 65,535 ซึ่งเกมรับไม่ได้');
+ if(miss.length)w.push('ไม่พบเฟรมที่เกมมักต้องใช้: '+miss.join(', '));
+ alert('ตรวจโมเดล ('+(bike?'มอเตอร์ไซค์':'รถยนต์')+')\nจุด '+M.v.length.toLocaleString()+' · สามเหลี่ยม '+nt.toLocaleString()+' · ชิ้นส่วน '+Object.keys(vp).length+' · เฟรม '+M.fr.length+'\n\n'+(w.length?'ข้อควรระวัง:\n- '+w.join('\n- '):'ไม่พบปัญหาที่ตรวจได้ (ไม่ได้แปลว่าเกมจะโหลดผ่านแน่นอน)'))};
+
+// ===== v13: ซ่อมโมเดล / ความเงา-สะท้อน / UV / primitive ใหม่ =====
+const hexB=h=>{const o=new Uint8Array((h||'').length>>1);for(let i=0;i<o.length;i++)o[i]=parseInt(h.substr(i*2,2),16);return o},
+ bHex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join(''),
+ exOf=m=>m.ex!==undefined?m.ex:(M.mxd||'');
+function exFind(h,type){const b=hexB(h),dv=new DataView(b.buffer);let p=0;while(p+12<=b.length){const ty=dv.getUint32(p,true),z=dv.getUint32(p+4,true);if(ty===type&&p+12+z<=b.length)return{b,dv,o:p+12,z};p+=12+z}return null}
+// --- เงา (specular) / สะท้อน (reflection) ---
+function matFxLoad(){const m=M.mats[cm];if(!m||!$('msp'))return;
+ const sp=exFind(exOf(m),0x253F2F6),rf=exFind(exOf(m),0x253F2FC),rr=$('mrf');
+ $('msp').value=sp&&sp.z>=4?sp.dv.getFloat32(sp.o,true):(m.st&&isFinite(m.st[3])?m.st[3]:0);
+ const okr=!!(rf&&rf.z>=20);rr.disabled=!okr;rr.value=okr?rf.dv.getFloat32(rf.o+16,true):0;
+ rr.title=okr?'ความสะท้อนของสภาพแวดล้อม (ดูผลในเกม)':'วัสดุนี้ไม่มีข้อมูลสะท้อน — ใช้ได้กับวัสดุที่มากับ DFF รถ'}
+function matFxEdit(fn){const t=isolateFacesForMaterialEdit();if(!t)sn();(t||[cm]).forEach(i=>fn(M.mats[i]));dirty=true}
+$('msp').oninput=e=>{const v=+e.target.value;matFxEdit(m=>{const st=(m.st||[0,0,1,0,1]).slice();st[3]=v;m.st=st;
+ const sp=exFind(exOf(m),0x253F2F6);if(sp&&sp.z>=4){sp.dv.setFloat32(sp.o,v,true);m.ex=bHex(sp.b)}})};
+$('mrf').oninput=e=>{const v=+e.target.value;matFxEdit(m=>{const rf=exFind(exOf(m),0x253F2FC);
+ if(rf&&rf.z>=20){rf.dv.setFloat32(rf.o+16,v,true);m.ex=bHex(rf.b)}})};
+// --- ซ่อมโมเดล ---
+$('fix').onclick=()=>{if(!M.f.length){alert('ยังไม่มีโมเดล');return}
+ const FR=M.fr,nf=FR.length,rep=[];let n;const pushed=M.v.length<=150000;snap();
+ n=0;FR.forEach((f,i)=>{if(!f.n||!String(f.n).trim()){f.n=i?'frame_'+i:'dff_root';n++}});if(n)rep.push('ตั้งชื่อให้เฟรมที่ไม่มีชื่อ '+n+' เฟรม');
+ const used=new Set();n=0;FR.forEach(f=>{const k=String(f.n).toLowerCase();if(!used.has(k)){used.add(k);return}let c=2,nn;do{nn=String(f.n).slice(0,20)+'_'+c++}while(used.has(nn.toLowerCase()));f.n=nn;used.add(nn.toLowerCase());n++});
+ if(n)rep.push('เปลี่ยนชื่อเฟรมที่ซ้ำกัน '+n+' เฟรม (ชื่อซ้ำทำให้เกมแครช)');
+ n=0;FR.forEach((f,i)=>{if(i===0)return;let bad=!(Number.isInteger(f.p)&&f.p>=0&&f.p<nf&&f.p!==i);
+  if(!bad){let q=f.p,g=0;while(q>0&&q<nf&&g<=nf){q=FR[q].p;g++}if(g>nf)bad=true}if(bad){f.p=0;n++}});
+ if(n)rep.push('แก้เฟรมที่ชี้พ่อผิดหรือวนลูป '+n+' เฟรม (ย้ายไปอยู่ใต้ราก)');
+ if(!M.mats.length)M.mats.push({c:[.62,.7,.82,1],tex:''});
+ const nv=M.v.length,keep=M.f.map(f=>{if(!Array.isArray(f)||f.length<3)return false;
+  if(f.some(j=>!Number.isInteger(j)||j<0||j>=nv))return false;if(new Set(f).size!==f.length)return false;
+  const a=M.v[f[0]];let ar=0;for(let k=1;k<f.length-1;k++){const x=cr(sub(M.v[f[k]],a),sub(M.v[f[k+1]],a));ar+=Math.hypot(x[0],x[1],x[2])}
+  return isFinite(ar)&&ar>1e-12});
+ const dropped=keep.filter(x=>!x).length;
+ if(dropped){M.m=M.m.filter((_,i)=>keep[i]);M.pt=M.pt.filter((_,i)=>keep[i]);if(M.hf)M.hf=Array.from(M.hf).filter((_,i)=>keep[i]);M.f=M.f.filter((_,i)=>keep[i]);
+  rep.push('ลบหน้าเสีย (จุดซ้ำ/อ้างอิงผิด/พื้นที่เป็นศูนย์) '+dropped+' หน้า')}
+ n=0;const nm_=M.mats.length;M.f.forEach((_,i)=>{const mi=M.m[i],p=M.pt[i];
+  if(mi!==undefined&&!(Number.isInteger(mi)&&mi>=0&&mi<nm_)){M.m[i]=0;n++}
+  if(p!==undefined&&!(Number.isInteger(p)&&p>=0&&p<nf)){M.pt[i]=0;n++}});
+ if(n)rep.push('แก้ดัชนีวัสดุ/เฟรมที่ผิดของหน้า '+n+' จุด');
+ n=0;for(let i=0;i<M.v.length;i++){const u=M.uv[i];if(!u||!isFinite(u[0])||!isFinite(u[1])){M.uv[i]=[0,0];n++}}
+ if(n)rep.push('แก้ UV ที่ผิดปกติ '+n+' จุด');
+ const uv=new Set();M.f.forEach(f=>f.forEach(j=>uv.add(j)));n=M.v.length-uv.size;
+ if(n>0){compact();rep.push('ลบจุดที่ไม่มีหน้าใช้ '+n+' จุด')}
+ const vp={};M.f.forEach((f,i)=>{const k=M.pt[i]||0;(vp[k]=vp[k]||new Set());f.forEach(j=>vp[k].add(j))});
+ const big=Object.keys(vp).filter(k=>vp[k].size>65000).map(k=>FR[k]?FR[k].n:k);
+ sel.v.clear();sel.f.clear();
+ if(!rep.length){if(pushed)undo.pop()}else{dirty=tdirty=true}
+ alert('ซ่อมโมเดล\n\n'+(rep.length?'แก้แล้ว:\n- '+rep.join('\n- ')+(pushed?'\n\n(กด ↶ ย้อนกลับ ได้ถ้าไม่พอใจ)':''):'ไม่พบสิ่งที่ต้องซ่อม')
+  +(big.length?'\n\nแก้เองไม่ได้:\n- ชิ้น '+big.join(', ')+' มีจุดเกิน 65,000 (เกมรับไม่ได้) ต้องแยกชิ้นเอง':''))};
+// --- UV แบบเบา ---
+function uvFaces(){const fs=[...new Set(selFaces().filter(i=>i>=0&&i<M.f.length))];
+ if(!fs.length){alert('ยังไม่ได้เลือกหน้า\nเลือกโหมด "ชิ้นส่วน" หรือ "หน้า" แล้วแตะวัตถุก่อน');return null}return fs}
+function uvIsolate(fs){const S=new Set(fs),other=new Set();M.f.forEach((f,i)=>{if(!S.has(i))f.forEach(j=>other.add(j))});
+ const map=new Map();let n=0;
+ fs.forEach(fi=>{M.f[fi]=M.f[fi].map(j=>{if(!other.has(j))return j;let k=map.get(j);
+  if(k===undefined){M.v.push(M.v[j].slice());k=M.v.length-1;M.uv[k]=(M.uv[j]||[0,0]).slice();
+   if(M.nm&&M.nm.length===k)M.nm.push((M.nm[j]||[0,0,0]).slice());map.set(j,k);n++}return k})});return n}
+function uvApply(mk){const fs=uvFaces();if(!fs)return;if(mode==='v'){mode=setMode('f');fs.forEach(i=>sel.f.add(i))}
+ snap();uvIsolate(fs);const vs=new Set();fs.forEach(fi=>M.f[fi].forEach(j=>vs.add(j)));
+ let a=1e9,b=-1e9,c=1e9,d=-1e9;vs.forEach(j=>{const u=M.uv[j]||[0,0];a=Math.min(a,u[0]);b=Math.max(b,u[0]);c=Math.min(c,u[1]);d=Math.max(d,u[1])});
+ const B={u0:a,u1:b,v0:c,v1:d,cu:(a+b)/2,cv:(c+d)/2},fn=mk(vs,B),nw=new Map();
+ vs.forEach(j=>{const u=M.uv[j]||[0,0];nw.set(j,fn(u[0],u[1],j))});nw.forEach((r,j)=>{M.uv[j]=[r[0],r[1]]});dirty=true;return true}
+const uvStep=()=>+$('uvs').value||.05;
+$('ufu').onclick=()=>uvApply((vs,B)=>(u,v)=>[B.u0+B.u1-u,v]);
+$('ufv').onclick=()=>uvApply((vs,B)=>(u,v)=>[u,B.v0+B.v1-v]);
+$('uro').onclick=()=>uvApply((vs,B)=>(u,v)=>[B.cu-(v-B.cv),B.cv+(u-B.cu)]);
+$('ul').onclick=()=>uvApply(()=>(u,v)=>[u+uvStep(),v]);
+$('ur').onclick=()=>uvApply(()=>(u,v)=>[u-uvStep(),v]);
+$('uu').onclick=()=>uvApply(()=>(u,v)=>[u,v+uvStep()]);
+$('ud').onclick=()=>uvApply(()=>(u,v)=>[u,v-uvStep()]);
+$('uen').onclick=()=>uvApply((vs,B)=>{const k=1+uvStep();return(u,v)=>[B.cu+(u-B.cu)/k,B.cv+(v-B.cv)/k]});
+$('usm').onclick=()=>uvApply((vs,B)=>{const k=1+uvStep();return(u,v)=>[B.cu+(u-B.cu)*k,B.cv+(v-B.cv)*k]});
+function uvPlanar(ax){const ia=ax==='x'?1:0,ib=ax==='z'?1:2;
+ uvApply(vs=>{let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;vs.forEach(j=>{const p=M.v[j];a0=Math.min(a0,p[ia]);a1=Math.max(a1,p[ia]);b0=Math.min(b0,p[ib]);b1=Math.max(b1,p[ib])});
+  const s=Math.max(a1-a0,b1-b0)||1;return(u,v,j)=>{const p=M.v[j];return[(p[ia]-a0)/s,1-(p[ib]-b0)/s]}})}
+$('rld').onclick=()=>{if(M.v.length>150000)toast('โมเดลใหญ่เกินไป บันทึกอัตโนมัติไม่ได้ ควรส่งออกก่อน',4000);let go=false;const reload=()=>{if(go)return;go=true;try{sessionStorage.setItem('wrpz_rl','1')}catch(_){}try{localStorage.setItem('wrpz_rl','1')}catch(_){}try{location.reload()}catch(_){}setTimeout(()=>{try{location.replace(location.href)}catch(_){}},400)};autosave(true,reload);setTimeout(reload,2500)};
+$('upy').onclick=()=>uvPlanar('y');$('upx').onclick=()=>uvPlanar('x');$('upz').onclick=()=>uvPlanar('z');
+document.querySelector('[data-g="uv"]').addEventListener('click',()=>{if(mode==='o')mode=setMode('f')});
+
+// ===== v14: พื้นตามล้อ + แท็บหมุนอิสระ =====
+// --- พื้นฉาก: ตามล้อ (ค่าเริ่มต้น) หรือจุดต่ำสุดของทุกชิ้นที่มองเห็น ---
+function calcFloor(){const wh=M.fr.map(f=>/wheel/i.test(f.n||'')&&!/dummy/i.test(f.n||''));let z=1e9;
+ const pass=onlyW=>{for(let i=0;i<M.f.length;i++){const k=M.pt[i]||0;if(HD[k]||(M.hf&&M.hf[i])||(onlyW&&!wh[k]))continue;const f=M.f[i];
+  for(let q=0;q<f.length;q++){const v=M.v[f[q]];if(v&&v[2]<z)z=v[2]}}};
+ if(GMODE==='wheel')pass(true);if(z>=1e9)pass(false);FLZ=z<1e9?z:NaN}
+$('gmode').onclick=()=>{GMODE=GMODE==='wheel'?'all':'wheel';calcFloor();$('gmode').textContent=GMODE==='wheel'?'พื้น: ตามล้อ':'พื้น: ต่ำสุดทุกชิ้น';dirty=true;
+ toast(GMODE==='wheel'?'พื้นฉากวางตามท้องล้อ (ถ้าไม่มีล้อจะใช้จุดต่ำสุดของชิ้นที่มองเห็น)':'พื้นฉากวางตามจุดต่ำสุดของทุกชิ้นที่มองเห็น',4500)};
+$('glow').onclick=()=>{const wh=M.fr.map(f=>/wheel/i.test(f.n||'')&&!/dummy/i.test(f.n||''));let zl=1e9,fl=-1,zw=1e9;
+ for(let i=0;i<M.f.length;i++){const k=M.pt[i]||0;if(HD[k]||(M.hf&&M.hf[i]))continue;let z=1e9;M.f[i].forEach(j=>{const v=M.v[j];if(v&&v[2]<z)z=v[2]});
+  if(z<zl){zl=z;fl=k}if(wh[k]&&z<zw)zw=z}
+ if(fl<0){toast('ไม่พบชิ้นที่มองเห็น',3000);return}
+ selectNode(fl);frameAll(selVerts());const gap=zw<1e9?(zw-zl)*100:null,nm=nmTh(M.fr[fl].n||'');
+ toast('ชิ้นที่ต่ำสุด: ['+nm+']'+(gap===null?' (ไม่พบล้อให้เทียบ)':gap>0.05?' ต่ำกว่าท้องล้อ '+gap.toFixed(1)+' ซม. — ถ้าไม่ควรต่ำขนาดนี้ ให้ยกชิ้นนี้ขึ้นหรือซ่อนมัน':' อยู่ระดับท้องล้อ (ปกติ)'),9000)};
+// --- หมุนอิสระ ---
+function rotAxisVec(){const a=RAX==='f'?'v':RAX;return a==='x'?[1,0,0]:a==='y'?[0,1,0]:a==='z'?[0,0,1]:viewVec().e}
+function rotPivot(vs){if(RPV==='o')return[0,0,0];const c=[0,0,0];let z0=1e9;vs.forEach(i=>{const p=M.v[i];for(let k=0;k<3;k++)c[k]+=p[k]/vs.length;if(p[2]<z0)z0=p[2]});if(RPV==='b')c[2]=z0;return c}
+function rotMat(k,th){const c=Math.cos(th),s=Math.sin(th),C=1-c,[x,y,z]=k;
+ return[c+x*x*C,x*y*C-z*s,x*z*C+y*s, y*x*C+z*s,c+y*y*C,y*z*C-x*s, z*x*C-y*s,z*y*C+x*s,c+z*z*C]}
+const rotV=(R,p)=>[R[0]*p[0]+R[1]*p[1]+R[2]*p[2],R[3]*p[0]+R[4]*p[1]+R[5]*p[2],R[6]*p[0]+R[7]*p[1]+R[8]*p[2]];
+function rotNmSave(vs){const top=undo[undo.length-1];if(M.nm&&M.nm.length&&top&&top.v===vs)top.n=vs.map(i=>M.nm[i]?M.nm[i].slice():null)}
+function rotInc(vs,pv,R){vs.forEach(i=>{const p=M.v[i];M.v[i]=rotV(R,[p[0]-pv[0],p[1]-pv[1],p[2]-pv[2]]).map((x,k)=>x+pv[k]);
+ if(M.nm&&M.nm[i])M.nm[i]=rotV(R,M.nm[i])});dirty=true}
+function rotDrag(dx,dy,vs,pv){const K=.0087;
+ if(RAX==='f'){const{r,u}=viewVec();let R=rotMat(u,dx*K);R=mul3(rotMat(r,dy*K),R);rotInc(vs,pv,R)}
+ else rotInc(vs,pv,rotMat(rotAxisVec(),dx*K))}
+function mul3(A,B){const o=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)o[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return o}
+function rotStep(sg){const vs=selVerts();if(!vs.length){alert('เลือกชิ้นส่วน หน้า หรือจุดก่อน');return}
+ const d=Math.max(.01,Math.min(360,+$('rnum').value||15));snapV(vs);rotNmSave(vs);rotInc(vs,rotPivot(vs),rotMat(rotAxisVec(),sg*d*Math.PI/180))}
+$('rminus').onclick=()=>rotStep(-1);$('rplus').onclick=()=>rotStep(1);
+let RSL=null;
+$('rang').oninput=e=>{const vs=selVerts();if(!vs.length){e.target.value=0;return}
+ if(!RSL){snapV(vs);rotNmSave(vs);RSL={vs,pv:rotPivot(vs),o:vs.map(i=>M.v[i].slice()),n:M.nm?vs.map(i=>M.nm[i]?M.nm[i].slice():null):null,k:rotAxisVec()}}
+ const th=+e.target.value*Math.PI/180,R=rotMat(RSL.k,th);
+ RSL.vs.forEach((i,j)=>{const o=RSL.o[j],pv=RSL.pv;M.v[i]=rotV(R,[o[0]-pv[0],o[1]-pv[1],o[2]-pv[2]]).map((x,k)=>x+pv[k]);if(RSL.n&&RSL.n[j])M.nm[i]=rotV(R,RSL.n[j])});
+ $('rangv').textContent=e.target.value+'°';dirty=true};
+$('rang').onchange=e=>{RSL=null;e.target.value=0;$('rangv').textContent='0°'};
+function setRax(a){RAX=a;document.querySelectorAll('[data-ra]').forEach(b=>b.classList.toggle('on',b.dataset.ra===a))}
+document.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>{setRax(b.dataset.ra);RSL=null;
+ if(b.dataset.ra==='f')toast('อิสระ: เปิด ☝ ลากนิ้วหมุน แล้วลากบนจอ — ซ้าย/ขวาหมุนรอบแกนตั้ง, ขึ้น/ลงหมุนรอบแกนนอนตามมุมกล้อง',6000)});
+document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{RPV=b.dataset.pv;RSL=null;document.querySelectorAll('[data-pv]').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>setRax('xyz'[+b.dataset.a])));
+$('rdrag').onclick=e=>{RDRAG=!RDRAG;e.currentTarget.classList.toggle('on',RDRAG);
+ toast(RDRAG?'ลากนิ้วบนจอ = หมุนชิ้นที่เลือก (แกนตามที่เลือกไว้ · ซ้าย/ขวา) · ปิดปุ่มนี้เพื่อกลับไปลากย้าย':'กลับไปโหมดลากย้าย',5000)};
+document.querySelector('[data-g="rot"]').addEventListener('click',()=>{if(mode==='o')mode=setMode('p')});
+// ===== v15: โหลดเตี้ย / ปรับความสูงโช๊ค (ล้อหน้า-หลังแยกกันได้) =====
+// หลักการ: ยก "จุดล้อ + ตัวล้อ" ขึ้นเทียบกับตัวถัง = ตัวรถเตี้ยลงในเกม (วิธีเดียวกับที่ modder ใช้ปรับ wheel_*_dummy)
+let LAX='f',LSHK=true,LSL=null;
+const lowNm=i=>(M.fr[i].n||'').toLowerCase();
+const lowAx=n=>{const t=n.split(/[^a-z0-9]+/);if(t.some(x=>/^(lf|rf|fl|fr|front|f)$/.test(x)))return'f';if(t.some(x=>/^(lb|rb|lm|rm|bl|br|rl|rr|rear|back|b)$/.test(x)))return'r';return null};
+const lowGet=()=>M.low||{f:0,r:0};
+function lowVal(){const l=lowGet();$('lowVal').textContent='หน้า '+l.f+' · หลัง '+l.r+' ซม.'}
+function lowCheck(){if(M.fr.some(f=>/wheel/i.test(f.n||'')))return true;alert('ไม่พบเฟรมล้อในโมเดลนี้\nต้องมีชื่อเฟรมอย่างเช่น wheel_lf_dummy, wheel_rf_dummy, wheel_lb_dummy, wheel_rb_dummy (รถ) หรือ wheel_front, wheel_rear (มอเตอร์ไซค์)');return false}
+function lowPlan(only){
+ const n=M.fr.length,par=i=>{const p=M.fr[i].p;return(p>=0&&p<n&&p!==i)?p:-1};
+ const inW=new Array(n).fill(null);
+ const isW=i=>{if(inW[i]!==null)return inW[i];inW[i]=false;let r=/wheel/.test(lowNm(i));if(!r){const p=par(i);if(p>=0)r=isW(p)}return inW[i]=r};
+ for(let i=0;i<n;i++)isW(i);
+ const ys=new Float64Array(n),cn=new Float64Array(n),vf=new Int32Array(M.v.length).fill(-1);
+ for(let fi=0;fi<M.f.length;fi++){const k=M.pt[fi]||0,f=M.f[fi];for(let q=0;q<f.length;q++){const v=f[q];ys[k]+=M.v[v][1];cn[k]++;if(vf[v]===-1)vf[v]=k;else if(vf[v]!==k)vf[v]=-2}}
+ const fy=i=>cn[i]?ys[i]/cn[i]:WM(i).t[1];
+ const own=i=>/wheel/.test(lowNm(i))?lowAx(lowNm(i)):null;
+ const yf=[],yr=[];for(let i=0;i<n;i++)if(inW[i]){const a=own(i);if(a==='f')yf.push(fy(i));else if(a==='r')yr.push(fy(i))}
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;let mid,sg=1;
+ if(yf.length&&yr.length){mid=(avg(yf)+avg(yr))/2;sg=avg(yf)>=avg(yr)?1:-1}else{let a=1e9,b=-1e9;M.v.forEach(v=>{if(v[1]<a)a=v[1];if(v[1]>b)b=v[1]});mid=(a+b)/2}
+ const side=y=>(y-mid)*sg>=0?'f':'r';
+ const WA=new Array(n).fill(null);
+ const axOf=i=>{if(WA[i]!==null)return WA[i];WA[i]='f';const p=par(i);let a;if(p>=0&&inW[p])a=axOf(p);else a=own(i)||side(fy(i));return WA[i]=a};
+ const wroots=[];for(let i=0;i<n;i++)if(inW[i]){const p=par(i);if(!(p>=0&&inW[p]))wroots.push({i,a:axOf(i)})}
+ const roots=only?[]:wroots.slice();
+ // เก็บจุดของชิ้นที่เลือก (ถ้าจุดถูกใช้ร่วมกับชิ้นอื่น จะทำสำเนาให้ ไม่ให้ตัวถังฉีก)
+ const grab=test=>{const vs=new Set(),dup=new Map();for(let fi=0;fi<M.f.length;fi++){const k=M.pt[fi]||0;if(!test(k))continue;const f=M.f[fi];for(let q=0;q<f.length;q++){let v=f[q];if(vf[v]===-2){let w=dup.get(v);if(w===undefined){w=M.v.length;const hasNm=M.nm&&M.nm.length===w,hasUv=M.uv.length===w;M.v.push(M.v[v].slice());if(hasUv)M.uv.push((M.uv[v]||[0,0]).slice());if(hasNm)M.nm.push((M.nm[v]||[0,0,0]).slice());dup.set(v,w)}f[q]=w;v=w}vs.add(v)}}return[...vs]};
+ const peek=test=>{const o=new Set();for(let fi=0;fi<M.f.length;fi++){if(!test(M.pt[fi]||0))continue;const f=M.f[fi];for(let q=0;q<f.length;q++)o.add(f[q])}return[...o]};
+ const ref=only?{f:peek(k=>inW[k]&&axOf(k)==='f'),r:peek(k=>inW[k]&&axOf(k)==='r')}:null;
+ const Wv=only?{f:[],r:[]}:{f:grab(k=>inW[k]&&axOf(k)==='f'),r:grab(k=>inW[k]&&axOf(k)==='r')};
+ const shocks=[];
+ if(LSHK&&!only)for(let i=0;i<n;i++){if(inW[i])continue;const s=lowNm(i);let kind=null,a=null;
+  if(/^(forks_rear|swingarm|swing_arm)/.test(s)){kind='swing';a='r'}
+  else if(/^(forks_front|front_fork|fork_f)/.test(s)){kind='fork';a='f'}
+  else if(/(shock|strut|spring|damper|coil|suspens)/.test(s)){kind='z';a=lowAx(s)||side(fy(i))}
+  if(!kind)continue;const vs=grab(k=>k===i);if(vs.length)shocks.push({kind,a,vs,i})}
+ // ชิ้นที่ผู้ใช้ตั้งเอง (ติดล้อ / โช๊ค / สวิงอาร์ม) เก็บเป็นรายการหน้า — ใช้ได้แม้หลายชิ้นอยู่ในโหนดเดียวกัน
+ const tags=(only||M.lwt||[]).filter(e=>e.F&&e.F.length&&e.F.every(i=>i<M.f.length)).map(e=>({...e,F:e.F.filter(i=>!inW[M.pt[i]||0])})).filter(e=>e.F.length);
+ tags.forEach(e=>{const inT=new Uint8Array(M.f.length);e.F.forEach(i=>{inT[i]=1});
+  const out=new Uint8Array(M.v.length);for(let fi=0;fi<M.f.length;fi++)if(!inT[fi]){const f=M.f[fi];for(let q=0;q<f.length;q++)out[f[q]]=1}
+  const vs=new Set(),dup=new Map();
+  e.F.forEach(fi=>{const f=M.f[fi];for(let q=0;q<f.length;q++){let v=f[q];if(out[v]){let w=dup.get(v);if(w===undefined){w=M.v.length;const hasNm=M.nm&&M.nm.length===w,hasUv=M.uv.length===w;M.v.push(M.v[v].slice());if(hasUv)M.uv.push((M.uv[v]||[0,0]).slice());if(hasNm)M.nm.push((M.nm[v]||[0,0,0]).slice());dup.set(v,w)}f[q]=w;v=w}vs.add(v)}});
+  const arr=[...vs];
+  if(e.k==='w'){for(let q=0;q<arr.length;q++)Wv[e.a].push(arr[q])}
+  else if(arr.length)shocks.push({kind:e.k==='s'?'z':e.k==='k'?'fork':'swing',a:e.a,vs:arr,i:-1})});
+ return{roots,Wv,shocks,n,ref,wroots,inW}}
+// df, dr = ซม. (บวก = โหลดต่ำลง = ยกล้อขึ้นเทียบตัวถัง)
+function lowRun(P,df,dr,noAcc){
+ const dz={f:df/100,r:dr/100};
+ const mean=(a,k)=>{const vs=P.Wv[a].length?P.Wv[a]:(P.ref?P.ref[a]:[]);if(vs.length){let s=0;vs.forEach(v=>s+=M.v[v][k]);return s/vs.length}const r=P.wroots.filter(x=>x.a===a);return r.length?r.reduce((s,x)=>s+WM(x.i).t[k],0)/r.length:null};
+ P.shocks.forEach(S=>{const d=dz[S.a];if(!d)return;const V=S.vs.map(i=>M.v[i]);
+  if(S.kind==='z'){let zt=-1e9,zb=1e9;V.forEach(p=>{if(p[2]>zt)zt=p[2];if(p[2]<zb)zb=p[2]});const L=zt-zb;if(L<1e-4)return;const s=Math.max(.1,(L-d)/L);V.forEach(p=>{p[2]=zt-(zt-p[2])*s})}
+  else if(S.kind==='fork'){const za=mean(S.a,2);if(za===null)return;let zm=-1e9;V.forEach(p=>{if(p[2]>zm)zm=p[2]});if(zm-za<.05)return;const zt=za+.55*(zm-za),H=zt-za,s=Math.max(.1,(H-d)/H),de=H*(1-s);V.forEach(p=>{const z=p[2];if(z>=zt)return;p[2]=z>=za?zt-(zt-z)*s:z+de})}
+  else{const ya=mean(S.a,1);if(ya===null)return;let a0=1e9,a1=-1e9;V.forEach(p=>{if(p[1]<a0)a0=p[1];if(p[1]>a1)a1=p[1]});const yp=(a1-ya>ya-a0)?a1:a0,den=yp-ya;if(Math.abs(den)<.05)return;V.forEach(p=>{p[2]+=d*Math.max(0,Math.min(1,(yp-p[1])/den))})}});
+ ['f','r'].forEach(a=>{const d=dz[a];if(d)P.Wv[a].forEach(v=>{M.v[v][2]+=d})});
+ P.roots.forEach(({i,a})=>{const d=dz[a];if(!d)return;const p=M.fr[i].p;let dl=[0,0,d];if(p>=0&&p<P.n&&p!==i){const R=WM(p).R;dl=[R[2]*d,R[5]*d,R[8]*d]}const t=M.fr[i].t;M.fr[i].t=[t[0]+dl[0],t[1]+dl[1],t[2]+dl[2]]});
+ if(!noAcc){const l=M.low||(M.low={f:0,r:0}),rd=x=>Math.round(x*1000)/1000;l.f=rd(l.f+df);l.r=rd(l.r+dr)}
+ dirty=tdirty=true;info();lowVal()}
+const lowD=v=>[(LAX==='f'||LAX==='a')?v:0,(LAX==='r'||LAX==='a')?v:0];
+function lowToast(P,msg){const l=lowGet(),nv=P?P.Wv.f.length+P.Wv.r.length:0;
+ toast((msg||'ปรับโหลดแล้ว')+' · ตอนนี้ หน้า '+l.f+' ซม. · หลัง '+l.r+' ซม. (บวก = ต่ำลง)'+(P?'\nล้อ '+P.roots.length+' จุด'+(nv?'':' (ล้อเป็นจุดอ้างอิงไม่มีเมช เลยไม่เห็นในจอ แต่ค่าลง DFF แล้ว)')+(LSHK?' · โช๊ค '+P.shocks.length+' ชิ้น':' · ไม่ยืดหดโช๊ค'):''),6000)}
+function lowOnce(df,dr,msg){if(!lowCheck())return;snap();const P=lowPlan();lowRun(P,df,dr);lowToast(P,msg)}
+$('lowDn').onclick=()=>{const[a,b]=lowD(+$('lowStep').value||1);lowOnce(a,b,'โหลดต่ำลง')};
+$('lowUp').onclick=()=>{const[a,b]=lowD(-(+$('lowStep').value||1));lowOnce(a,b,'ยกสูงขึ้น')};
+$('lowSl').oninput=e=>{if(!lowCheck()){e.target.value=0;return}if(!LSL){snap();LSL={P:lowPlan(),last:0}}const v=+e.target.value,d=v-LSL.last;LSL.last=v;const[a,b]=lowD(d);lowRun(LSL.P,a,b);$('lowSv').textContent=(v>0?'+':'')+v.toFixed(1)};
+$('lowSl').onchange=e=>{const P=LSL&&LSL.P;LSL=null;e.target.value=0;$('lowSv').textContent='0';if(P)lowToast(P,'ปรับโหลดแล้ว')};
+document.querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>{LAX=b.dataset.la;LSL=null;document.querySelectorAll('[data-la]').forEach(x=>x.classList.toggle('on',x===b))});
+$('lowShk').onclick=e=>{LSHK=!LSHK;e.currentTarget.classList.toggle('on',LSHK);toast(LSHK?'โช๊คยืดหดตาม: ชิ้นที่ชื่อมี shock / strut / spring / damper / coil และ forks_front / swingarm จะหด-ยืดตามล้อ':'ปิดโช๊คยืดหด: ขยับเฉพาะล้อ ชิ้นโช๊คอยู่ที่เดิม',5000)};
+$('lowRst').onclick=()=>{const l=lowGet();if(!l.f&&!l.r){toast('ยังไม่ได้ปรับโหลด',2500);return}lowOnce(-l.f,-l.r,'รีเซ็ตโหลดแล้ว')};
+
+// ===== ตรวจชิ้นที่ติดล้ออัตโนมัติ (แยกชิ้นจากรูปทรงที่ต่อกัน ไม่ต้องพึ่งชื่อ/โหนด) =====
+function lowAuto(){if(!lowCheck())return;toast('กำลังตรวจชิ้นที่ติดล้อ… โมเดลใหญ่อาจใช้เวลาสักครู่',90000);setTimeout(()=>{try{lowAuto2()}catch(e){alert('ตรวจอัตโนมัติไม่สำเร็จ: '+(e&&e.message||e))}},80)}
+function lowAuto2(){
+ snap();const l=lowGet();
+ const oldA=(M.lwt||[]).filter(e=>e.auto);
+ if(oldA.length){lowRun(lowPlan(oldA),-l.f,-l.r,true);M.lwt=M.lwt.filter(e=>!e.auto)}
+ const P=lowPlan([]),inW=P.inW,nv=M.v.length,nf=M.f.length;
+ const WB={};['f','r'].forEach(a=>{const R=P.ref[a];if(!R.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;R.forEach(i=>{const p=M.v[i];if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1];if(p[2]<z0)z0=p[2];if(p[2]>z1)z1=p[2]});WB[a]={x0,x1,y0,y1,z0,z1,cx:(x0+x1)/2,cy:(y0+y1)/2,cz:(z0+z1)/2,D:Math.max(y1-y0,z1-z0)}});
+ if(!WB.f&&!WB.r){alert('ไม่พบตัวล้อที่เป็นเมช (ชื่อเฟรมต้องมีคำว่า wheel) จึงตรวจอัตโนมัติไม่ได้');return}
+ // 1) รวมจุดที่ซ้อนทับกันเป็น "ชิ้น" (connected component)
+ const par=new Int32Array(nv);for(let i=0;i<nv;i++)par[i]=i;
+ const find=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x},uni=(a,b)=>{a=find(a);b=find(b);if(a!==b)par[a]=b};
+ const mp=new Map(),Q=500,K=8192;
+ for(let v=0;v<nv;v++){const p=M.v[v],key=((Math.round(p[0]*Q)+K)*16384+(Math.round(p[1]*Q)+K))*16384+(Math.round(p[2]*Q)+K),w=mp.get(key);if(w===undefined)mp.set(key,v);else uni(v,w)}
+ mp.clear();
+ for(let fi=0;fi<nf;fi++){const f=M.f[fi];for(let q=1;q<f.length;q++)uni(f[0],f[q])}
+ const mn=new Float32Array(nv*3).fill(1e9),mx=new Float32Array(nv*3).fill(-1e9),cnt=new Int32Array(nv),fr=new Int32Array(nf).fill(-1);
+ for(let fi=0;fi<nf;fi++){if(inW[M.pt[fi]||0])continue;const f=M.f[fi],r=find(f[0]);fr[fi]=r;cnt[r]++;for(let q=0;q<f.length;q++){const p=M.v[f[q]];for(let k=0;k<3;k++){if(p[k]<mn[r*3+k])mn[r*3+k]=p[k];if(p[k]>mx[r*3+k])mx[r*3+k]=p[k]}}}
+ const LM=.12,RM=.02,cls=new Array(nv).fill(null),touch=new Uint8Array(nv);
+ const roots=[];for(let r=0;r<nv;r++)if(cnt[r])roots.push(r);
+ // 2) ชิ้นที่อยู่ในบริเวณล้อทั้งชิ้น = ติดล้อ (ดุม จานเบรก คาลิเปอร์ สเตอร์ น็อต)
+ roots.forEach(r=>{for(const a of['f','r']){const w=WB[a];if(!w)continue;
+  if(mn[r*3]>=w.x0-LM&&mx[r*3]<=w.x1+LM&&mn[r*3+1]>=w.y0-RM&&mx[r*3+1]<=w.y1+RM&&mn[r*3+2]>=w.z0-RM&&mx[r*3+2]<=w.z1+RM){cls[r]='w'+a;break}}});
+ // 3) ชิ้นที่ยื่นออกไปแต่จับแกนล้อ = ฟอร์กหน้า / สวิงอาร์ม
+ for(let fi=0;fi<nf;fi++){const r=fr[fi];if(r<0||cls[r]||touch[r])continue;const f=M.f[fi];
+  for(let q=0;q<f.length;q++){const p=M.v[f[q]];for(const a of['f','r']){const w=WB[a];if(!w)continue;
+   if(Math.abs(p[1]-w.cy)<.06&&Math.abs(p[2]-w.cz)<.06&&p[0]>w.x0-.25&&p[0]<w.x1+.25){touch[r]=a==='f'?1:2}}}}
+ let skipped=0;
+ roots.forEach(r=>{if(cls[r]||!touch[r])return;const a=touch[r]===1?'f':'r',w=WB[a];
+  if(cnt[r]>nf*.3||mx[r*3+1]-mn[r*3+1]>2.5*w.D){skipped++;return}cls[r]=(a==='f'?'k':'a')+a});
+ // 4) โช๊คหลัง: ชิ้นเรียวสูงที่ปลายล่างแตะสวิงอาร์ม
+ const G=.05,gk=(x,y,z)=>(Math.floor(x/G)+400)*160000+(Math.floor(y/G)+400)*400+(Math.floor(z/G)+400),grid=new Set();
+ for(let fi=0;fi<nf;fi++){const r=fr[fi];if(r<0||cls[r]!=='ar')continue;const f=M.f[fi];for(let q=0;q<f.length;q++){const p=M.v[f[q]],p2=M.v[f[(q+1)%f.length]],L=Math.hypot(p2[0]-p[0],p2[1]-p[1],p2[2]-p[2]),n=Math.min(40,Math.max(1,Math.ceil(L/G)));for(let j=0;j<n;j++){const t=j/n;grid.add(gk(p[0]+(p2[0]-p[0])*t,p[1]+(p2[1]-p[1])*t,p[2]+(p2[2]-p[2])*t))}}}
+ if(grid.size){const cand=new Uint8Array(nv);roots.forEach(r=>{if(cls[r])return;const dx=mx[r*3]-mn[r*3],dy=mx[r*3+1]-mn[r*3+1],dz=mx[r*3+2]-mn[r*3+2];if(dz>=.15&&dz<.9&&dz>=1.6*Math.max(dx,dy))cand[r]=1});
+  for(let fi=0;fi<nf;fi++){const r=fr[fi];if(r<0||!cand[r]||cls[r])continue;const f=M.f[fi],lim=mn[r*3+2]+.15*(mx[r*3+2]-mn[r*3+2]);
+   done:for(let q=0;q<f.length;q++){const p=M.v[f[q]];if(p[2]>lim)continue;
+    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++)if(grid.has(gk(p[0]+a*G,p[1]+b*G,p[2]+c*G))){cls[r]='sr';break done}}}}
+ // 5) สร้างรายการตั้ง (ไม่ทับชิ้นที่ผู้ใช้ตั้งเอง)
+ const man=new Uint8Array(nf);(M.lwt||[]).forEach(e=>{if(e.F)e.F.forEach(i=>{man[i]=1})});
+ const E={wf:[],wr:[],kf:[],ar:[],sr:[]},N={};
+ for(let fi=0;fi<nf;fi++){const r=fr[fi];if(r<0||!cls[r]||man[fi])continue;E[cls[r]].push(fi)}
+ roots.forEach(r=>{if(cls[r])N[cls[r]]=(N[cls[r]]||0)+1});
+ if(!M.lwt)M.lwt=[];const add=[];
+ for(const key of Object.keys(E)){if(E[key].length)add.push({k:key[0],a:key[1],F:E[key],auto:true})}
+ M.lwt.push(...add);
+ if(add.length)lowRun(lowPlan(add),l.f,l.r,true);else{dirty=tdirty=true;info()}
+ toast('ตรวจเสร็จ: ติดล้อหน้า '+(N.wf||0)+' ชิ้น · ติดล้อหลัง '+(N.wr||0)+' ชิ้น · ฟอร์กหน้า '+(N.kf||0)+' · สวิงอาร์ม '+(N.ar||0)+' · โช๊คหลัง '+(N.sr||0)+(skipped?' · ข้ามชิ้นใหญ่เกิน '+skipped:'')+'\n'+((l.f||l.r)?'ขยับตามค่าโหลดปัจจุบันแล้ว':'ยังไม่ได้โหลด → กด ▼ โหลดต่ำลง จะเห็นขยับพร้อมล้อ')+'\nไม่ถูกใจกด "ล้างที่ตั้ง" แล้วตั้งเองได้',9000)}
+$('sAuto').onclick=lowAuto;
+const lowTN={w:'ติดล้อ (ขยับตามล้อทั้งชิ้น)',s:'โช๊ค (ยืด/หดแนวตั้ง)',a:'สวิงอาร์ม (เอียงตามล้อ)'};
+function lowTag(k){if(!lowCheck())return;
+ if(LAX==='a'){toast('เลือก "หน้า" หรือ "หลัง" ก่อน แล้วค่อยตั้งชิ้นส่วน',4000);return}
+ const fs0=[...new Set(selFaces())].filter(i=>i>=0&&i<M.f.length);let skipW=0;const fs=fs0.filter(i=>{const k=M.pt[i]||0;let x=k,w=false;for(let g=0;x>=0&&x<M.fr.length&&g<64;g++,x=M.fr[x].p)if(/wheel/i.test(M.fr[x].n||'')){w=true;break}if(w)skipW++;return!w});
+ if(!fs.length&&skipW){alert('ชิ้นที่เลือกเป็นตัวล้ออยู่แล้ว (ขยับตามอัตโนมัติ ไม่ต้องตั้ง) ให้เลือกชิ้นอื่น เช่น ดุม ดรัมเบรก โช๊ค สวิงอาร์ม');return}
+ if(!fs.length){alert('ยังไม่ได้เลือกชิ้นส่วน\nแตะเลือกบนโมเดล (กด "เลือกติดกัน" จะได้ทั้งชิ้นที่ต่อกัน, "เลือกหลายอัน" เพื่อเลือกหลายชิ้น) แล้วค่อยกดปุ่มนี้\nและตั้ง หน้า/หลัง ให้ตรงกับฝั่งของชิ้นนั้น');return}
+ snap();const l=lowGet(),S=new Set(fs);if(!M.lwt)M.lwt=[];
+ const old=M.lwt.filter(e=>e.F&&e.F.some(i=>S.has(i)));
+ if(old.length){lowRun(lowPlan(old),-l.f,-l.r,true);M.lwt=M.lwt.filter(e=>!old.includes(e));
+  old.forEach(e=>{const rest=e.F.filter(i=>!S.has(i));if(rest.length){const ne={k:e.k,a:e.a,F:rest};M.lwt.push(ne);lowRun(lowPlan([ne]),l.f,l.r,true)}})}
+ const ne={k,a:LAX,F:fs};M.lwt.push(ne);lowRun(lowPlan([ne]),l.f,l.r,true);
+ const lv=l[LAX];toast((lv?'':'ตั้งแล้ว แต่ยังไม่ได้โหลดฝั่งนี้ → กด ▼ โหลดต่ำลง ชิ้นนี้จะขยับพร้อมล้อ\n')+'ตั้ง '+fs.length.toLocaleString()+' หน้า เป็น '+lowTN[k]+' ฝั่ง'+(LAX==='f'?'หน้า':'หลัง')+' แล้ว · ตอนนี้ขยับตามค่าโหลดปัจจุบัน (หน้า '+l.f+' · หลัง '+l.r+' ซม.)\nตั้งไว้ทั้งหมด '+M.lwt.length+' ชุด · ชิ้นนี้ยังไม่ขยับ? ตรวจว่าเลือก หน้า/หลัง ถูกฝั่ง',7000)}
+$('lowTw').onclick=()=>lowTag('w');$('lowTs').onclick=()=>lowTag('s');$('lowTa').onclick=()=>lowTag('a');
+$('lowTc').onclick=()=>{const lw=M.lwt||[];if(!lw.length){toast('ยังไม่มีชิ้นที่ตั้งไว้',2500);return}snap();const l=lowGet();lowRun(lowPlan(lw),-l.f,-l.r,true);M.lwt=[];toast('ล้างที่ตั้งไว้ '+lw.length+' ชุด และคืนตำแหน่งแล้ว',4000)};
+document.querySelector('[data-g="susp"]').addEventListener('click',()=>{info();lowVal()});
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{$('sub2').hidden=curG!=='susp'}));
+$('sLnk').onclick=e=>{$('lnk').click();e.currentTarget.classList.toggle('on',$('lnk').classList.contains('on'))};
+$('sMul').onclick=e=>{$('multi').click();e.currentTarget.classList.toggle('on',multi)};
+{const info0=info;info=function(){info0();if(curG==='susp'){const l=lowGet();st.textContent+=' · โหลด หน้า '+l.f+' ซม. · หลัง '+l.r+' ซม. · ตั้งไว้ '+((M.lwt||[]).length)+' ชุด';const b=$('lowBadge');if(b)b.textContent='เลือกอยู่ '+selFaces().length.toLocaleString()+' หน้า · ตั้งไว้ '+(M.lwt?M.lwt.length:0)+' ชุด'}}}
+// ===== v16: หน้ากลับด้าน (เกมซ่อนด้านหลัง แต่โปรแกรมแสดงสองด้าน) =====
+var CULL=false;
+$('cullB').onclick=e=>{CULL=!CULL;e.currentTarget.classList.toggle('on',CULL);dirty=true;toast(CULL?'โหมดดูแบบเกม: ซ่อนด้านหลังของหน้า เหมือนในเกมจริง\nชิ้นไหนหายไปหรือมองทะลุเห็นแต่ด้านใน = หน้ากลับด้าน → กด 🔎 หาหน้ากลับด้าน':'กลับไปแสดงสองด้าน',6000)};
+$('flp').onclick=()=>{const fs=selFaces();if(!fs.length){alert('เลือกชิ้นส่วนหรือหน้าที่ต้องการพลิกก่อน');return}
+ snap();const vs=new Set();fs.forEach(i=>{M.f[i].reverse();M.f[i].forEach(v=>vs.add(v))});
+ if(M.nm&&M.nm.length)vs.forEach(v=>{const n=M.nm[v];if(n)M.nm[v]=[-n[0],-n[1],-n[2]]});
+ dirty=tdirty=true;toast('พลิกทิศ '+fs.length.toLocaleString()+' หน้าแล้ว · ลองกด "ดูแบบเกม" เช็คอีกที',5000)};
+$('fnd').onclick=()=>{if(!M.f.length){alert('ยังไม่มีโมเดล');return}toast('กำลังตรวจหน้ากลับด้าน…',90000);setTimeout(()=>{try{lowFlipScan()}catch(e){alert('ตรวจไม่สำเร็จ: '+(e&&e.message||e))}},60)};
+function lowFlipScan(){
+ const nv=M.v.length,nf=M.f.length,par=new Int32Array(nv);for(let i=0;i<nv;i++)par[i]=i;
+ const find=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x},uni=(a,b)=>{a=find(a);b=find(b);if(a!==b)par[a]=b};
+ const mp=new Map(),Q=500,K=8192;
+ for(let v=0;v<nv;v++){const p=M.v[v],key=((Math.round(p[0]*Q)+K)*16384+(Math.round(p[1]*Q)+K))*16384+(Math.round(p[2]*Q)+K),w=mp.get(key);if(w===undefined)mp.set(key,v);else uni(v,w)}
+ mp.clear();for(let fi=0;fi<nf;fi++){const f=M.f[fi];for(let q=1;q<f.length;q++)uni(f[0],f[q])}
+ const A=new Float64Array(nf*3),C=new Float64Array(nf*3),AR=new Float64Array(nf),comp=new Int32Array(nf),cnt=new Map();
+ for(let fi=0;fi<nf;fi++){const f=M.f[fi],a=M.v[f[0]];let ax=0,ay=0,az=0,cx=0,cy=0,cz=0;
+  for(let q=0;q<f.length;q++){const p=M.v[f[q]];cx+=p[0];cy+=p[1];cz+=p[2]}
+  for(let q=1;q<f.length-1;q++){const b=M.v[f[q]],c=M.v[f[q+1]],u0=b[0]-a[0],u1=b[1]-a[1],u2=b[2]-a[2],w0=c[0]-b[0],w1=c[1]-b[1],w2=c[2]-b[2];
+   ax+=(u1*w2-u2*w1)/2;ay+=(u2*w0-u0*w2)/2;az+=(u0*w1-u1*w0)/2}
+  A[fi*3]=ax;A[fi*3+1]=ay;A[fi*3+2]=az;C[fi*3]=cx/f.length;C[fi*3+1]=cy/f.length;C[fi*3+2]=cz/f.length;AR[fi]=Math.hypot(ax,ay,az);
+  const r=find(f[0]);comp[fi]=r;let o=cnt.get(r);if(!o){o={n:0,ar:0,sx:0,sy:0,sz:0,x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,z0:1e9,z1:-1e9,sc:0};cnt.set(r,o)}
+  o.n++;o.ar+=AR[fi];o.sx+=C[fi*3]*AR[fi];o.sy+=C[fi*3+1]*AR[fi];o.sz+=C[fi*3+2]*AR[fi];
+  for(let q=0;q<f.length;q++){const p=M.v[f[q]];if(p[0]<o.x0)o.x0=p[0];if(p[0]>o.x1)o.x1=p[0];if(p[1]<o.y0)o.y0=p[1];if(p[1]>o.y1)o.y1=p[1];if(p[2]<o.z0)o.z0=p[2];if(p[2]>o.z1)o.z1=p[2]}}
+ for(let fi=0;fi<nf;fi++){const o=cnt.get(comp[fi]);if(!o.ar)continue;const cx=o.sx/o.ar,cy=o.sy/o.ar,cz=o.sz/o.ar;
+  o.sc+=A[fi*3]*(C[fi*3]-cx)+A[fi*3+1]*(C[fi*3+1]-cy)+A[fi*3+2]*(C[fi*3+2]-cz)}
+ const bad=new Set(),names={};let nb=0;
+ cnt.forEach((o,r)=>{if(o.n<6||o.ar<1e-6)return;const R=Math.hypot(o.x1-o.x0,o.y1-o.y0,o.z1-o.z0)/2,rel=o.sc/(o.ar*Math.max(R,1e-6));if(rel<-.08){bad.add(r);nb++}});
+ const fs=[];for(let fi=0;fi<nf;fi++)if(bad.has(comp[fi])){fs.push(fi);const k=M.pt[fi]||0;names[k]=(names[k]||0)+1}
+ if(!fs.length){toast('ไม่พบชิ้นที่หน้ากลับด้านชัดเจน\nลองกด "ดูแบบเกม" (แท็บมุมมอง) แล้วหมุนดู ถ้าบางชิ้นหายไปให้เลือกชิ้นนั้นแล้วกด ⇄ พลิกหน้า เอง',9000);return}
+ mode=setMode('f');fs.forEach(i=>sel.f.add(i));dirty=tdirty=true;info();
+ toast('พบ '+nb+' ชิ้นที่น่าจะกลับด้าน ('+fs.length.toLocaleString()+' หน้า) · เลือกไว้ให้แล้ว\n'+Object.entries(names).sort((p,q)=>q[1]-p[1]).slice(0,5).map(e=>nmTh(M.fr[e[0]].n)+' '+e[1]).join(', ')+'\nกด ⇄ พลิกหน้า เพื่อแก้ (ถ้าพบเกือบทั้งคัน อย่าเพิ่งพลิก แจ้งผมก่อน)',12000)}
+if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.hidden)autosave()});
+if(window.addEventListener)window.addEventListener('pagehide',autosave);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();autosave(true)});cv.addEventListener('webglcontextrestored',()=>{try{sessionStorage.setItem('wrpz_rl','1');localStorage.setItem('wrpz_rl','1')}catch(_){}location.reload()});
+const f0=frame;frame=function(){if(saveAt&&Date.now()>saveAt){saveAt=0;if(M.v.length<=60000)autosave()}if(tdirty){tdirty=false;renderTree();if(curG==='mat')renderMats()}f0();if(guardOpen&&!dirty){guardOpen=false;guardClr()}};
+prim('box');undo.length=0;mode=setMode('p');info();frame();touched=false;{let g=null;try{g=localStorage.getItem('wrpz_g')}catch(_){}
+ if(g){guardClr();if(g==='restore'){try{idb(db=>{const tx=db.transaction('s','readwrite');tx.objectStore('s').delete('last');tx.oncomplete=()=>db.close()})}catch(_){}}
+  setTimeout(()=>alert(g==='restore'?'ครั้งก่อนเว็บค้างตอนกู้คืนงาน จึงข้ามการกู้คืนและล้างข้อมูลที่บันทึกไว้':'ครั้งก่อนเว็บค้างตอนเปิดไฟล์ใหญ่\nลองเปิดไฟล์อีกครั้ง (ถ้ายังค้างอีก แจ้งผมได้ครับ)'),300)}
+ else{let rl=null;try{rl=sessionStorage.getItem('wrpz_rl')||localStorage.getItem('wrpz_rl');sessionStorage.removeItem('wrpz_rl');localStorage.removeItem('wrpz_rl')}catch(_){}restore(!!rl)}}
+})();
+</script></body></html>
